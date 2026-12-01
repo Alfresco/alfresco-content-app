@@ -19,7 +19,7 @@ runs:
         echo "GIT_HASH=$(git rev-parse HEAD)" >> $GITHUB_ENV
         echo "HEAD_HASH=HEAD" >> $GITHUB_ENV
 
-    - uses: Alfresco/alfresco-build-tools/.github/actions/get-branch-name@v19.11.0
+    - uses: Alfresco/alfresco-build-tools/.github/actions/get-branch-name@v19.17.0
     - name: set TAG_NPM
       shell: bash
       env:
@@ -51,7 +51,7 @@ runs:
         echo "TAG_NPM=${TAG_NPM}" >> $GITHUB_ENV
 
     - name: Setup pnpm
-      uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
     - name: node
       uses: actions/setup-node@v7
       with:
