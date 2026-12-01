@@ -47,6 +47,7 @@ test.describe('Copy Move actions', () => {
       const apiClientFactory = new ApiClientFactory();
       await apiClientFactory.setUpAcaBackend('admin');
       await apiClientFactory.createUser({ username });
+      await apiClientFactory.waitForUser(username);
 
       nodesApi = await NodesApi.initialize(username, username);
       trashcanApi = await TrashcanApi.initialize(username, username);
@@ -55,17 +56,23 @@ test.describe('Copy Move actions', () => {
       siteId = (await sitesApi.createSite(site, Site.VisibilityEnum.PRIVATE)).entry.id;
       const docLibId = await sitesApi.getDocLibId(siteId);
 
-      const consumerId = (await apiClientFactory.createUser({ username: consumerUser })).entry.id;
-      const contributorId = (await apiClientFactory.createUser({ username: contributorUser })).entry.id;
-      const collaboratorId = (await apiClientFactory.createUser({ username: collaboratorUser })).entry.id;
+      await apiClientFactory.createUser({ username: consumerUser });
+      await apiClientFactory.waitForUser(consumerUser);
+      await apiClientFactory.createUser({ username: contributorUser });
+      await apiClientFactory.waitForUser(contributorUser);
+      await apiClientFactory.createUser({ username: collaboratorUser });
+      await apiClientFactory.waitForUser(collaboratorUser);
 
-      await sitesApi.addSiteMember(siteId, consumerId, Site.RoleEnum.SiteConsumer);
-      await sitesApi.addSiteMember(siteId, contributorId, Site.RoleEnum.SiteContributor);
-      await sitesApi.addSiteMember(siteId, collaboratorId, Site.RoleEnum.SiteCollaborator);
+      await sitesApi.addSiteMember(siteId, consumerUser, Site.RoleEnum.SiteConsumer);
+      await sitesApi.addSiteMember(siteId, contributorUser, Site.RoleEnum.SiteContributor);
+      await sitesApi.addSiteMember(siteId, collaboratorUser, Site.RoleEnum.SiteCollaborator);
 
       await nodesApi.createFile(sourceFile, docLibId);
       await nodesApi.createFolder(destinationFolder, docLibId);
-    } catch {}
+    } catch (error) {
+      console.error(`beforeAll failed : ${Utils.extractErrorMessage(error)}`);
+      throw error;
+    }
   });
 
   test.afterAll(async () => {

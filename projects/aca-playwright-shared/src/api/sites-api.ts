@@ -115,6 +115,10 @@ export class SitesApi {
     }
   }
 
+  /**
+   * Adds the user to the site with the given role (or updates the role when the user is already a member),
+   * then waits until the membership with that role is returned by the API.
+   */
   async addSiteMember(siteId: string, userId: string, role: string): Promise<SiteMemberEntry> {
     const memberBody = {
       id: userId,
@@ -122,13 +126,14 @@ export class SitesApi {
     } as SiteMembershipBodyCreate;
 
     try {
-      return this.apiService.sites.createSiteMembership(siteId, memberBody);
+      await this.apiService.sites.createSiteMembership(siteId, memberBody);
     } catch (error) {
-      if (String(error).includes('409')) {
-        return this.updateSiteMember(siteId, userId, role);
+      if (!String(error).includes('409')) {
+        throw error;
       }
-      throw error;
+      await this.updateSiteMember(siteId, userId, role);
     }
+    return this.waitForSiteMember(siteId, userId, role);
   }
 
   async createSiteMembershipRequestForPerson(personId: string, siteId: string): Promise<SiteMembershipRequestEntry> {
@@ -172,6 +177,30 @@ export class SitesApi {
       return this.apiService.sites.deleteSiteMembership(siteId, userId);
     } catch (error) {
       logger.error(`SitesApi deleteSiteMember : catch : ${Utils.extractErrorMessage(error)}`);
+    }
+  }
+
+  /**
+   * Checks every second whether the user is a member of the site with the given role. Throws when it is still not after all retries.
+   * @param siteId The ID of the site.
+   * @param personId The username (person ID) of the member.
+   * @param role The expected site role, for example `Site.RoleEnum.SiteConsumer`.
+   * @param retry How many times to check (default: 30, so about 30 seconds).
+   */
+  private async waitForSiteMember(siteId: string, personId: string, role: string, retry = 30): Promise<SiteMemberEntry> {
+    const getMemberWithRole = async (): Promise<SiteMemberEntry> => {
+      const member = await this.apiService.sites.getSiteMembership(siteId, personId);
+      if (member.entry.role !== role) {
+        throw new Error(`expected role ${role}, got ${member.entry.role}`);
+      }
+      return member;
+    };
+
+    try {
+      return await Utils.retryCall(getMemberWithRole, retry, 1000);
+    } catch (error) {
+      logger.error(`SitesApi waitForSiteMember: ${personId} is not a ${role} of site ${siteId}: ${Utils.extractErrorMessage(error)}`);
+      throw error;
     }
   }
 
