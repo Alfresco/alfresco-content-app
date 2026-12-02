@@ -22,6 +22,7 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { DeletedNodeEntry } from '@alfresco/js-api';
 import { ApiClientFactory } from './api-client-factory';
 import { logger, Utils } from '../utils';
 
@@ -47,6 +48,22 @@ export class TrashcanApi {
       }
     } catch (error) {
       logger.error(`User Actions - emptyTrashcan failed: ${Utils.extractErrorMessage(error)}`);
+    }
+  }
+
+  /**
+   * Checks every second whether the node is in the trashcan. Throws when it is still not there after all retries.
+   * @param nodeId The ID of the deleted node.
+   * @param retry How many times to check (default: 30, so about 30 seconds).
+   */
+  async waitForDeletedNode(nodeId: string, retry = 30): Promise<DeletedNodeEntry> {
+    try {
+      return await Utils.retryCall(() => this.apiService.trashCan.getDeletedNode(nodeId), retry, 1000);
+    } catch (error) {
+      logger.error(
+        `${this.constructor.name} ${this.waitForDeletedNode.name}: node ${nodeId} not found in trashcan: ${Utils.extractErrorMessage(error)}`
+      );
+      throw error;
     }
   }
 }

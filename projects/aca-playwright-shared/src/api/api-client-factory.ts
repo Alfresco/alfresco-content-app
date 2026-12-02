@@ -171,6 +171,20 @@ export class ApiClientFactory {
     }
   }
 
+  /**
+   * Checks every second whether the user exists. Throws when it still does not exist after all retries.
+   * @param username The username (person ID) of the user.
+   * @param retry How many times to check (default: 30, so about 30 seconds).
+   */
+  async waitForUser(username: string, retry = 30): Promise<PersonEntry> {
+    try {
+      return await Utils.retryCall(() => this.people.getPerson(username), retry, 1000);
+    } catch (error) {
+      logger.error(`[API Client Factory] waitForUser: user "${username}" not found: ${Utils.extractErrorMessage(error)}`);
+      throw error;
+    }
+  }
+
   async changePassword(username: string, newPassword: string): Promise<PersonEntry | null> {
     const peopleApi = new PeopleApi(this.alfrescoApi);
 
