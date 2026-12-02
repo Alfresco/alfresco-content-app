@@ -898,7 +898,16 @@
 
     .adf-share-link__actions {
       #{ms.$mat-button} {
-        background-color: var(--theme-grey-text-background-color);
+        outline: 1px solid var(--theme-grey-outline-color);
+
+        @include mat.button-overrides(
+          (
+            text-container-height: 36px,
+            text-container-shape: 8px,
+            text-label-text-weight: var(--theme-font-weight-semi-bold),
+            text-label-text-color: var(--theme-blue-button-color)
+          )
+        );
       }
     }
 
