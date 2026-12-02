@@ -46,6 +46,19 @@ test.describe('Search Results - General', () => {
   const random = Utils.random();
   const username = `user-${random}`;
   const randomDescription = random + '-' + random;
+  const r = Utils.random();
+  const hyphenLib = {
+    name: `${r}-site`,
+    id: `${r}-site`
+  };
+  const mixedLib = {
+    name: `${r}My_Site`,
+    id: `${r}-my-site`
+  };
+  const digitLib = {
+    name: `${r}site2024`,
+    id: `${r}site2024`
+  };
 
   const site1 = {
     name: `lib-${random}-1`,
@@ -99,7 +112,10 @@ test.describe('Search Results - General', () => {
       adminSite3,
       adminSite4,
       adminPrivate,
-      siteRussian.id
+      siteRussian.id,
+      hyphenLib.id,
+      mixedLib.id,
+      digitLib.id
     ]);
   });
 
@@ -135,6 +151,12 @@ test.describe('Search Results - General', () => {
       await sitesAdminApi.createSite(adminPrivate, SITE_VISIBILITY.PRIVATE);
 
       await sitesApi.createSite(siteRussian.name, SITE_VISIBILITY.PUBLIC, '', siteRussian.id);
+      await sitesApi.createSite(hyphenLib.name, undefined, undefined, hyphenLib.id);
+      await sitesApi.createSite(mixedLib.name, undefined, undefined, mixedLib.id);
+      await sitesApi.createSite(digitLib.name, undefined, undefined, digitLib.id);
+      await searchApi.waitForNodes(hyphenLib.id, { expect: 1 });
+      await searchApi.waitForNodes(mixedLib.id, { expect: 1 });
+      await searchApi.waitForNodes(digitLib.id, { expect: 1 });
     } catch (error) {
       console.error(`beforeAll failed: ${Utils.extractErrorMessage(error)}`);
     }
@@ -216,6 +238,27 @@ test.describe('Search Results - General', () => {
     await searchPage.searchWithin(siteRussian.name, 'libraries');
 
     expect(await searchPage.dataTable.isItemPresent(siteRussian.name)).toBe(true);
+  });
+
+  test('[GAP C-065] should find libraries whose names contain hyphen, underscore, mixed case or digits', async ({ searchPage }) => {
+    await searchPage.searchWithin(hyphenLib.name, 'libraries');
+
+    expect(await searchPage.dataTable.isItemPresent(hyphenLib.name)).toBe(true);
+    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
+
+    await searchPage.searchWithin(mixedLib.name, 'libraries');
+
+    expect(await searchPage.dataTable.isItemPresent(mixedLib.name)).toBe(true);
+    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
+
+    await searchPage.searchWithin(`${r}my_site`, 'libraries');
+
+    expect(await searchPage.dataTable.isItemPresent(mixedLib.name)).toBe(true);
+
+    await searchPage.searchWithin(digitLib.name, 'libraries');
+
+    expect(await searchPage.dataTable.isItemPresent(digitLib.name)).toBe(true);
+    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
   });
 
   test('[XAT-5591] Empty Search results - Libraries', async ({ searchPage }) => {
