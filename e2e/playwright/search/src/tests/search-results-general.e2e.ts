@@ -33,12 +33,9 @@ test.describe('Search Results - General', () => {
 
   const random = Utils.random();
   const usernameSearchGeneral = `${random}-user1`;
-  // cspell:disable-next-line
-  const file = `${random}-jsbwf-file.txt`;
-  // cspell:disable-next-line
-  const site = `${random}-vbcmw-site`;
-  // cspell:disable-next-line
-  const folder = `${random}-prnww-folder`;
+  const file = `${random}-file.txt`;
+  const site = `${random}-site`;
+  const folder = `${random}-folder`;
   const w = `${Utils.random()}banana`;
   const upperFile = `${w.toUpperCase()} one`;
   const lowerFile = `${w} two`;
