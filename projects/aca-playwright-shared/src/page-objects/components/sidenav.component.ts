@@ -29,17 +29,17 @@ import { Locator, Page } from '@playwright/test';
 export class SidenavComponent extends BaseComponent {
   private static readonly rootElement = '.adf-layout-container-sidenav';
 
-  private readonly personalFiles = this.getChild(`[data-automation-id='app.navbar.personalFiles']`);
-  private readonly myLibraries = this.getChild(`[data-automation-id='app.navbar.libraries.files']`);
-  private readonly favoriteLibraries = this.getChild(`[data-automation-id='app.navbar.libraries.favorite']`);
-  private readonly shared = this.getChild(`[data-automation-id='app.navbar.shared']`);
-  private readonly recentFiles = this.getChild(`[data-automation-id='app.navbar.recentFiles']`);
-  private readonly favorites = this.getChild(`[data-automation-id='app.navbar.favorites']`);
-  private readonly trash = this.getChild(`[data-automation-id='app.navbar.trashcan']`);
-  private readonly repository = this.getChild(`[data-automation-id="app.navbar.repositoryView"]`);
+  private readonly personalFiles = this.getChildByAutomationId('app.navbar.personalFiles');
+  private readonly myLibraries = this.getChildByAutomationId('app.navbar.libraries.files');
+  private readonly favoriteLibraries = this.getChildByAutomationId('app.navbar.libraries.favorite');
+  private readonly shared = this.getChildByAutomationId('app.navbar.shared');
+  private readonly recentFiles = this.getChildByAutomationId('app.navbar.recentFiles');
+  private readonly favorites = this.getChildByAutomationId('app.navbar.favorites');
+  private readonly trash = this.getChildByAutomationId('app.navbar.trashcan');
+  private readonly repository = this.getChildByAutomationId('app.navbar.repositoryView');
   private readonly sidenavToggle = this.getChild(`.aca-sidenav-header-title-logo`);
   private readonly sidenavExpand = this.page.locator(`[title='Expand navigation menu']`);
-  public expandedSidenav = this.getChild(`[data-automation-id='expanded']`);
+  public expandedSidenav = this.getChildByAutomationId('expanded');
 
   constructor(page: Page) {
     super(page, SidenavComponent.rootElement);

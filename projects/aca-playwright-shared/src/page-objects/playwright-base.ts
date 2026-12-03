@@ -22,7 +22,7 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { logger, LoggerLike, timeouts } from '../utils';
 
 export abstract class PlaywrightBase {
@@ -33,6 +33,8 @@ export abstract class PlaywrightBase {
     this.page = page;
     this.logger = logger;
   }
+
+  protected getElementByAutomationId = (id: string): Locator => this.page.locator(`[data-automation-id='${id}']`);
 
   async spinnerWaitForReload(): Promise<void> {
     const spinner = this.page.locator('[role="progressbar"]');

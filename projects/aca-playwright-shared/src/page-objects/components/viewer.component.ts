@@ -37,19 +37,19 @@ export class ViewerComponent extends BaseComponent {
   public unknownFormat = this.getChild(`adf-viewer-unknown-format .adf-viewer__unknown-format-view`);
   public viewerImage = this.viewerRender.locator('#viewer-image');
   public viewerDocument = this.viewerRender.locator('.adf-pdf-viewer__content [role="document"]');
-  public documentThumbnailButton = this.getChild('[data-automation-id="adf-thumbnails-button"]');
+  public documentThumbnailButton = this.getChildByAutomationId('adf-thumbnails-button');
   public thumbnailsPages = this.getChild('[data-automation-id="adf-thumbnails-content"] adf-pdf-thumb');
-  public thumbnailsCloseButton = this.getChild('[data-automation-id="adf-thumbnails-close"]');
-  public viewerPage = this.getChild('[data-automation-id="adf-page-selector"]');
+  public thumbnailsCloseButton = this.getChildByAutomationId('adf-thumbnails-close');
+  public viewerPage = this.getChildByAutomationId('adf-page-selector');
   public viewerMedia = this.getChild('adf-media-player');
   public viewerSpinner = this.getChild('.adf-viewer-render__loading-screen__spinner');
   public zoomInButton = this.getChild('#viewer-zoom-in-button');
   public zoomOutButton = this.getChild('#viewer-zoom-out-button');
-  public zoomScale = this.getChild('[data-automation-id="adf-page-scale"]');
+  public zoomScale = this.getChildByAutomationId('adf-page-scale');
   public zoomResetButton = this.getChild('#viewer-reset-button');
   public fitToPageButton = this.getChild('#viewer-scale-page-button');
-  public nextFileButton = this.getChild('[data-automation-id="adf-toolbar-next-file"]');
-  public previousFileButton = this.getChild('[data-automation-id="adf-toolbar-pref-file"]');
+  public nextFileButton = this.getChildByAutomationId('adf-toolbar-next-file');
+  public previousFileButton = this.getChildByAutomationId('adf-toolbar-pref-file');
   public noPermissionsView = this.getChild('aca-generic-error');
   public viewDetailsButton = this.getChild('[title="View details"]');
 

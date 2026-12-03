@@ -28,7 +28,7 @@ import { BaseComponent } from './base.component';
 export class DetailsPageComponent extends BaseComponent {
   private static readonly rootElement = '.aca-details-container';
 
-  public reducePanelButton = this.getChild('[data-automation-id="close-library"]');
+  public reducePanelButton = this.getChildByAutomationId('close-library');
   public detailsTabs = this.getChild('.aca-details-tabs');
   public metadataTab = this.getChild('app-metadata-tab');
   public contentMetadata = this.getChild('adf-content-metadata');

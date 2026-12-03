@@ -33,12 +33,12 @@ export class FolderInformationDialogComponent extends BaseComponent {
   }
 
   folderName = this.getChild('.aca-node-info-header');
-  doneButton = this.getChild('[data-automation-id="adf-dialog-actions-confirm"]');
-  folderNumberOfFiles = this.getChild('[data-automation-id="node-info-number-of-files"]');
-  folderSize = this.getChild('[data-automation-id="node-info-size"]');
-  folderLocation = this.getChild('[data-automation-id="node-info-location"]');
-  folderCreationDate = this.getChild('[data-automation-id="node-info-creation-date"]');
-  folderModifiedDate = this.getChild('[data-automation-id="node-info-modify-date"]');
+  doneButton = this.getChildByAutomationId('adf-dialog-actions-confirm');
+  folderNumberOfFiles = this.getChildByAutomationId('node-info-number-of-files');
+  folderSize = this.getChildByAutomationId('node-info-size');
+  folderLocation = this.getChildByAutomationId('node-info-location');
+  folderCreationDate = this.getChildByAutomationId('node-info-creation-date');
+  folderModifiedDate = this.getChildByAutomationId('node-info-modify-date');
 
   async getFolderSizeNumber(): Promise<number> {
     const textContent = await this.folderSize.textContent();

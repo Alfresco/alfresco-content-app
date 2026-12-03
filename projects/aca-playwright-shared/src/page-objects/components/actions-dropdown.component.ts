@@ -72,8 +72,8 @@ export class ActionsDropdownComponent extends BaseComponent {
   private readonly getOptionLocator = (optionName: string): Locator =>
     this.page.locator('[role=listbox] [role=option]', { hasText: optionName }).first();
   private readonly ruleActionLocator = this.getChild('aca-rule-action');
-  private readonly addActionButtonLocator = this.getChild('[data-automation-id="rule-action-list-add-action-button"]');
-  private readonly actionDropdownLocator = this.getChild('[data-automation-id="rule-action-select"]');
+  private readonly addActionButtonLocator = this.getChildByAutomationId('rule-action-list-add-action-button');
+  private readonly actionDropdownLocator = this.getChildByAutomationId('rule-action-select');
   private readonly selectActionLocator = this.actionDropdownLocator.locator('span', { hasText: 'Select an action' });
   private readonly actionAspectNameLocator = '[data-automation-id="header-aspect-name"] .adf-property-field';
   private readonly actionCheckInInputLocator = '[data-automation-id="header-description"] input';

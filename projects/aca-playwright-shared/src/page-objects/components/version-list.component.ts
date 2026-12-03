@@ -29,7 +29,7 @@ import { BaseComponent } from './base.component';
 export class VersionListComponent extends BaseComponent {
   static readonly rootElement = 'adf-version-list';
 
-  readonly loadingBar = this.getChild('[data-automation-id="version-history-loading-bar"]');
+  readonly loadingBar = this.getChildByAutomationId('version-history-loading-bar');
   readonly rows = this.getChild('.adf-version-list-item');
 
   constructor(page: Page, rootElement = VersionListComponent.rootElement) {
@@ -45,7 +45,7 @@ export class VersionListComponent extends BaseComponent {
   }
 
   versionModifiedBy(version: string): Locator {
-    return this.getChild(`[data-automation-id="adf-version-list-item-modified-by-${version}"]`);
+    return this.getChildByAutomationId(`adf-version-list-item-modified-by-${version}`);
   }
 
   actionMenuButton(version: string): Locator {

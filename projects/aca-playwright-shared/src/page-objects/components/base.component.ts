@@ -48,4 +48,15 @@ export abstract class BaseComponent extends PlaywrightBase {
   getChild(cssLocator: string, options?: { hasText?: string | RegExp; has?: Locator }): Locator {
     return this.page.locator(`${this.rootElement} ${cssLocator}`, options);
   }
+
+  /**
+   * Finds an element by its data-automation-id attribute under the root element of component.
+   *
+   * @param id value of the data-automation-id attribute
+   * @param options if you want to localize it by text, then provide an optional hasText
+   * @returns Locator object
+   */
+  getChildByAutomationId(id: string, options?: { hasText?: string | RegExp; has?: Locator }): Locator {
+    return this.getChild(`[data-automation-id='${id}']`, options);
+  }
 }

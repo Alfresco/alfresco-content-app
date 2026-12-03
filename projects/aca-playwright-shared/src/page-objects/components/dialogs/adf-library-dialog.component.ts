@@ -29,8 +29,8 @@ import { Locator, Page } from '@playwright/test';
 export class AdfLibraryDialogComponent extends BaseComponent {
   private static readonly rootElement = 'adf-library-dialog';
 
-  public createButton = this.getChild('[data-automation-id="create-library-id"]');
-  public cancelButton = this.getChild('[data-automation-id="cancel-library-id"]');
+  public createButton = this.getChildByAutomationId('create-library-id');
+  public cancelButton = this.getChildByAutomationId('cancel-library-id');
 
   constructor(page: Page) {
     super(page, AdfLibraryDialogComponent.rootElement);

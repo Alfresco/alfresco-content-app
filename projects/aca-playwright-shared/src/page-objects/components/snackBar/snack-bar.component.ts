@@ -28,9 +28,9 @@ import { BaseComponent } from '../base.component';
 export class SnackBarComponent extends BaseComponent {
   private static readonly rootElement = 'adf-snackbar-content';
 
-  public message = this.getChild('[data-automation-id="adf-snackbar-message-content"]').first();
+  public message = this.getChildByAutomationId('adf-snackbar-message-content').first();
 
-  public actionButton = this.getChild('[data-automation-id="adf-snackbar-message-content-action-button"]');
+  public actionButton = this.getChildByAutomationId('adf-snackbar-message-content-action-button');
 
   public closeIcon = this.getChild('.adf-snackbar-message-content-action-icon');
 

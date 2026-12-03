@@ -29,7 +29,7 @@ export class EditDialog extends BaseComponent {
   private static readonly rootElement = 'adf-folder-dialog';
 
   public editDialog = this.page.locator(EditDialog.rootElement);
-  public titleInput = this.getChild('[data-automation-id="adf-folder-dialog-title"]');
+  public titleInput = this.getChildByAutomationId('adf-folder-dialog-title');
   public cancelButton = this.getChild('#adf-folder-cancel-button');
   public updateButton = this.getChild('#adf-folder-create-button');
   public descriptionInput = this.getChild('#adf-folder-description-input');

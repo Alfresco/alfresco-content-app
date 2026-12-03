@@ -36,7 +36,7 @@ export class SearchFiltersLocation extends BaseComponent {
   public addOptionInput = this.getChild(`[data-automation-id$='adf-search-chip-autocomplete-input']`);
 
   private searchOption(value: string): Locator {
-    return this.page.locator(`[data-automation-id="option-${value}"]`);
+    return this.getElementByAutomationId(`option-${value}`);
   }
 
   async filterByLocation(page: SearchPage, location: string): Promise<void> {

@@ -30,7 +30,7 @@ export class UploadDialog extends BaseComponent {
 
   public uploadDialogContent = this.getChild('.adf-upload-dialog__content');
   public closeButton = this.getChild('#adf-upload-dialog-close');
-  public minimizeButton = this.getChild('[data-automation-id="adf-upload-dialog__toggle-minimize"]');
+  public minimizeButton = this.getChildByAutomationId('adf-upload-dialog__toggle-minimize');
   public uploadDialogMinimized = this.getChild('.adf-upload-dialog--minimized');
 
   constructor(page: Page) {

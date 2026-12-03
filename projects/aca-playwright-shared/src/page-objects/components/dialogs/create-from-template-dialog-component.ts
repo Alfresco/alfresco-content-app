@@ -33,11 +33,11 @@ export class CreateFromTemplateDialogComponent extends BaseComponent {
     super(page, CreateFromTemplateDialogComponent.rootElement);
   }
 
-  cancelButton = this.getChild('[data-automation-id="create-from-template-dialog-cancel-button"]');
-  createButton = this.getChild('[data-automation-id="create-from-template-dialog-create-button"]');
-  getDialogTitle = (text: string): Locator => this.getChild('[data-automation-id="create-from-template-title"]', { hasText: text });
+  cancelButton = this.getChildByAutomationId('create-from-template-dialog-cancel-button');
+  createButton = this.getChildByAutomationId('create-from-template-dialog-create-button');
+  getDialogTitle = (text: string): Locator => this.getChildByAutomationId('create-from-template-title', { hasText: text });
   getDialogLabel = (text: string): Locator => this.getChild('label', { hasText: text });
-  getErrorByText = (text: string): Locator => this.page.locator('[data-automation-id="create-from-template-field-error"]', { hasText: text });
+  getErrorByText = (text: string): Locator => this.getElementByAutomationId('create-from-template-field-error').filter({ hasText: text });
 
   async isErrorMessageDisplayed(errorText: string): Promise<boolean> {
     await this.getErrorByText(errorText).waitFor({ state: 'visible', timeout: timeouts.large });

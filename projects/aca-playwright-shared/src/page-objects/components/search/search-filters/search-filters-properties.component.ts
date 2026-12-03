@@ -33,9 +33,9 @@ export class SearchFiltersProperties extends BaseComponent {
     super(page, SearchFiltersProperties.rootElement);
   }
 
-  public operatorButton = this.getChild(`[data-automation-id='adf-search-properties-file-size-operator']`);
+  public operatorButton = this.getChildByAutomationId('adf-search-properties-file-size-operator');
   public fileSizeInput = this.getChild(`[placeholder$='Enter file size']`);
-  public unitButton = this.getChild(`[data-automation-id='adf-search-properties-file-size-unit']`);
+  public unitButton = this.getChildByAutomationId('adf-search-properties-file-size-unit');
   public fileTypeInput = this.getChild(`[placeholder$='File Type']`);
   public atLeastOption = this.page.locator(`[role="option"]`, { hasText: 'At Least' });
   public atMostOption = this.page.locator(`[role="option"]`, { hasText: 'At Most' });

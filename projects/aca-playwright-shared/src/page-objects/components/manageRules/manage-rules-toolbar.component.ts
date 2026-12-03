@@ -33,12 +33,12 @@ export class RulesToolbarComponent extends BaseComponent {
   }
 
   async clickCreateRuleButton(): Promise<void> {
-    const button = this.getChild('[data-automation-id="manage-rules-create-button"]');
+    const button = this.getChildByAutomationId('manage-rules-create-button');
     await button.click();
   }
 
   async clickLinkRulesButton(): Promise<void> {
-    const button = this.getChild('[data-automation-id="manage-rules-link-button"]');
+    const button = this.getChildByAutomationId('manage-rules-link-button');
     await button.click();
   }
 }

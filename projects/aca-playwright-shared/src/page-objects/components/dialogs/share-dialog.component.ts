@@ -34,16 +34,16 @@ export class ShareDialogComponent extends BaseComponent {
     super(page, ShareDialogComponent.rootElement);
   }
 
-  closeButton = this.getChild('[data-automation-id="adf-share-dialog-close"]');
-  dialogTitle = this.getChild('[data-automation-id="adf-share-dialog-title"]');
+  closeButton = this.getChildByAutomationId('adf-share-dialog-close');
+  dialogTitle = this.getChildByAutomationId('adf-share-dialog-title');
   infoText = this.getChild('.adf-share-link__info').first();
-  shareToggle = this.getChild(`[data-automation-id='adf-share-toggle']`);
-  url = this.getChild(`[data-automation-id='adf-share-link']`);
+  shareToggle = this.getChildByAutomationId('adf-share-toggle');
+  url = this.getChildByAutomationId('adf-share-link');
   urlAction = this.getChild('.adf-input-action');
-  expireToggle = this.getChild(`[data-automation-id='adf-expire-toggle']`);
+  expireToggle = this.getChildByAutomationId('adf-expire-toggle');
   expireInput = this.getChild('input[formcontrolname="time"]');
   datetimePickerButton = this.getChild('[data-automation-id="adf-content-share-expiration-field"] button');
-  dateErrorText = this.getChild('[data-automation-id="adf-share-link-input-warning"]');
+  dateErrorText = this.getChildByAutomationId('adf-share-link-input-warning');
   clockIcon = this.getChild('[adf-icon="timer"]');
 
   dateTimePicker = new DateTimePicker(this.page);

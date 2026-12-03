@@ -31,7 +31,7 @@ export class ManageVersionsDialog extends BaseComponent {
 
   readonly versionList = new VersionListComponent(this.page, `${ManageVersionsDialog.rootElement} ${VersionListComponent.rootElement}`);
 
-  readonly title = this.getChild('[data-automation-id="new-version-uploader-dialog-title"]');
+  readonly title = this.getChildByAutomationId('new-version-uploader-dialog-title');
 
   constructor(page: Page) {
     super(page, ManageVersionsDialog.rootElement);

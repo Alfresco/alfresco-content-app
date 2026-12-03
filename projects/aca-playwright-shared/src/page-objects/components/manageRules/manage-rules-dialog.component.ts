@@ -28,23 +28,23 @@ import { Page } from '@playwright/test';
 export class ManageRulesDialogComponent extends BaseComponent {
   private static readonly rootElement = 'aca-edit-rule-dialog';
 
-  public createRuleButton = this.getChild('[data-automation-id="edit-rule-dialog-submit"]');
+  public createRuleButton = this.getChildByAutomationId('edit-rule-dialog-submit');
   public cancelRuleButton = this.getChild('.aca-edit-rule-dialog__footer button').filter({ hasText: 'Cancel' });
   public ruleNameInputLocator = this.getChild('[id="rule-details-name-input"]');
   public ruleDescriptionInputLocator = this.getChild('[id="rule-details-description-textarea"]');
-  public addConditionButton = this.getChild('[data-automation-id="add-condition-button"]');
-  public addConditionGroupButton = this.getChild('[data-automation-id="add-group-button"]');
-  public fieldDropDown = this.getChild('[data-automation-id="field-select"]');
-  public comparatorDropDown = this.getChild('[data-automation-id="comparator-select"]');
-  public valueField = this.getChild('[data-automation-id="value-input"]');
-  public whenCreatedCheckbox = this.getChild('[data-automation-id="rule-trigger-checkbox-inbound"]');
-  public whenDeletedCheckbox = this.getChild('[data-automation-id="rule-trigger-checkbox-outbound"]');
-  public destinationFolderButton = this.getChild('[data-automation-id="card-textitem-clickable-icon-destination-folder"]');
-  public ruleSubfoldersCheckbox = this.getChild('[data-automation-id="rule-option-checkbox-inheritable"]');
+  public addConditionButton = this.getChildByAutomationId('add-condition-button');
+  public addConditionGroupButton = this.getChildByAutomationId('add-group-button');
+  public fieldDropDown = this.getChildByAutomationId('field-select');
+  public comparatorDropDown = this.getChildByAutomationId('comparator-select');
+  public valueField = this.getChildByAutomationId('value-input');
+  public whenCreatedCheckbox = this.getChildByAutomationId('rule-trigger-checkbox-inbound');
+  public whenDeletedCheckbox = this.getChildByAutomationId('rule-trigger-checkbox-outbound');
+  public destinationFolderButton = this.getChildByAutomationId('card-textitem-clickable-icon-destination-folder');
+  public ruleSubfoldersCheckbox = this.getChildByAutomationId('rule-option-checkbox-inheritable');
   public ruleDisableCheckbox = this.getChild('[data-automation-id="rule-option-checkbox-disabled"] input');
-  public actionsEllipsisButtons = this.getChild('[data-automation-id="rule-action-list-action-menu"]');
-  public actionsEllipsisDelete = this.page.locator('[data-automation-id="rule-action-list-remove-action-button"]');
-  public conditionsEllipsisButtons = this.getChild('[data-automation-id="condition-actions-button"]');
+  public actionsEllipsisButtons = this.getChildByAutomationId('rule-action-list-action-menu');
+  public actionsEllipsisDelete = this.getElementByAutomationId('rule-action-list-remove-action-button');
+  public conditionsEllipsisButtons = this.getChildByAutomationId('condition-actions-button');
   public conditionsEllipsisDelete = this.page.locator('button[title="Remove"]');
 
   constructor(page: Page) {

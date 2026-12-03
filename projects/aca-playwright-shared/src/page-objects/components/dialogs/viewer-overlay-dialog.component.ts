@@ -29,13 +29,13 @@ import { timeouts } from '../../../utils';
 export class ViewerOverlayDialogComponent extends BaseComponent {
   private static readonly rootElement = '.cdk-overlay-pane';
 
-  public copyDialog = this.getChild('[data-automation-id="content-node-selector-title"]');
+  public copyDialog = this.getChildByAutomationId('content-node-selector-title');
   public copyMenuButton = this.getChild('[id="app.viewer.copy"]');
   public deleteMenuButton = this.getChild('[id="app.viewer.delete"]');
   public favoriteMenuButton = this.getChild('[id="app.viewer.favorite.add"]');
   public removeFavoriteMenuButton = this.getChild('[id="app.viewer.favorite.remove"]');
-  public shareDialogTitle = this.getChild('[data-automation-id="adf-share-dialog-title"]');
-  public shareDialogClose = this.getChild('[data-automation-id="adf-share-dialog-close"]');
+  public shareDialogTitle = this.getChildByAutomationId('adf-share-dialog-title');
+  public shareDialogClose = this.getChildByAutomationId('adf-share-dialog-close');
 
   constructor(page: Page, rootElement = ViewerOverlayDialogComponent.rootElement) {
     super(page, rootElement);

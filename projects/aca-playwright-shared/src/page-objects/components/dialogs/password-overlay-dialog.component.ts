@@ -29,10 +29,10 @@ import { timeouts } from '../../../utils';
 export class PasswordOverlayDialogComponent extends BaseComponent {
   private static readonly rootElement = '.cdk-overlay-pane';
 
-  public closeButton = this.getChild('[data-automation-id="adf-password-dialog-close"]');
-  public submitButton = this.getChild('[data-automation-id="adf-password-dialog-submit"]');
-  public passwordInput = this.getChild('[data-automation-id="adf-password-dialog-input"]');
-  public errorMessage = this.getChild('[data-automation-id="adf-password-dialog-error"]');
+  public closeButton = this.getChildByAutomationId('adf-password-dialog-close');
+  public submitButton = this.getChildByAutomationId('adf-password-dialog-submit');
+  public passwordInput = this.getChildByAutomationId('adf-password-dialog-input');
+  public errorMessage = this.getChildByAutomationId('adf-password-dialog-error');
 
   constructor(page: Page, rootElement = PasswordOverlayDialogComponent.rootElement) {
     super(page, rootElement);

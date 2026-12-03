@@ -32,8 +32,8 @@ export class AdfDeleteTrashComponent extends BaseComponent {
     super(page, AdfDeleteTrashComponent.rootElement);
   }
 
-  dialogTitle = this.getChild('[data-automation-id="adf-confirm-dialog-title"]');
-  dialogDescription = this.getChild('[data-automation-id="adf-confirm-dialog-base-message"]');
+  dialogTitle = this.getChildByAutomationId('adf-confirm-dialog-title');
+  dialogDescription = this.getChildByAutomationId('adf-confirm-dialog-base-message');
   deleteButton = this.getChild('[id="adf-confirm-accept"]');
   keepButton = this.getChild('[id="adf-confirm-cancel"]');
 

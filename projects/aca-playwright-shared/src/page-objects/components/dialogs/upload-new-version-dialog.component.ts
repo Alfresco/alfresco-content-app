@@ -29,10 +29,10 @@ export class UploadNewVersionDialog extends BaseComponent {
   private static readonly rootElement = 'adf-new-version-uploader-dialog';
 
   public cancelButton = this.getChild('#adf-new-version-cancel');
-  public uploadButton = this.getChild('[data-automation-id="adf-new-version-file-upload"]');
+  public uploadButton = this.getChildByAutomationId('adf-new-version-file-upload');
   public majorOption = this.getChild('#adf-new-version-major');
   public description = this.getChild('#adf-new-version-text-area');
-  public title = this.getChild(' [data-automation-id="new-version-uploader-dialog-title"]');
+  public title = this.getChildByAutomationId('new-version-uploader-dialog-title');
 
   constructor(page: Page) {
     super(page, UploadNewVersionDialog.rootElement);

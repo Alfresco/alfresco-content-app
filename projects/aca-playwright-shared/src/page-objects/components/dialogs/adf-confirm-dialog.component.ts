@@ -32,8 +32,8 @@ export class AdfConfirmDialogComponent extends BaseComponent {
     super(page, AdfConfirmDialogComponent.rootElement);
   }
 
-  getDialogTitle = (text: string) => this.getChild('[data-automation-id="adf-confirm-dialog-title"]', { hasText: text });
-  getDialogContent = (text: string) => this.getChild('[data-automation-id="adf-confirm-dialog-base-message"]', { hasText: text });
-  okButton = this.getChild('[data-automation-id="adf-confirm-dialog-confirmation"]');
-  cancelButton = this.getChild('[data-automation-id="adf-confirm-dialog-reject"]');
+  getDialogTitle = (text: string) => this.getChildByAutomationId('adf-confirm-dialog-title', { hasText: text });
+  getDialogContent = (text: string) => this.getChildByAutomationId('adf-confirm-dialog-base-message', { hasText: text });
+  okButton = this.getChildByAutomationId('adf-confirm-dialog-confirmation');
+  cancelButton = this.getChildByAutomationId('adf-confirm-dialog-reject');
 }
