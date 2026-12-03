@@ -94,31 +94,6 @@ test.describe('Search Results - General', () => {
     id: `site-russian-id-${random}`
   };
 
-  test.beforeEach(async ({ loginPage }) => {
-    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
-  });
-
-  test.afterAll(async () => {
-    await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed', sitesAdminApi, [
-      site1.id,
-      site2.id,
-      site3.id,
-      site4.id,
-      userSiteModerated,
-      userSitePrivate,
-      userSitePublic,
-      adminSite1,
-      adminSite2,
-      adminSite3,
-      adminSite4,
-      adminPrivate,
-      siteRussian.id,
-      hyphenLib.id,
-      mixedLib.id,
-      digitLib.id
-    ]);
-  });
-
   test.beforeAll(async () => {
     try {
       const apiClientFactory = new ApiClientFactory();
@@ -160,6 +135,31 @@ test.describe('Search Results - General', () => {
     } catch (error) {
       console.error(`beforeAll failed: ${Utils.extractErrorMessage(error)}`);
     }
+  });
+
+  test.beforeEach(async ({ loginPage }) => {
+    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
+  });
+
+  test.afterAll(async () => {
+    await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed', sitesAdminApi, [
+      site1.id,
+      site2.id,
+      site3.id,
+      site4.id,
+      userSiteModerated,
+      userSitePrivate,
+      userSitePublic,
+      adminSite1,
+      adminSite2,
+      adminSite3,
+      adminSite4,
+      adminPrivate,
+      siteRussian.id,
+      hyphenLib.id,
+      mixedLib.id,
+      digitLib.id
+    ]);
   });
 
   test('[XAT-5594] Search library - full name match', async ({ searchPage }) => {

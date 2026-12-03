@@ -87,11 +87,6 @@ test.describe('Search - Filters - Logic', () => {
   const titledFile = `${common} three`;
   const untitledFile = `${common} four`;
 
-  test.beforeEach(async ({ loginPage, searchPage }) => {
-    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
-    await searchPage.navigate();
-  });
-
   test.beforeAll(async () => {
     try {
       const apiClientFactory = new ApiClientFactory();
@@ -132,6 +127,11 @@ test.describe('Search - Filters - Logic', () => {
       console.error(`beforeAll failed: ${Utils.extractErrorMessage(error)}`);
       throw error;
     }
+  });
+
+  test.beforeEach(async ({ loginPage, searchPage }) => {
+    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
+    await searchPage.navigate();
   });
 
   test.afterAll(async () => {
@@ -268,7 +268,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(caseFile2)).toBeVisible();
   });
 
-  test('[XAT-21034] should keep files that have no title when excluding a word found in another file\'s title', async ({ searchPage }) => {
+  test("[XAT-21034] should keep files that have no title when excluding a word found in another file's title", async ({ searchPage }) => {
     await searchPage.searchFilters.logicFilter.click();
     await searchPage.searchFiltersLogic.matchAnyInput.fill(common);
     await searchPage.searchFiltersLogic.excludeInput.fill(t);
@@ -279,16 +279,16 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(untitledFile)).toBeVisible();
   });
 
-    test('[XAT-21035] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
-      await searchPage.searchFilters.logicFilter.click();
-      await searchPage.searchFiltersLogic.matchAllInput.fill(`${c}`);
-      await searchPage.searchFiltersLogic.excludeInput.fill(`${a}`);
-      await searchPage.searchMenuCard.menuCardApply.click();
-      await searchPage.dataTable.spinnerWaitForReload();
+  test('[XAT-21035] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
+    await searchPage.searchFilters.logicFilter.click();
+    await searchPage.searchFiltersLogic.matchAllInput.fill(`${c}`);
+    await searchPage.searchFiltersLogic.excludeInput.fill(`${a}`);
+    await searchPage.searchMenuCard.menuCardApply.click();
+    await searchPage.dataTable.spinnerWaitForReload();
 
-      expect(await searchPage.dataTable.getRowsCount()).toBe(1);
-      await expect(searchPage.dataTable.getRowByName(bFileABC.name)).toBeVisible();
-      await expect(searchPage.dataTable.getRowByName(phraseFileABC.name)).toBeHidden();
-      await expect(searchPage.dataTable.getRowByName(singleFileABC.name)).toBeHidden();
-    });
+    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
+    await expect(searchPage.dataTable.getRowByName(bFileABC.name)).toBeVisible();
+    await expect(searchPage.dataTable.getRowByName(phraseFileABC.name)).toBeHidden();
+    await expect(searchPage.dataTable.getRowByName(singleFileABC.name)).toBeHidden();
   });
+});
