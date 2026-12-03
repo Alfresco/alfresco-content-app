@@ -57,6 +57,6 @@ export abstract class BaseComponent extends PlaywrightBase {
    * @returns Locator object
    */
   getChildByAutomationId(id: string, options?: { hasText?: string | RegExp; has?: Locator }): Locator {
-    return this.getChild(`[data-automation-id='${id}']`, options);
+    return this.getChild(this.automationIdSelector(id), options);
   }
 }

@@ -34,7 +34,9 @@ export abstract class PlaywrightBase {
     this.logger = logger;
   }
 
-  protected getElementByAutomationId = (id: string): Locator => this.page.locator(`[data-automation-id='${id}']`);
+  protected automationIdSelector = (id: string): string => `[data-automation-id="${id.replace(/["\\]/g, '\\$&')}"]`;
+
+  protected getElementByAutomationId = (id: string): Locator => this.page.locator(this.automationIdSelector(id));
 
   async spinnerWaitForReload(): Promise<void> {
     const spinner = this.page.locator('[role="progressbar"]');
