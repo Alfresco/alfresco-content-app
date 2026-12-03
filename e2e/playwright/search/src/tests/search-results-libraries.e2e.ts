@@ -240,7 +240,7 @@ test.describe('Search Results - General', () => {
     expect(await searchPage.dataTable.isItemPresent(siteRussian.name)).toBe(true);
   });
 
-  test('[GAP C-065] should find libraries whose names contain hyphen, underscore, mixed case or digits', async ({ searchPage }) => {
+  test('[XAT-21037] should find libraries whose names contain hyphen, underscore, mixed case or digits', async ({ searchPage }) => {
     await searchPage.searchWithin(hyphenLib.name, 'libraries');
 
     expect(await searchPage.dataTable.isItemPresent(hyphenLib.name)).toBe(true);

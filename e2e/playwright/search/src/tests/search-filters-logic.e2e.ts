@@ -222,7 +222,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(logicFile2.name)).toBeVisible();
   });
 
-  test('[GAP A-052/A-055] should match the exact phrase only when words are adjacent and in order', async ({ searchPage }) => {
+  test('[XAT-21030] should match the exact phrase only when words are adjacent and in order', async ({ searchPage }) => {
     await searchPage.searchFilters.logicFilter.click();
     await searchPage.searchFiltersLogic.matchExactInput.fill(`${w1} ${w2}`);
     await searchPage.searchMenuCard.menuCardApply.click();
@@ -234,7 +234,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(reversedFile.name)).toBeHidden();
   });
 
-  test('[GAP A-053] should not match the exact phrase when the word order is reversed', async ({ searchPage }) => {
+  test('[XAT-21031] should not match the exact phrase when the word order is reversed', async ({ searchPage }) => {
     await searchPage.searchFilters.logicFilter.click();
     await searchPage.searchFiltersLogic.matchExactInput.fill(`${w2} ${w1}`);
     await searchPage.searchMenuCard.menuCardApply.click();
@@ -246,7 +246,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(gapFile.name)).toBeHidden();
   });
 
-  test('[GAP A-102] should hide the excluded file when Exclude is used with no other term', async ({ searchPage }) => {
+  test('[XAT-21032] should hide the excluded file when Exclude is used with no other term', async ({ searchPage }) => {
     await searchPage.searchFilters.logicFilter.click();
     await searchPage.searchFiltersLogic.excludeInput.fill(excludeOnlyWord);
     await searchPage.searchMenuCard.menuCardApply.click();
@@ -257,7 +257,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(otherFile)).toBeVisible();
   });
 
-  test('[GAP A-098] should exclude regardless of the letter case of the excluded word', async ({ searchPage }) => {
+  test('[XAT-21033] should exclude regardless of the letter case of the excluded word', async ({ searchPage }) => {
     await searchPage.searchFilters.logicFilter.click();
     await searchPage.searchFiltersLogic.matchAnyInput.fill(common);
     await searchPage.searchFiltersLogic.excludeInput.fill(w.toUpperCase());
@@ -268,7 +268,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(caseFile2)).toBeVisible();
   });
 
-  test('[GAP A-104] should keep files that have no title when excluding a word found in another file\'s title', async ({ searchPage }) => {
+  test('[XAT-21034] should keep files that have no title when excluding a word found in another file\'s title', async ({ searchPage }) => {
     await searchPage.searchFilters.logicFilter.click();
     await searchPage.searchFiltersLogic.matchAnyInput.fill(common);
     await searchPage.searchFiltersLogic.excludeInput.fill(t);
@@ -279,7 +279,7 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(untitledFile)).toBeVisible();
   });
 
-    test('[GAP A-097] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
+    test('[XAT-21035] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
       await searchPage.searchFilters.logicFilter.click();
       await searchPage.searchFiltersLogic.matchAllInput.fill(`${c}`);
       await searchPage.searchFiltersLogic.excludeInput.fill(`${a}`);

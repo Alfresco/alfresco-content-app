@@ -114,7 +114,7 @@ test.describe('Search Results - General', () => {
     expect(await searchPage.dataTable.isItemPresent(site)).toBe(true);
   });
 
-  test('[GAP A-017] should find files regardless of letter case in the search term', async ({ searchPage }) => {
+  test('[XAT-21036] should find files regardless of letter case in the search term', async ({ searchPage }) => {
     const mixedCaseWord = Array.from(w, (character, index) => (index % 2 === 0 ? character.toUpperCase() : character.toLowerCase())).join('');
     await searchPage.searchWithin(mixedCaseWord, 'filesAndFolders');
 
