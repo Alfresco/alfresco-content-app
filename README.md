@@ -13,6 +13,7 @@ Please refer to the public [documentation](https://alfresco-content-app.netlify.
 
 | ACA   | ADF           | ACS        | Node | Angular |
 |-------|---------------|------------|------|---------|
+| 9.0.x | 10.0.0        | 26.x       | 24.x | 21.x    |
 | 8.0.x | 9.0.0         | 26.x       | 24.x | 20.x    |
 | 7.5.x | 8.5.0         | 26.x       | 24.x | 19.x    |
 | 7.4.x | 8.4.1         | 26.x       | 24.x | 19.x    |

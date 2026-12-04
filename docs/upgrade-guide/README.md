@@ -9,6 +9,7 @@ Below are links to the upgrade guides notes for released versions
 
 ## Contents
 
+- [Upgrade from v8.0.0 to v9.0.0](upgrade800-900.md)
 - [Upgrade from v7.5.0 to v8.0.0](upgrade750-800.md)
 - [Upgrade from v7.4.1 to v7.5.0](upgrade741-750.md)
 - [Upgrade from v7.3.0 to v7.4.1](upgrade730-741.md)

@@ -58,4 +58,5 @@
   - [Upgrade from v7.3.0 to v7.4.1](/upgrade-guide/upgrade730-741)
   - [Upgrade from v7.4.1 to v7.5.0](/upgrade-guide/upgrade741-750)
   - [Upgrade from v7.5.0 to v8.0.0](/upgrade-guide/upgrade750-800)
+  - [Upgrade from v8.0.0 to v9.0.0](/upgrade-guide/upgrade800-900)
 - [Get help](/help)
