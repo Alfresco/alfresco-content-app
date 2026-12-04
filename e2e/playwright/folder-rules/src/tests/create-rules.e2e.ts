@@ -97,7 +97,7 @@ test.describe('Folder Rules Actions', () => {
     await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed');
   });
 
-  test.describe('[XAT-883] - Folder Rules Actions', () => {
+  test.describe('[XAT-883] - Folder Rules Actions - Create a rule with symbols in its name and description', () => {
     test.beforeAll(async () => {
       folder883Id = (await nodesApi.createFolder(folder883)).entry.id;
     });
@@ -115,7 +115,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-884] - Folder Rules Actions', () => {
+  test.describe('[XAT-884] - Folder Rules Actions - Create a rule and link it to an existing folder', () => {
     test.beforeAll(async () => {
       folder884Id = (await nodesApi.createFolder(folder884)).entry.id;
       folder884SecondId = (await nodesApi.createFolder(folder884Second)).entry.id;
@@ -140,7 +140,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-885] - Folder Rules Actions', () => {
+  test.describe('[XAT-885] - Folder Rules Actions - Create a rule in a folder and inherit it in a subfolder (Rule applies to subfolders)', () => {
     test.beforeAll(async () => {
       folder885Id = (await nodesApi.createFolder(folder885)).entry.id;
       folder885ChildId = (await nodesApi.createFolder(folder885Child, folder885Id)).entry.id;
@@ -159,7 +159,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-886] - Folder Rules Actions', () => {
+  test.describe('[XAT-886] - Folder Rules Actions - Create a rule and press cancel', () => {
     test.beforeAll(async () => {
       folder886Id = (await nodesApi.createFolder(folder886)).entry.id;
     });
@@ -173,7 +173,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-887] - Folder Rules Actions', () => {
+  test.describe('[XAT-887] - Folder Rules Actions - Create a disabled rule', () => {
     test.beforeAll(async () => {
       folder887Id = (await nodesApi.createFolder(folder887)).entry.id;
     });
@@ -189,7 +189,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-888] - Folder Rules Actions', () => {
+  test.describe('[XAT-888] - Folder Rules Actions - Create a rule with multiple actions', () => {
     test.beforeAll(async () => {
       folder888Id = (await nodesApi.createFolder(folder888)).entry.id;
     });
@@ -218,7 +218,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-889] - Folder Rules Actions', () => {
+  test.describe('[XAT-889] - Folder Rules Actions - Create a rule which runs when items are deleted or leave a folder', () => {
     test.beforeAll(async () => {
       folder889Id = (await nodesApi.createFolder(folder889)).entry.id;
       folder889SecondId = (await nodesApi.createFolder(folder889Second)).entry.id;
@@ -251,7 +251,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-890] - Folder Rules Actions', () => {
+  test.describe('[XAT-890] - Folder Rules Actions - Create a rule which adds multiple aspects when its ran', () => {
     test.beforeAll(async () => {
       folder890Id = (await nodesApi.createFolder(folder890)).entry.id;
     });
@@ -272,7 +272,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-891] - Folder Rules Actions', () => {
+  test.describe('[XAT-891] - Folder Rules Actions - Prevent rule creation after clicking on cancel during selecting destination folder', () => {
     test.beforeAll(async () => {
       folder891Id = (await nodesApi.createFolder(folder891)).entry.id;
     });
@@ -290,7 +290,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-892] - Folder Rules Actions', () => {
+  test.describe('[XAT-892] - Folder Rules Actions - Prevent rule creation when missing any required field for action', () => {
     test.beforeAll(async () => {
       folder892Id = (await nodesApi.createFolder(folder892)).entry.id;
     });
@@ -306,7 +306,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-893] - Folder Rules Actions', () => {
+  test.describe('[XAT-893] - Folder Rules Actions - Removing values from required fields should restore disabled state for Create button', () => {
     test.beforeAll(async () => {
       folder893Id = (await nodesApi.createFolder(folder893)).entry.id;
     });
@@ -322,7 +322,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-894] - Folder Rules Actions', () => {
+  test.describe('[XAT-894] - Folder Rules Actions - Create rule with filled required fields and empty optional fields', () => {
     test.beforeAll(async () => {
       folder894Id = (await nodesApi.createFolder(folder894)).entry.id;
     });
@@ -338,7 +338,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-895] - Folder Rules Actions', () => {
+  test.describe('[XAT-895] - Folder Rules Actions - Create a rule with multiple conditions utilising all available comparators and conditions', () => {
     test.beforeAll(async () => {
       folder895Id = (await nodesApi.createFolder(folder895)).entry.id;
     });
@@ -364,7 +364,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-896] - Folder Rules Actions', () => {
+  test.describe('[XAT-896] - Folder Rules Actions - Create a rule with multiple groups utilising all available comparators and conditions', () => {
     test.beforeAll(async () => {
       folder896Id = (await nodesApi.createFolder(folder896)).entry.id;
     });
@@ -387,7 +387,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-910] - Folder Rules Actions', () => {
+  test.describe('[XAT-910] - Folder Rules Actions - Create a rule and disable it', () => {
     test.beforeAll(async () => {
       folder910Id = (await nodesApi.createFolder(folder910)).entry.id;
     });

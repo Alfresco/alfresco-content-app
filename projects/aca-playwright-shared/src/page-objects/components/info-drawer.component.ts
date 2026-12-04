@@ -93,6 +93,7 @@ export class InfoDrawerComponent extends BaseComponent {
   public categoriesItemRemoveButton = this.categoriesManagement.locator('[data-automation-id="categories-remove-category-button"]');
   public categoriesCreatedList = this.getChild('.adf-metadata-categories');
   public generalInfoAccordion = this.getChild('[data-automation-id="adf-metadata-group-properties"]');
+  public getMetadataGroup = (groupTitle: string): Locator => this.getChild(`[data-automation-id="adf-metadata-group-${groupTitle}"]`);
   public generalInfoProperties = this.generalInfoAccordion.locator('.adf-property');
   public generalInfoEditButton = this.getChild('[data-automation-id="meta-data-general-info-edit"]');
   public exifInfoAccordion = this.getChild('[data-automation-id="adf-metadata-group-APP.CONTENT_METADATA.EXIF_GROUP_TITLE"]').first();
