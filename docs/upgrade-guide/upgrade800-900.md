@@ -66,7 +66,8 @@ Update the `package.json` file with the latest library versions:
 }
 ```
 
-Other notable moves: the whole `@angular/*` toolchain `20.3 → 21.2`, `@ngrx/*` `~20.1.0 → 21.1.1` (pinned, no longer a
+Other notable moves: the `@angular/*` framework packages (`core`, `common`, `animations`, ...) `20.3 → 21.2`, while
+`@angular/material` and `@angular/cdk` move from `20.2` to `21.2`, `@ngrx/*` `~20.1.0 → 21.1.1` (pinned, no longer a
 `~` range), `@angular-eslint/*` `20.7 → 21.4`, `@typescript-eslint/parser` `8.55 → 8.71`, `@nx/*` `22 → 23` (`nx` `23.0.1 → 23.2.1`),
 `ng-packagr` `20 → 21`, `@mat-datetimepicker/core` `16 → 17`, `eslint-plugin-jsdoc` `50 → 65`,
 `jasmine-spec-reporter` `5 → 7`, `@alfresco/adf-cli` / `@alfresco/eslint-plugin-eslint-angular` to `10.0.0`.
@@ -76,8 +77,9 @@ see PRODSEC-14047 / 16646 / 16650). The `node-fetch` override moved from `packag
 (`@module-federation/sdk>node-fetch`).
 
 The published library packages (`@alfresco/aca-content`, `@alfresco/aca-shared`) now declare `^21.2.0` Angular peers and
-`^21.1.0` NgRx peers. Their `zone.js` peer range is **unchanged** (`^0.14.0 || ^0.15.0`) although the app itself uses
-`0.16.3`; if your package manager reports a peer warning, override it.
+`^21.1.0` NgRx peers. Their `zone.js` peer range changed from `^0.14.0 || ^0.15.0` to `^0.15.0 || ^0.16.0`, matching
+what Angular 21 accepts (`~0.15.0 || ~0.16.0`) and including the `0.16.3` used by the app. `zone.js` `0.14.x` is no
+longer supported.
 
 Clean `node_modules` and the lockfile, then reinstall (see [pnpm replaces npm](#pnpm-replaces-npm)).
 
