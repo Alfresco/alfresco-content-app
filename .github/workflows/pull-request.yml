@@ -220,8 +220,6 @@ jobs:
             id: 21
           - name: "a11y-personal-files"
             id: 22
-          - name: "folder-rules-actions"
-            id: 23
     steps:
       - name: Free hosted runner disk space
         uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@482401ef42e6503cfa54d5873f1a768a0ecb3e0e # v19.11.0
