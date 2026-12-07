@@ -140,9 +140,18 @@ export class InfoDrawerComponent extends BaseComponent {
   }
 
   async expandMetadataGroup(groupTitle: string): Promise<void> {
-    const groupHeader = this.getMetadataGroup(groupTitle).locator('.adf-metadata-properties-header');
-    if ((await groupHeader.getAttribute('aria-expanded')) !== 'true') {
-      await groupHeader.click();
+    await this.expandMetadataPanel(this.getMetadataGroup(groupTitle));
+  }
+
+  async expandMetadataGroupWithProperty(propertyKey: string): Promise<void> {
+    const propertyValue = this.page.locator(`[data-automation-id="card-textitem-value-properties.${propertyKey}"]`);
+    await this.expandMetadataPanel(this.getChild('.adf-content-metadata-panel', { has: propertyValue }));
+  }
+
+  private async expandMetadataPanel(metadataPanel: Locator): Promise<void> {
+    const panelHeader = metadataPanel.locator('.adf-metadata-properties-header');
+    if ((await panelHeader.getAttribute('aria-expanded')) !== 'true') {
+      await panelHeader.click();
     }
   }
 }

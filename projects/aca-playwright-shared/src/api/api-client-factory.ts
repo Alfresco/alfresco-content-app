@@ -34,6 +34,7 @@ import {
   SearchApi,
   SecurityGroupsApi,
   SecurityMarksApi,
+  AuthorityClearanceApi,
   ActionsApi,
   SitesApi,
   UploadApi,
@@ -83,6 +84,7 @@ export class ApiClientFactory {
   public search: SearchApi;
   public securityGroupsApi: SecurityGroupsApi;
   public securityMarksApi: SecurityMarksApi;
+  public authorityClearanceApi: AuthorityClearanceApi;
   public actionsApi: ActionsApi;
   public contentClient: ContentClient;
   public share: SharedlinksApi;
@@ -106,6 +108,7 @@ export class ApiClientFactory {
     this.search = new SearchApi(this.alfrescoApi);
     this.securityGroupsApi = new SecurityGroupsApi(this.alfrescoApi);
     this.securityMarksApi = new SecurityMarksApi(this.alfrescoApi);
+    this.authorityClearanceApi = new AuthorityClearanceApi(this.alfrescoApi);
     this.actionsApi = new ActionsApi(this.alfrescoApi);
     this.contentClient = new ContentClient(config, '/alfresco');
     this.share = new SharedlinksApi(this.alfrescoApi);

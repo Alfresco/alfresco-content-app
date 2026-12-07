@@ -23,7 +23,17 @@
  */
 
 import { expect } from '@playwright/test';
-import { ApiClientFactory, NodesApi, RulesApi, test, TEST_FILES, TrashcanApi, UploadApi, Utils } from '@alfresco/aca-playwright-shared';
+import {
+  ApiClientFactory,
+  NodesApi,
+  RulesApi,
+  SecurityMarksApi,
+  test,
+  TEST_FILES,
+  TrashcanApi,
+  UploadApi,
+  Utils
+} from '@alfresco/aca-playwright-shared';
 
 test.use({ launchOptions: { slowMo: 500 } });
 
@@ -147,6 +157,81 @@ test.describe('Folder Rules Actions', () => {
       await personalFiles.page.reload({ waitUntil: 'load' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(simpleWorkflowApproveFolderName);
       await expect(personalFiles.dataTable.getRowByName(simpleWorkflowFileName)).toBeVisible();
+    });
+  });
+
+  test.describe('[XAT-21041] - Folder Rules Actions - Can create a folder rule with Apply Security Marks action', () => {
+    const applySecurityMarksFolderName = `folder-apply-security-marks-${Utils.random()}`;
+    const applySecurityMarksFileName = `file-apply-security-marks-${Utils.random()}.txt`;
+    const applySecurityMarksRuleName = `rule-apply-security-marks-${Utils.random()}`;
+    const applySecurityMarksGroupName = `security-group-apply-security-marks-${Utils.random()}`;
+    const applySecurityMarksMarkName = `security-mark-apply-security-marks-${Utils.random()}`;
+    const applySecurityMarksNamesProperty = 'sc:securityMarksSearch';
+    let applySecurityMarksAdminSecurityMarksApi: SecurityMarksApi;
+    let applySecurityMarksAdminNodesApi: NodesApi;
+    let applySecurityMarksFolderId: string;
+    let applySecurityMarksGroupId: string;
+    let applySecurityMarksMarkId: string;
+
+    test.beforeAll(async () => {
+      applySecurityMarksAdminSecurityMarksApi = await SecurityMarksApi.initialize('admin');
+      applySecurityMarksAdminNodesApi = await NodesApi.initialize('admin');
+
+      applySecurityMarksGroupId = await applySecurityMarksAdminSecurityMarksApi.createSecurityGroup(applySecurityMarksGroupName);
+      applySecurityMarksMarkId = await applySecurityMarksAdminSecurityMarksApi.createSecurityMark(
+        applySecurityMarksGroupId,
+        applySecurityMarksMarkName
+      );
+      await applySecurityMarksAdminSecurityMarksApi.addClearance(username, applySecurityMarksGroupId, applySecurityMarksMarkId);
+
+      applySecurityMarksFolderId = (await nodesApi.createFolder(applySecurityMarksFolderName)).entry.id;
+      const applySecurityMarksRule = await rulesApi.createRule(applySecurityMarksFolderId, {
+        name: applySecurityMarksRuleName,
+        isEnabled: true,
+        triggers: ['inbound'],
+        actions: [
+          {
+            actionDefinitionId: 'apply-security-marks',
+            params: { securityGroupId: applySecurityMarksGroupId, securityMarkId: applySecurityMarksMarkId }
+          }
+        ]
+      });
+      expect(applySecurityMarksRule.id, `Rule ${applySecurityMarksRuleName} was not created`).toBeTruthy();
+
+      const applySecurityMarksUpload = await uploadApi.uploadFile(TEST_FILES.TXT.path, applySecurityMarksFileName, applySecurityMarksFolderId);
+      const applySecurityMarksFile = await nodesApi.getNodeById(applySecurityMarksUpload.entry.id, { include: ['aspectNames'] });
+      expect(applySecurityMarksFile.entry.aspectNames, `Rule ${applySecurityMarksRuleName} was not applied`).toContain('sc:secured');
+    });
+
+    test.afterAll(async () => {
+      try {
+        await applySecurityMarksAdminNodesApi.deleteNodeById(applySecurityMarksFolderId);
+        await applySecurityMarksAdminSecurityMarksApi.deleteSecurityGroup(applySecurityMarksGroupId, [applySecurityMarksMarkId]);
+      } catch (error) {
+        console.error(`afterAll failed : ${Utils.extractErrorMessage(error)}`);
+      }
+    });
+
+    test('[XAT-21041] Can create a folder rule with Apply Security Marks action', async ({ personalFiles }) => {
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${applySecurityMarksFolderId}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(applySecurityMarksFolderName);
+      await expect(personalFiles.dataTable.getRowByName(applySecurityMarksFileName)).toBeVisible();
+
+      await personalFiles.dataTable.selectItems(applySecurityMarksFileName);
+      await personalFiles.acaHeader.viewDetails.click();
+      await expect(personalFiles.infoDrawer.infoDrawerPanel).toBeVisible();
+      await personalFiles.infoDrawer.expandMetadataGroupWithProperty(applySecurityMarksNamesProperty);
+      await expect(personalFiles.infoDrawer.getMetadataPropertyValue(applySecurityMarksNamesProperty)).toHaveValue(
+        `${applySecurityMarksGroupName}:${applySecurityMarksMarkName}`
+      );
+
+      await applySecurityMarksAdminSecurityMarksApi.removeClearance(username, applySecurityMarksGroupId, applySecurityMarksMarkId);
+      await expect.poll(() => nodesApi.getNodeIdFromParent(applySecurityMarksFileName, applySecurityMarksFolderId)).toBe('');
+
+      await personalFiles.reload();
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(applySecurityMarksFolderName);
+      await expect(personalFiles.dataTable.getEmptyFolderLocator).toBeVisible();
+      await expect(personalFiles.dataTable.getRowByName(applySecurityMarksFileName)).toBeHidden();
     });
   });
 });

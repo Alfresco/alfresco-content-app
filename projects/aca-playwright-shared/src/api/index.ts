@@ -36,3 +36,4 @@ export * from './trashcan-api';
 export * from './queries-api';
 export * from './categories-api';
 export * from './tags-api';
+export * from './security-marks-api';
