@@ -128,7 +128,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await Utils.deleteNodesSitesEmptyTrashcan(otherUserNodesApi, otherUserTrashcanApi, 'afterAll failed for the second user');
   });
 
-  test('[XAT-TBD-02] Page is restored on every return to the parent, not only the first time', async ({ personalFiles }) => {
+  test('[XAT-21064] Page is restored on every return to the parent, not only the first time', async ({ personalFiles }) => {
     await goToSecondPage(personalFiles);
 
     await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
@@ -145,7 +145,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await expectSecondPage(personalFiles, 'page 2 should still be restored after the second back');
   });
 
-  test('[XAT-TBD-03] Breadcrumb navigation up to the parent restores its stored page', async ({ personalFiles }) => {
+  test('[XAT-21065] Breadcrumb navigation up to the parent restores its stored page', async ({ personalFiles }) => {
     await goToSecondPage(personalFiles);
 
     await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
@@ -158,7 +158,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await expectSecondPage(personalFiles, 'breadcrumb navigation should restore the stored page');
   });
 
-  test('[XAT-TBD-15] Forward restores the page of each list, not only the most recent one', async ({ personalFiles }) => {
+  test('[XAT-21066] Forward restores the page of each list, not only the most recent one', async ({ personalFiles }) => {
     await goToSecondPage(personalFiles);
 
     await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
@@ -188,7 +188,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await expect(personalFiles.breadcrumb.currentItem, 'forward should re-enter the nested folder').toHaveText(childFolderOnPage2);
   });
 
-  test('[XAT-TBD-05] Stored page is discarded when leaving and re-entering via a different context', async ({ personalFiles, myLibrariesPage }) => {
+  test('[XAT-21067] Stored page is discarded when leaving and re-entering via a different context', async ({ personalFiles, myLibrariesPage }) => {
     await goToSecondPage(personalFiles);
 
     await myLibrariesPage.navigate();
@@ -199,7 +199,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await expectFirstPage(personalFiles, 'changing context should reset pagination to page 1');
   });
 
-  test('[XAT-TBD-06] Falls back to the first page when the stored page no longer exists', async ({ personalFiles }) => {
+  test('[XAT-21068] Falls back to the first page when the stored page no longer exists', async ({ personalFiles }) => {
     const shrinkingParent = `shrinking-${Utils.random()}`;
     const shrinkingParentId = (await nodesApi.createFolder(shrinkingParent)).entry.id;
     const shrinkingFolders = Array.from({ length: TOTAL_FOLDERS }, (_, index) => `shrink-${String(index).padStart(3, '0')}`);
@@ -232,7 +232,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await expect(personalFiles.dataTable.getRowLocator, 'list should not be empty after the fallback').toHaveCount(remainingItems);
   });
 
-  test('[XAT-TBD-14] Page is restored after opening the full details page and going back', async ({ personalFiles }) => {
+  test('[XAT-21069] Page is restored after opening the full details page and going back', async ({ personalFiles }) => {
     await goToSecondPage(personalFiles);
 
     await personalFiles.dataTable.selectItems(folderOnPage2);
@@ -250,7 +250,7 @@ test.describe('Pagination memory - browser history navigation', () => {
   });
 
   test.describe('page refresh', () => {
-    test('[XAT-TBD-08] Parent page is restored when going back after refreshing inside a folder', async ({ personalFiles }) => {
+    test('[XAT-21070] Parent page is restored when going back after refreshing inside a folder', async ({ personalFiles }) => {
       await goToSecondPage(personalFiles);
 
       await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
@@ -266,7 +266,7 @@ test.describe('Pagination memory - browser history navigation', () => {
       await expectSecondPage(personalFiles, 'page 2 should be restored from storage after a refresh');
     });
 
-    test('[XAT-TBD-09] Stored page is not shared with another user after re-login', async ({ personalFiles, loginPage }) => {
+    test('[XAT-21071] Stored page is not shared with another user after re-login', async ({ personalFiles, loginPage }) => {
       await goToSecondPage(personalFiles);
 
       await loginPage.logoutUser();
@@ -282,7 +282,7 @@ test.describe('Pagination memory - browser history navigation', () => {
   });
 
   test.describe('multi-step navigation', () => {
-    test('[XAT-TBD-10] Each level of a nested hierarchy keeps its own page across repeated back steps', async ({ personalFiles }) => {
+    test('[XAT-21072] Each level of a nested hierarchy keeps its own page across repeated back steps', async ({ personalFiles }) => {
       await goToSecondPage(personalFiles);
 
       await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
@@ -305,7 +305,7 @@ test.describe('Pagination memory - browser history navigation', () => {
       await expectSecondPage(personalFiles, 'parent folder should return to its own page 2');
     });
 
-    test('[XAT-TBD-11] Page survives repeated back and forward cycles', async ({ personalFiles }) => {
+    test('[XAT-21073] Page survives repeated back and forward cycles', async ({ personalFiles }) => {
       const cycles = 3;
 
       await goToSecondPage(personalFiles);
@@ -333,7 +333,7 @@ test.describe('Pagination memory - browser history navigation', () => {
       await expectSecondPage(personalFiles, 'page 2 should still be correct after the final back');
     });
 
-    test('[XAT-TBD-21] Sort order and page are both preserved when returning to the folder', async ({ personalFiles }) => {
+    test('[XAT-21074] Sort order and page are both preserved when returning to the folder', async ({ personalFiles }) => {
       const descendingNames = [...folderNames].reverse();
       const firstRowOnPage2Desc = descendingNames[PAGE_2_FIRST_INDEX];
       const firstRowOnPage2Asc = folderNames[PAGE_2_FIRST_INDEX];
@@ -367,7 +367,7 @@ test.describe('Pagination memory - browser history navigation', () => {
       }
     });
 
-    test('[XAT-TBD-12] A custom page size is restored along with the page number', async ({ personalFiles }) => {
+    test('[XAT-21075] A custom page size is restored along with the page number', async ({ personalFiles }) => {
       await goToFolder(personalFiles, parentId);
 
       try {
@@ -391,7 +391,7 @@ test.describe('Pagination memory - browser history navigation', () => {
       }
     });
 
-    test('[XAT-TBD-13] Page is retained after opening and closing a file in the viewer', async ({ personalFiles }) => {
+    test('[XAT-21076] Page is retained after opening and closing a file in the viewer', async ({ personalFiles }) => {
       await goToFolder(personalFiles, viewerParentId);
       await personalFiles.pagination.clickOnNextPage();
       await personalFiles.dataTable.spinnerWaitForReload();

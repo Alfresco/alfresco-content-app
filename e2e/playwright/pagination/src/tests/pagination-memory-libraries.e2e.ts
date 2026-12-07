@@ -105,7 +105,7 @@ test.describe('Pagination memory - libraries', () => {
     await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed');
   });
 
-  test('[XAT-TBD-17] The library list and the library contents each keep their own page', async ({ myLibrariesPage }) => {
+  test('[XAT-21077] The library list and the library contents each keep their own page', async ({ myLibrariesPage }) => {
     await goToLibrariesSecondPage(myLibrariesPage);
 
     await myLibrariesPage.dataTable.performClickFolderOrFileToOpen(libraryOnPage2);
@@ -135,7 +135,7 @@ test.describe('Pagination memory - libraries', () => {
     await expect(myLibrariesPage.dataTable.getRowByName(libraryOnPage2), 'library list page 2 content should be shown').toBeVisible();
   });
 
-  test('[XAT-TBD-18] Library list page is restored when navigating forward again', async ({ myLibrariesPage }) => {
+  test('[XAT-21078] Library list page is restored when navigating forward again', async ({ myLibrariesPage }) => {
     await goToLibrariesSecondPage(myLibrariesPage);
 
     await myLibrariesPage.dataTable.performClickFolderOrFileToOpen(libraryOnPage2);
@@ -154,7 +154,7 @@ test.describe('Pagination memory - libraries', () => {
     await expect(myLibrariesPage.pagination.range, 'the library list should still be on page 2 after going back again').toHaveText(secondPageRange());
   });
 
-  test('[XAT-TBD-19] Library list page is retained after a refresh', async ({ myLibrariesPage }) => {
+  test('[XAT-21079] Library list page is retained after a refresh', async ({ myLibrariesPage }) => {
     await goToLibrariesSecondPage(myLibrariesPage);
 
     await myLibrariesPage.page.reload({ waitUntil: 'load' });
@@ -164,7 +164,7 @@ test.describe('Pagination memory - libraries', () => {
     await expect(myLibrariesPage.dataTable.getRowByName(libraryOnPage2), 'page 2 content should be shown').toBeVisible();
   });
 
-  test('[XAT-TBD-20] Library list page is discarded after switching to another context', async ({ myLibrariesPage, personalFiles }) => {
+  test('[XAT-21080] Library list page is discarded after switching to another context', async ({ myLibrariesPage, personalFiles }) => {
     await goToLibrariesSecondPage(myLibrariesPage);
 
     await personalFiles.navigate();
