@@ -31,6 +31,8 @@ const PAGE_2_FIRST_INDEX = PAGE_SIZE;
 const FOLDERS_IN_LIBRARY = 28;
 
 test.describe('Pagination memory - libraries', () => {
+  test.describe.configure({ mode: 'serial' });
+
   let nodesApi: NodesApi;
   let trashcanApi: TrashcanApi;
   let sitesApi: SitesApi;

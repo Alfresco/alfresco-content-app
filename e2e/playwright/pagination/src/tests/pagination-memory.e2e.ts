@@ -38,6 +38,8 @@ const secondPageRange = `Showing ${PAGE_2_FIRST_INDEX + 1}-${TOTAL_FOLDERS} of $
 const folderNames = Array.from({ length: TOTAL_FOLDERS }, (_, index) => `folder-${String(index).padStart(3, '0')}`);
 
 test.describe('Pagination memory - browser history navigation', () => {
+  test.describe.configure({ mode: 'serial' });
+
   let nodesApi: NodesApi;
   let trashcanApi: TrashcanApi;
   let otherUserNodesApi: NodesApi;
