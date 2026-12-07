@@ -125,6 +125,25 @@ describe('PaginationMemoryDirective', () => {
     expect(documentListMock.updatePagination).not.toHaveBeenCalled();
   });
 
+  it('should drop a stored page that starts exactly at the total item count', () => {
+    // skipCount === totalItems means the first item of that page does not
+    // exist, so the page would render empty and must not be restored.
+    paginationStateMock.getPaginationState.and.returnValue({ skipCount: 100, maxItems: 25 });
+
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+    expect(paginationStateMock.resetPaginationState).toHaveBeenCalledWith('folder-1');
+    expect(documentListMock.updatePagination).not.toHaveBeenCalled();
+  });
+
+  it('should restore a stored page that holds the last item', () => {
+    paginationStateMock.getPaginationState.and.returnValue({ skipCount: 75, maxItems: 25 });
+
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+    expect(documentListMock.updatePagination).toHaveBeenCalledWith({ maxItems: 25, skipCount: 75 });
+  });
+
   it('should not restore when the loaded page already matches the stored page', () => {
     paginationStateMock.getPaginationState.and.returnValue({ skipCount: 25, maxItems: 25 });
 
@@ -174,5 +193,60 @@ describe('PaginationMemoryDirective', () => {
     documentListMock.pagination.next({ skipCount: 25, maxItems: 25 });
 
     expect(paginationStateMock.setPaginationState).not.toHaveBeenCalled();
+  });
+
+  it('should restore the stored page again when returning to a folder after visiting another one', () => {
+    paginationStateMock.getPaginationState.and.returnValue({ skipCount: 25, maxItems: 25 });
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+    documentListMock.currentFolderId = 'folder-2';
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+    documentListMock.currentFolderId = 'folder-1';
+    documentListMock.updatePagination.calls.reset();
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+    expect(documentListMock.updatePagination).toHaveBeenCalledWith({ maxItems: 25, skipCount: 25 });
+  });
+
+  it('should persist pagination for the newly handled folder after navigating away and back', () => {
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+    documentListMock.currentFolderId = 'folder-2';
+    emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+    paginationStateMock.setPaginationState.calls.reset();
+
+    documentListMock.pagination.next({ skipCount: 50, maxItems: 25 });
+
+    expect(paginationStateMock.setPaginationState).toHaveBeenCalledWith('folder-2', { skipCount: 50, maxItems: 25 });
+  });
+
+  describe('page refresh', () => {
+    /**
+     * A refresh creates a brand new directive instance, so the stored page is
+     * the only way the previous position can be recovered.
+     */
+    it('should restore the stored page on a freshly created directive', () => {
+      const refreshedDirective = TestBed.inject(PaginationMemoryDirective);
+      paginationStateMock.getPaginationState.and.returnValue({ skipCount: 25, maxItems: 25 });
+      documentListMock.updatePagination.calls.reset();
+
+      refreshedDirective.ngOnInit();
+      emitReady({ skipCount: 0, maxItems: 25, totalItems: 100 });
+
+      expect(documentListMock.updatePagination).toHaveBeenCalledWith({ maxItems: 25, skipCount: 25 });
+    });
+
+    /**
+     * Deep linking straight to a page-2 URL must not be overridden by a stale
+     * stored page for the same folder.
+     */
+    it('should keep the loaded page when it already matches the stored page after a refresh', () => {
+      paginationStateMock.getPaginationState.and.returnValue({ skipCount: 25, maxItems: 25 });
+
+      emitReady({ skipCount: 25, maxItems: 25, totalItems: 100 });
+
+      expect(documentListMock.updatePagination).not.toHaveBeenCalled();
+    });
   });
 });
