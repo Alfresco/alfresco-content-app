@@ -101,8 +101,8 @@ importers:
         specifier: ^4.0.4
         version: 4.0.4
       brace-expansion:
-        specifier: ^5.0.12
-        version: 5.1.0
+        specifier: ^5.1.1
+        version: 5.1.1
       cropperjs:
         specifier: 1.6.2
         version: 1.6.2
@@ -4282,8 +4282,8 @@ packages:
     resolution: {integrity: sha512-ScQ4IuvIEF1TMlP7Zt+vjJ//9zlPb2SDcxWxM3bk8s6t6GGdJ7KO1dCcTidOPJKePW30LE/2cT7wCyPho9/Wxg==}
     engines: {node: 20 || >=22}
 
-  brace-expansion@5.1.0:
-    resolution: {integrity: sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==}
+  brace-expansion@5.1.1:
+    resolution: {integrity: sha512-ZQLT/ThJPi7Wh8X+Or81sZ98ah7/G8wMEJLe+TGkJQPZkv1S2xojL0tApNa+r3piOSJteA8B76elakEDW+WJCg==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -13081,7 +13081,7 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  brace-expansion@5.1.0:
+  brace-expansion@5.1.1:
     dependencies:
       balanced-match: 4.0.4
 
@@ -15427,17 +15427,17 @@ snapshots:
 
   minimatch@10.2.5:
     dependencies:
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.1
 
   minimatch@11.0.8:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.1
 
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.1
 
   minimatch@3.1.5:
     dependencies:
