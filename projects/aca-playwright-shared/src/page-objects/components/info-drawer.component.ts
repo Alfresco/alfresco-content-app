@@ -94,6 +94,8 @@ export class InfoDrawerComponent extends BaseComponent {
   public categoriesCreatedList = this.getChild('.adf-metadata-categories');
   public generalInfoAccordion = this.getChild('[data-automation-id="adf-metadata-group-properties"]');
   public getMetadataGroup = (groupTitle: string): Locator => this.getChild(`[data-automation-id="adf-metadata-group-${groupTitle}"]`);
+  public getMetadataPropertyValue = (propertyKey: string): Locator =>
+    this.getChild(`[data-automation-id="card-textitem-value-properties.${propertyKey}"]`);
   public generalInfoProperties = this.generalInfoAccordion.locator('.adf-property');
   public generalInfoEditButton = this.getChild('[data-automation-id="meta-data-general-info-edit"]');
   public exifInfoAccordion = this.getChild('[data-automation-id="adf-metadata-group-APP.CONTENT_METADATA.EXIF_GROUP_TITLE"]').first();
@@ -135,5 +137,12 @@ export class InfoDrawerComponent extends BaseComponent {
   }
   async getTabsCount(): Promise<number> {
     return this.infoDrawerTabs.count();
+  }
+
+  async expandMetadataGroup(groupTitle: string): Promise<void> {
+    const groupHeader = this.getMetadataGroup(groupTitle).locator('.adf-metadata-properties-header');
+    if ((await groupHeader.getAttribute('aria-expanded')) !== 'true') {
+      await groupHeader.click();
+    }
   }
 }

@@ -184,6 +184,10 @@ export class RulesApi {
       ]
     });
   }
+
+  async executeAction(actionDefinitionId: string, targetId: string): Promise<void> {
+    await this.apiService.actionsApi.actionExec({ actionDefinitionId, targetId });
+  }
 }
 
 type RuleTrigger = 'inbound' | 'update' | 'outbound';

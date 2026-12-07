@@ -35,6 +35,11 @@ export const TEST_FILES = {
     name: 'file2-docx',
     data: 'Lorem ipsum dolor sit amet'
   },
+  TXT: {
+    path: resolve(__dirname, 'file-txt.txt'),
+    name: 'file-txt',
+    data: 'Lorem ipsum dolor sit amet'
+  },
   PDF: {
     path: resolve(__dirname, 'file-pdf.pdf'),
     name: 'file-pdf',
