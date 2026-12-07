@@ -88,4 +88,65 @@ test.describe('Folder Rules Actions', () => {
       await expect(personalFiles.infoDrawer.getMetadataGroup(addAspectTranslatableAspect.title)).toBeVisible();
     });
   });
+
+  test.describe('[XAT-21040] - Folder Rules Actions - Can create a folder rule with Add simple workflow action', () => {
+    const simpleWorkflowFolderName = `folder-simple-workflow-${Utils.random()}`;
+    const simpleWorkflowApproveFolderName = `folder-simple-workflow-approve-${Utils.random()}`;
+    const simpleWorkflowFileName = `file-simple-workflow-${Utils.random()}.txt`;
+    const simpleWorkflowRuleName = `rule-simple-workflow-${Utils.random()}`;
+    const simpleWorkflowApproveStep = `approve-step-${Utils.random()}`;
+    const simpleWorkflowAspect = { id: 'app:simpleworkflow', title: 'Workflow', approveStepProperty: 'app:approveStep' };
+    let simpleWorkflowFolderId: string;
+    let simpleWorkflowApproveFolderId: string;
+    let simpleWorkflowFileId: string;
+
+    test.beforeAll(async () => {
+      simpleWorkflowFolderId = (await nodesApi.createFolder(simpleWorkflowFolderName)).entry.id;
+      simpleWorkflowApproveFolderId = (await nodesApi.createFolder(simpleWorkflowApproveFolderName)).entry.id;
+      const simpleWorkflowRule = await rulesApi.createRule(simpleWorkflowFolderId, {
+        name: simpleWorkflowRuleName,
+        isEnabled: true,
+        triggers: ['inbound'],
+        actions: [
+          {
+            actionDefinitionId: 'simple-workflow',
+            params: {
+              'approve-step': simpleWorkflowApproveStep,
+              'approve-folder': simpleWorkflowApproveFolderId,
+              'approve-move': true
+            }
+          }
+        ]
+      });
+      expect(simpleWorkflowRule.id, `Rule ${simpleWorkflowRuleName} was not created`).toBeTruthy();
+
+      simpleWorkflowFileId = (await uploadApi.uploadFile(TEST_FILES.TXT.path, simpleWorkflowFileName, simpleWorkflowFolderId)).entry.id;
+      const simpleWorkflowFile = await nodesApi.getNodeById(simpleWorkflowFileId, { include: ['aspectNames'] });
+      expect(simpleWorkflowFile.entry.aspectNames, `Rule ${simpleWorkflowRuleName} was not applied`).toContain(simpleWorkflowAspect.id);
+    });
+
+    test('[XAT-21040] Can create a folder rule with Add simple workflow action', async ({ personalFiles }) => {
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${simpleWorkflowFolderId}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(simpleWorkflowFolderName);
+      await expect(personalFiles.dataTable.getRowByName(simpleWorkflowFileName)).toBeVisible();
+
+      await personalFiles.dataTable.selectItems(simpleWorkflowFileName);
+      await personalFiles.acaHeader.viewDetails.click();
+      await expect(personalFiles.infoDrawer.infoDrawerPanel).toBeVisible();
+      await personalFiles.infoDrawer.getMetadataGroup(simpleWorkflowAspect.title).scrollIntoViewIfNeeded();
+      await expect(personalFiles.infoDrawer.getMetadataGroup(simpleWorkflowAspect.title)).toBeVisible();
+      await personalFiles.infoDrawer.expandMetadataGroup(simpleWorkflowAspect.title);
+      await expect(personalFiles.infoDrawer.getMetadataPropertyValue(simpleWorkflowAspect.approveStepProperty)).toHaveValue(
+        simpleWorkflowApproveStep
+      );
+
+      await rulesApi.executeAction('accept-simpleworkflow', simpleWorkflowFileId);
+      await expect.poll(async () => (await nodesApi.getNodeById(simpleWorkflowFileId)).entry.parentId).toBe(simpleWorkflowApproveFolderId);
+
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${simpleWorkflowApproveFolderId}`, waitUntil: 'networkidle' });
+      await personalFiles.page.reload({ waitUntil: 'load' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(simpleWorkflowApproveFolderName);
+      await expect(personalFiles.dataTable.getRowByName(simpleWorkflowFileName)).toBeVisible();
+    });
+  });
 });
