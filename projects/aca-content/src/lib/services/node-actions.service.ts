@@ -238,6 +238,12 @@ export class NodeActionsService {
               guid: '-root-',
               title: this.translation.instant('APP.BROWSE.REPOSITORY_VIEW.TITLE')
             } as Site
+          },
+          {
+            entry: {
+              guid: '-favorites-',
+              title: this.translation.instant('APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL')
+            } as Site
           }
         ]
       } as SitePagingList
@@ -281,8 +287,9 @@ export class NodeActionsService {
     return this.contentService.hasAllowableOperations(entry, 'create');
   }
 
-  private isSite(entry) {
-    return !!entry.guid || entry.nodeType === 'st:site' || entry.nodeType === 'st:sites';
+  private isSite(entry: Node & { guid?: string }): boolean {
+    const isSiteObject = !!entry.guid && entry.guid !== entry.id;
+    return isSiteObject || entry.nodeType === 'st:site' || entry.nodeType === 'st:sites';
   }
 
   close() {

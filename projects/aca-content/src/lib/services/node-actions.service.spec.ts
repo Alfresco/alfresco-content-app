@@ -114,10 +114,13 @@ describe('NodeActionsService', () => {
   });
 
   describe('ContentNodeSelector configuration', () => {
-    it('should validate selection when allowableOperation has `create`', () => {
+    beforeEach(() => {
       spyOn(dialog, 'open').and.returnValue({
         afterClosed: of
       } as unknown as MatDialogRef<any>);
+    });
+
+    it('should validate selection when allowableOperation has `create`', () => {
       const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
       service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
 
@@ -133,9 +136,6 @@ describe('NodeActionsService', () => {
     });
 
     it('should invalidate selection when allowableOperation does not have `create`', () => {
-      spyOn(dialog, 'open').and.returnValue({
-        afterClosed: of
-      } as unknown as MatDialogRef<any>);
       const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
       service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
 
@@ -151,9 +151,6 @@ describe('NodeActionsService', () => {
     });
 
     it('should invalidate selection if isSite', () => {
-      spyOn(dialog, 'open').and.returnValue({
-        afterClosed: of
-      } as unknown as MatDialogRef<any>);
       const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
       service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
 
@@ -170,9 +167,6 @@ describe('NodeActionsService', () => {
     });
 
     it('should validate selection if not a Site', () => {
-      spyOn(dialog, 'open').and.returnValue({
-        afterClosed: of
-      } as unknown as MatDialogRef<any>);
       const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
       service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
 
@@ -186,6 +180,38 @@ describe('NodeActionsService', () => {
       });
 
       expect(isSelectionValid).toBe(true);
+    });
+
+    describe('site detection by guid', () => {
+      const nodeId = 'some-node-id';
+      const validateSelection = (entry: Record<string, unknown>): boolean => {
+        service.getContentNodeSelection(NodeAction.CHOOSE, [new TestNode(), { entry: { nodeId: '1234' } }] as NodeEntry[]);
+
+        return dialog.open['calls'].argsFor(0)[1].data.isSelectionValid({
+          name: 'some-folder',
+          isFile: false,
+          isFolder: true,
+          path: { elements: [{}, {}] },
+          allowableOperations: ['create'],
+          ...entry
+        });
+      };
+
+      it('should invalidate selection when guid differs from id', () => {
+        expect(validateSelection({ id: nodeId, guid: 'site-guid' })).toBe(false);
+      });
+
+      it('should invalidate selection when guid is set and id is missing', () => {
+        expect(validateSelection({ guid: 'site-guid' })).toBe(false);
+      });
+
+      it('should validate selection when guid equals id', () => {
+        expect(validateSelection({ id: nodeId, guid: nodeId })).toBe(true);
+      });
+
+      it('should validate selection when guid is not set', () => {
+        expect(validateSelection({ id: nodeId })).toBe(true);
+      });
     });
   });
 
@@ -432,7 +458,7 @@ describe('NodeActionsService', () => {
       });
     });
 
-    it('should include repository destination in custom dropdown', () => {
+    it('should include repository and favorites destinations in custom dropdown', () => {
       spyOn(service, 'doBatchOperation').and.callThrough();
       spyOn(service, 'getContentNodeSelection').and.callThrough();
       spyOn(service, 'getEntryParentId').and.returnValue('parent-id');
@@ -446,16 +472,18 @@ describe('NodeActionsService', () => {
       service.copyNodes([fileToCopy]);
 
       expect(dialogData).toBeDefined();
-      expect(dialogData.data.dropdownSiteList.list.entries.length).toBe(3);
+      expect(dialogData.data.dropdownSiteList.list.entries.length).toBe(4);
 
       const entries = dialogData.data.dropdownSiteList.list.entries;
       expect(entries[0].entry.guid).toBe('-my-');
       expect(entries[1].entry.guid).toBe('-mysites-');
       expect(entries[2].entry.guid).toBe('-root-');
+      expect(entries[3].entry.guid).toBe('-favorites-');
 
       expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL');
       expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL');
       expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.REPOSITORY_VIEW.TITLE');
+      expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL');
     });
   });
 
