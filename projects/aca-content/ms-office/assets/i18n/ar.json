@@ -3,8 +3,8 @@
     "ACTION_TITLE": "تحرير في ™Microsoft Office",
     "ERRORS": {
       "UNSUPPORTED_PLATFORM": "مدعوم فقط لأنظمة Windows و MacOS",
-      "ALREADY_LOCKED": "Document '{{ nodeId }}' is locked by '{{ lockOwner }}'",
-      "MISSING_PROTOCOL_HANDLER": "No protocol handler found for '{{ nodeName }}'"
+      "ALREADY_LOCKED": "المستند '{{ nodeId }}' مؤمن بواسطة '{{ lockOwner }}'",
+      "MISSING_PROTOCOL_HANDLER": "لم يتم العثور على معالج بروتوكول لـ '{{ nodeName }}'"
     }
   }
 }
