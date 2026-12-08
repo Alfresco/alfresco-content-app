@@ -73,14 +73,12 @@ export function flattenNodeContentTree(content: NodeContentTree, relativePath: s
   }
 
   if (files) {
-    const filesData: NodeBodyCreate[] = files.map(
-      (filename: string): NodeBodyCreate => ({
-        nodeType: NODE_TYPE_FILE,
-        name: filename,
-        relativePath,
-        aspectNames
-      })
-    );
+    const filesData: NodeBodyCreate[] = files.map((filename: string): NodeBodyCreate => ({
+      nodeType: NODE_TYPE_FILE,
+      name: filename,
+      relativePath,
+      aspectNames
+    }));
 
     data = data.concat(filesData);
   }
