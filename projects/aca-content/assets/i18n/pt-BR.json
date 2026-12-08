@@ -455,8 +455,8 @@
                     "FROM_TO": "{{ node }} movido para {{ target }}",
                     "UNDO_SUCCESS": "Movimentação revertida com sucesso",
                     "PARTIAL": {
-                        "SINGULAR": "Partially moved {{ partially }} item.",
-                        "PLURAL": "Partially moved {{ partially }} items.",
+                        "SINGULAR": "{{ partially }} item parcialmente movido.",
+                        "PLURAL": "{{ partially }} itens parcialmente movidos.",
                         "FAIL": "Não foi possível mover {{ failed }}."
                     }
                 },

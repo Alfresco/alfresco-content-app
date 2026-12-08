@@ -387,8 +387,8 @@
                 "NODE_RESTORE": "تتعذر استعادة {{ name }}",
                 "NODE_RESTORE_PLURAL": "تتعذر استعادة {{ number }} عناصر",
                 "PERMISSION": "ليس لديك حق الوصول لفعل هذا",
-                "LOCK_NODE": "There was a problem locking the {{ fileName }} file",
-                "UNLOCK_NODE": "There was a problem unlocking the {{ fileName }} file",
+                "LOCK_NODE": "حدثت مشكلة أثناء تأمين ملف {{ fileName }}",
+                "UNLOCK_NODE": "حدثت مشكلة أثناء إلغاء تأمين ملف {{ fileName }}",
                 "TRASH": {
                     "NODES_PURGE": {
                         "PLURAL": "تعذر حذف {{ number }} من العناصر",
