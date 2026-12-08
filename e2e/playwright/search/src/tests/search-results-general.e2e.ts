@@ -23,18 +23,23 @@
  */
 
 import { expect } from '@playwright/test';
-import { ApiClientFactory, Utils, test, TrashcanApi, NodesApi, SitesApi } from '@alfresco/aca-playwright-shared';
+import { ApiClientFactory, Utils, test, TrashcanApi, NodesApi, SitesApi, SearchApi } from '@alfresco/aca-playwright-shared';
 
 test.describe('Search Results - General', () => {
   let trashcanApi: TrashcanApi;
   let nodesApi: NodesApi;
   let sitesApi: SitesApi;
+  let searchApi: SearchApi;
 
   const random = Utils.random();
   const usernameSearchGeneral = `${random}-user1`;
-  const file = `${random}-jsbwf-file.txt`;
-  const site = `${random}-vbcmw-site`;
-  const folder = `${random}-prnww-folder`;
+  const file = `${random}-file.txt`;
+  const site = `${random}-site`;
+  const folder = `${random}-folder`;
+  const w = `${Utils.random()}banana`;
+  const upperFile = `${w.toUpperCase()} one`;
+  const lowerFile = `${w} two`;
+  const capFile = `${w.charAt(0).toUpperCase()}${w.slice(1)} three`;
 
   test.beforeAll(async () => {
     try {
@@ -44,9 +49,16 @@ test.describe('Search Results - General', () => {
       trashcanApi = await TrashcanApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
       nodesApi = await NodesApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
       sitesApi = await SitesApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
+      searchApi = await SearchApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
       await nodesApi.createFolder(folder);
       await nodesApi.createFile(file, '-my-');
       await sitesApi.createSite(site);
+      await nodesApi.createFile(upperFile);
+      await nodesApi.createFile(lowerFile);
+      await nodesApi.createFile(capFile);
+      await searchApi.waitForNodes(upperFile, { expect: 1 });
+      await searchApi.waitForNodes(lowerFile, { expect: 1 });
+      await searchApi.waitForNodes(capFile, { expect: 1 });
     } catch (error) {
       console.error(`search results - general - beforeAll failed: ${Utils.extractErrorMessage(error)}`);
     }
@@ -100,5 +112,15 @@ test.describe('Search Results - General', () => {
     await searchPage.dataTable.spinnerWaitForReload();
 
     expect(await searchPage.dataTable.isItemPresent(site)).toBe(true);
+  });
+
+  test('[XAT-21036] should find files regardless of letter case in the search term', async ({ searchPage }) => {
+    const mixedCaseWord = Array.from(w, (character, index) => (index % 2 === 0 ? character.toUpperCase() : character.toLowerCase())).join('');
+    await searchPage.searchWithin(mixedCaseWord, 'filesAndFolders');
+
+    await expect(searchPage.dataTable.getRowByName(upperFile)).toBeVisible();
+    await expect(searchPage.dataTable.getRowByName(lowerFile)).toBeVisible();
+    await expect(searchPage.dataTable.getRowByName(capFile)).toBeVisible();
+    expect(await searchPage.dataTable.getRowsCount()).toBe(3);
   });
 });
