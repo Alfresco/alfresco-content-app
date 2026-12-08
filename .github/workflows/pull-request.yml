@@ -1,4 +1,4 @@
-name: "Pull request"
+name: 'Pull request'
 
 on:
   pull_request:
@@ -170,55 +170,55 @@ jobs:
       fail-fast: false
       matrix:
         # For PR runs, only Chromium
-        browser: ["chromium"]
+        browser: ['chromium']
         e2e-suites:
-          - name: "create-actions"
+          - name: 'create-actions'
             id: 1
-          - name: "folder-rules"
+          - name: 'folder-rules'
             id: 2
-          - name: "viewer"
+          - name: 'viewer'
             id: 3
-          - name: "authentication"
+          - name: 'authentication'
             id: 4
-          - name: "navigation"
+          - name: 'navigation'
             id: 5
-          - name: "special-permissions-consumer"
+          - name: 'special-permissions-consumer'
             id: 6
-          - name: "special-permissions-collaborator-locked"
+          - name: 'special-permissions-collaborator-locked'
             id: 23
-          - name: "special-permissions-folders-repository"
+          - name: 'special-permissions-folders-repository'
             id: 24
-          - name: "pagination"
+          - name: 'pagination'
             id: 7
-          - name: "list-views"
+          - name: 'list-views'
             id: 8
-          - name: "share-action"
+          - name: 'share-action'
             id: 9
-          - name: "copy-move-actions"
+          - name: 'copy-move-actions'
             id: 10
-          - name: "library-actions"
+          - name: 'library-actions'
             id: 11
-          - name: "info-drawer"
+          - name: 'info-drawer'
             id: 12
-          - name: "search"
+          - name: 'search'
             id: 13
-          - name: "upload-download-actions"
+          - name: 'upload-download-actions'
             id: 14
-          - name: "favorite-actions"
+          - name: 'favorite-actions'
             id: 15
-          - name: "delete-actions"
+          - name: 'delete-actions'
             id: 16
-          - name: "edit-actions"
+          - name: 'edit-actions'
             id: 17
-          - name: "smoke-test"
+          - name: 'smoke-test'
             id: 18
-          - name: "folder-information-actions"
+          - name: 'folder-information-actions'
             id: 19
-          - name: "viewer-actions"
+          - name: 'viewer-actions'
             id: 20
-          - name: "create-link-actions"
+          - name: 'create-link-actions'
             id: 21
-          - name: "a11y-personal-files"
+          - name: 'a11y-personal-files'
             id: 22
     steps:
       - name: Free hosted runner disk space
@@ -268,7 +268,7 @@ jobs:
       - name: Run e2e playwright
         uses: ./.github/actions/run-e2e-playwright
         with:
-          options: "${{ matrix.e2e-suites.name }}"
+          options: '${{ matrix.e2e-suites.name }}'
           artifact-name: "${{ matrix.browser || 'chromium' }}-${{ matrix.e2e-suites.name }}"
           test-runner: playwright
         env:
@@ -277,13 +277,77 @@ jobs:
       - name: Debug Ingress Controller Logs
         if: always() && steps.deploy-local-acs.outcome == 'success'
         run: |
-            kubectl logs -n ingress-nginx -l app.kubernetes.io/name=ingress-nginx --tail=-1
+          kubectl logs -n ingress-nginx -l app.kubernetes.io/name=ingress-nginx --tail=-1
 
       - name: Spit cluster status after integration tests
         if: always()
         run: |
           kubectl get all --all-namespaces
           kubectl describe pod
+
+  visual-regression:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-e2e') }}
+    needs: [lint, build]
+    name: 'E2E | Visual Regression (non-blocking POC)'
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    env:
+      NODE_OPTIONS: --dns-result-order=ipv4first
+    steps:
+      - name: Free hosted runner disk space
+        uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Deploy local ACS
+        id: deploy-local-acs
+        uses: ./.github/actions/deploy-local-acs
+        with:
+          docker_username: ${{ secrets.DOCKER_USERNAME }}
+          docker_password: ${{ secrets.DOCKER_PASSWORD }}
+          quay_username: ${{ secrets.QUAY_USERNAME }}
+          quay_password: ${{ secrets.QUAY_PASSWORD }}
+          acs_deployment_version: 'master'
+          log_name_identifier: 'visual-regression'
+
+      - name: Before install
+        uses: ./.github/actions/before-install
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore dist cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ./dist/content-ce
+          key: cache-dist-${{ github.run_id }}
+
+      - name: Before e2e
+        uses: ./.github/actions/before-e2e
+
+      - name: Start app
+        run: |
+          pnpm start > /dev/null &
+          printf "Waiting for the application to be ready..."
+          until curl -sf "$PLAYWRIGHT_E2E_HOST" > /dev/null; do printf "."; sleep 1; done
+          printf "\nApplication is ready.\n"
+
+      - name: Run visual regression in Playwright Docker image
+        run: pnpm e2e:vr
+
+      - name: Upload visual diffs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-regression-results
+          path: |
+            test-results/**
+            playwright-report/**
+          if-no-files-found: ignore
+          retention-days: 14
 
   finalize:
     if: ${{ always() }}
@@ -293,10 +357,10 @@ jobs:
     steps:
       - name: Check previous jobs status
         if: >-
-            ${{
-                contains(needs.*.result, 'failure')
-              || contains(needs.*.result, 'cancelled')
-            }}
+          ${{
+              contains(needs.*.result, 'failure')
+            || contains(needs.*.result, 'cancelled')
+          }}
         run: exit 1
 
       - name: Check e2e skipped

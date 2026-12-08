@@ -31,6 +31,8 @@
     "ci:playwright:install": "playwright install chromium",
     "ci:playwright:install:all": "playwright install chromium chrome firefox webkit msedge",
     "ci:e2e": "nx run $E2E_TARGET-e2e:e2e",
+    "e2e:vr": "bash scripts/ci/run-visual-regression.sh",
+    "e2e:vr:update": "bash scripts/ci/run-visual-regression.sh --update-snapshots",
     "ci:audit": "adf-cli audit -d docs/audit",
     "ci:licenses": "adf-cli licenses -d docs/licences",
     "ci:changelog": "adf-cli changelog -o docs/changelog --exclude=\"bot\\|Alfresco Build User\\|alfresco-build\"",

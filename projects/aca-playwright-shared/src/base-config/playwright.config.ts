@@ -150,7 +150,13 @@ export const getGlobalConfig: PlaywrightTestConfig = {
      * Maximum time expect() should wait for the condition to be met.
      * For example in `await expect(locator).toHaveText();`
      */
-    timeout: timeouts.medium
+    timeout: timeouts.medium,
+    toHaveScreenshot: {
+      maxDiffPixels: 0,
+      animations: 'disabled',
+      caret: 'hide',
+      scale: 'css'
+    }
   },
   /* Run tests in files in parallel */
   fullyParallel: true,
