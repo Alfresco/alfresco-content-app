@@ -44,9 +44,6 @@ import {
 export class MyLibrariesPage extends BasePage {
   private static readonly pageUrl = 'libraries';
 
-  constructor(page: Page) {
-    super(page, MyLibrariesPage.pageUrl);
-  }
   public acaHeader = new AcaHeader(this.page);
   public matMenu = new MatMenuComponent(this.page);
   public libraryDialog = new AdfLibraryDialogComponent(this.page);
@@ -63,6 +60,10 @@ export class MyLibrariesPage extends BasePage {
   public confirmDialogComponent = new AdfConfirmDialogComponent(this.page);
   public folderInformationDialog = new FolderInformationDialogComponent(this.page);
   public pagination = new PaginationComponent(this.page);
+
+  constructor(page: Page) {
+    super(page, MyLibrariesPage.pageUrl);
+  }
 
   async selectCreateLibrary(): Promise<void> {
     await this.acaHeader.createButton.click();
