@@ -45,11 +45,11 @@ test.describe('Pagination memory - browser history navigation', () => {
   let otherUserNodesApi: NodesApi;
   let otherUserTrashcanApi: TrashcanApi;
 
-  const username = `pagination-memory-${Utils.random()}`;
-  const parent = `parent-pagination-${Utils.random()}`;
+  const username21064 = `user-xat-21064-${Utils.random()}`;
+  const parentFolderName21064 = `parent-folder-xat-21064-${Utils.random()}`;
 
-  const otherUsername = `pagination-other-${Utils.random()}`;
-  const otherParent = `parent-other-${Utils.random()}`;
+  const otherUsername21071 = `user-xat-21071-${Utils.random()}`;
+  const otherParentFolderName21071 = `parent-folder-xat-21071-${Utils.random()}`;
 
   let parentId: string;
   let otherParentId: string;
@@ -57,7 +57,7 @@ test.describe('Pagination memory - browser history navigation', () => {
   let secondFolderOnPage2: string;
   let childFolderOnPage2: string;
 
-  const viewerParent = `parent-viewer-${Utils.random()}`;
+  const viewerParentFolderName21076 = `parent-folder-xat-21076-${Utils.random()}`;
   let viewerParentId: string;
   let fileOnPage2: string;
 
@@ -122,38 +122,38 @@ test.describe('Pagination memory - browser history navigation', () => {
 
     const apiClientFactory = new ApiClientFactory();
     await apiClientFactory.setUpAcaBackend('admin');
-    await apiClientFactory.createUser({ username });
-    await apiClientFactory.createUser({ username: otherUsername });
+    await apiClientFactory.createUser({ username: username21064 });
+    await apiClientFactory.createUser({ username: otherUsername21071 });
 
-    nodesApi = await NodesApi.initialize(username, username);
-    trashcanApi = await TrashcanApi.initialize(username, username);
+    nodesApi = await NodesApi.initialize(username21064, username21064);
+    trashcanApi = await TrashcanApi.initialize(username21064, username21064);
 
-    parentId = (await nodesApi.createFolder(parent)).entry.id;
-    await nodesApi.createFolders(folderNames, parent);
+    parentId = (await nodesApi.createFolder(parentFolderName21064)).entry.id;
+    await nodesApi.createFolders(folderNames, parentFolderName21064);
 
     folderOnPage2 = folderNames[PAGE_2_FIRST_INDEX];
     secondFolderOnPage2 = folderNames[PAGE_2_FIRST_INDEX + 1];
 
-    await nodesApi.createFolders(folderNames, `${parent}/${folderOnPage2}`);
+    await nodesApi.createFolders(folderNames, `${parentFolderName21064}/${folderOnPage2}`);
     childFolderOnPage2 = folderNames[PAGE_2_FIRST_INDEX];
 
-    viewerParentId = (await nodesApi.createFolder(viewerParent)).entry.id;
+    viewerParentId = (await nodesApi.createFolder(viewerParentFolderName21076)).entry.id;
     const viewerFileNames = Array.from({ length: TOTAL_FOLDERS }, (_, index) => `file-${String(index).padStart(3, '0')}.txt`);
-    await nodesApi.createFiles(viewerFileNames, viewerParent);
+    await nodesApi.createFiles(viewerFileNames, viewerParentFolderName21076);
     fileOnPage2 = viewerFileNames[PAGE_2_FIRST_INDEX];
 
-    otherUserNodesApi = await NodesApi.initialize(otherUsername, otherUsername);
-    otherUserTrashcanApi = await TrashcanApi.initialize(otherUsername, otherUsername);
-    otherParentId = (await otherUserNodesApi.createFolder(otherParent)).entry.id;
-    await otherUserNodesApi.createFolders(folderNames, otherParent);
+    otherUserNodesApi = await NodesApi.initialize(otherUsername21071, otherUsername21071);
+    otherUserTrashcanApi = await TrashcanApi.initialize(otherUsername21071, otherUsername21071);
+    otherParentId = (await otherUserNodesApi.createFolder(otherParentFolderName21071)).entry.id;
+    await otherUserNodesApi.createFolders(folderNames, otherParentFolderName21071);
     const otherSample = await otherUserNodesApi.getNodeIdFromParent(folderNames[0], otherParentId);
     if (!otherSample) {
-      throw new Error(`setup: folders were not created for the second user in "${otherParent}"`);
+      throw new Error(`setup: folders were not created for the second user in "${otherParentFolderName21071}"`);
     }
   });
 
   test.beforeEach(async ({ loginPage }) => {
-    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
+    await Utils.tryLoginUser(loginPage, username21064, username21064, 'beforeEach failed');
   });
 
   test.afterAll(async () => {
@@ -178,10 +178,10 @@ test.describe('Pagination memory - browser history navigation', () => {
     await goToSecondPage(personalFiles);
     await openFolder(personalFiles, folderOnPage2);
 
-    await personalFiles.breadcrumb.clickItem(parent);
+    await personalFiles.breadcrumb.clickItem(parentFolderName21064);
     await personalFiles.dataTable.spinnerWaitForReload();
 
-    await expect(personalFiles.breadcrumb.currentItem, 'should be back in the parent').toHaveText(parent);
+    await expect(personalFiles.breadcrumb.currentItem, 'should be back in the parent').toHaveText(parentFolderName21064);
     await expectSecondPage(personalFiles, 'breadcrumb navigation should restore the stored page');
   });
 
@@ -212,10 +212,10 @@ test.describe('Pagination memory - browser history navigation', () => {
   });
 
   test('[XAT-21068] Falls back to the first page when the stored page no longer exists', async ({ personalFiles }) => {
-    const shrinkingParent = `shrinking-${Utils.random()}`;
-    const shrinkingParentId = (await nodesApi.createFolder(shrinkingParent)).entry.id;
+    const shrinkingFolderName21068 = `shrinking-folder-xat-21068-${Utils.random()}`;
+    const shrinkingParentId = (await nodesApi.createFolder(shrinkingFolderName21068)).entry.id;
     const shrinkingFolders = Array.from({ length: TOTAL_FOLDERS }, (_, index) => `shrink-${String(index).padStart(3, '0')}`);
-    await nodesApi.createFolders(shrinkingFolders, shrinkingParent);
+    await nodesApi.createFolders(shrinkingFolders, shrinkingFolderName21068);
 
     await goToFolder(personalFiles, shrinkingParentId);
     await goToNextPage(personalFiles);
@@ -234,7 +234,7 @@ test.describe('Pagination memory - browser history navigation', () => {
 
     await personalFiles.page.reload({ waitUntil: 'load' });
     await personalFiles.dataTable.spinnerWaitForReload();
-    await expect(personalFiles.breadcrumb.currentItem, 'should be inside the shrinking folder').toHaveText(shrinkingParent);
+    await expect(personalFiles.breadcrumb.currentItem, 'should be inside the shrinking folder').toHaveText(shrinkingFolderName21068);
 
     await expect(personalFiles.pagination.range, 'a stored page beyond the item count should fall back to page 1').toHaveText(
       `Showing 1-${remainingItems} of ${remainingItems}`
@@ -277,11 +277,11 @@ test.describe('Pagination memory - browser history navigation', () => {
 
       await loginPage.logoutUser();
       await loginPage.username.waitFor({ state: 'attached' });
-      await loginPage.loginUser({ username: otherUsername, password: otherUsername }, { withNavigation: true, waitForLoading: true });
+      await loginPage.loginUser({ username: otherUsername21071, password: otherUsername21071 }, { withNavigation: true, waitForLoading: true });
       await loginPage.verifyUserLogin();
 
       await goToFolder(personalFiles, otherParentId);
-      await expect(personalFiles.breadcrumb.currentItem, 'should be inside the second user folder').toHaveText(otherParent);
+      await expect(personalFiles.breadcrumb.currentItem, 'should be inside the second user folder').toHaveText(otherParentFolderName21071);
 
       await expectFirstPage(personalFiles, 'a different user should start on page 1');
     });

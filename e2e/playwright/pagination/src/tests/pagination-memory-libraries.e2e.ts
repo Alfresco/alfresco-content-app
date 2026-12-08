@@ -38,10 +38,10 @@ test.describe('Pagination memory - libraries', () => {
   let sitesApi: SitesApi;
 
   const random = Utils.random();
-  const username = `pagination-libraries-${random}`;
+  const username21077 = `user-xat-21077-${random}`;
 
-  const libraryPrefix = `zzz-pagination-${random}`;
-  const libraryNames = Array.from({ length: TOTAL_LIBRARIES }, (_, index) => `${libraryPrefix}-${String(index).padStart(3, '0')}`);
+  const libraryPrefix21077 = `zzz-library-xat-21077-${random}`;
+  const libraryNames = Array.from({ length: TOTAL_LIBRARIES }, (_, index) => `${libraryPrefix21077}-${String(index).padStart(3, '0')}`);
 
   let libraryOnPage2: string;
   let folderOnPage2InLibrary: string;
@@ -71,11 +71,11 @@ test.describe('Pagination memory - libraries', () => {
 
     const apiClientFactory = new ApiClientFactory();
     await apiClientFactory.setUpAcaBackend('admin');
-    await apiClientFactory.createUser({ username });
+    await apiClientFactory.createUser({ username: username21077 });
 
-    nodesApi = await NodesApi.initialize(username, username);
-    trashcanApi = await TrashcanApi.initialize(username, username);
-    sitesApi = await SitesApi.initialize(username, username);
+    nodesApi = await NodesApi.initialize(username21077, username21077);
+    trashcanApi = await TrashcanApi.initialize(username21077, username21077);
+    sitesApi = await SitesApi.initialize(username21077, username21077);
 
     for (const name of libraryNames) {
       await sitesApi.createSite(name, 'PUBLIC', undefined, name);
@@ -84,13 +84,13 @@ test.describe('Pagination memory - libraries', () => {
     libraryOnPage2 = libraryNames[PAGE_2_FIRST_INDEX];
 
     const docLibId = await sitesApi.getDocLibId(libraryNames[PAGE_2_FIRST_INDEX]);
-    const folderNames = Array.from({ length: FOLDERS_IN_LIBRARY }, (_, index) => `lib-folder-${String(index).padStart(3, '0')}`);
+    const folderNames = Array.from({ length: FOLDERS_IN_LIBRARY }, (_, index) => `lib-folder-xat-21077-${String(index).padStart(3, '0')}`);
     await nodesApi.createFolders(folderNames, '/', docLibId);
     folderOnPage2InLibrary = folderNames[PAGE_2_FIRST_INDEX];
   });
 
   test.beforeEach(async ({ loginPage, myLibrariesPage }) => {
-    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
+    await Utils.tryLoginUser(loginPage, username21077, username21077, 'beforeEach failed');
 
     await myLibrariesPage.navigate();
     await myLibrariesPage.dataTable.spinnerWaitForReload();
