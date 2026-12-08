@@ -66,13 +66,44 @@ test.describe('Pagination memory - browser history navigation', () => {
     await personalFiles.dataTable.spinnerWaitForReload();
   }
 
-  async function goToSecondPage(personalFiles: PersonalFilesPage): Promise<void> {
-    await goToFolder(personalFiles, parentId);
-
+  async function goToNextPage(personalFiles: PersonalFilesPage): Promise<void> {
     await personalFiles.pagination.clickOnNextPage();
     await personalFiles.dataTable.spinnerWaitForReload();
+  }
+
+  async function goBack(personalFiles: PersonalFilesPage): Promise<void> {
+    await personalFiles.page.goBack();
+    await personalFiles.dataTable.spinnerWaitForReload();
+  }
+
+  async function goForward(personalFiles: PersonalFilesPage): Promise<void> {
+    await personalFiles.page.goForward();
+    await personalFiles.dataTable.spinnerWaitForReload();
+  }
+
+  async function openFolder(personalFiles: PersonalFilesPage, name: string): Promise<void> {
+    await personalFiles.dataTable.performClickFolderOrFileToOpen(name);
+    await expect(personalFiles.breadcrumb.currentItem, `should have opened "${name}"`).toHaveText(name);
+  }
+
+  async function goToSecondPage(personalFiles: PersonalFilesPage): Promise<void> {
+    await goToFolder(personalFiles, parentId);
+    await goToNextPage(personalFiles);
 
     await expect(personalFiles.pagination.range, 'precondition: should be on page 2').toHaveText(secondPageRange);
+  }
+
+  async function openNestedFolderFromPage2(personalFiles: PersonalFilesPage): Promise<void> {
+    await goToSecondPage(personalFiles);
+    await openFolder(personalFiles, folderOnPage2);
+    await goToNextPage(personalFiles);
+    await expectChildFolderOnPage2(personalFiles, 'precondition: child folder should be on page 2');
+    await openFolder(personalFiles, childFolderOnPage2);
+  }
+
+  async function expectChildFolderOnPage2(personalFiles: PersonalFilesPage, because: string): Promise<void> {
+    await expect(personalFiles.breadcrumb.currentItem, because).toHaveText(folderOnPage2);
+    await expect(personalFiles.pagination.range, because).toHaveText(secondPageRange);
   }
 
   async function expectSecondPage(personalFiles: PersonalFilesPage, because: string): Promise<void> {
@@ -133,25 +164,19 @@ test.describe('Pagination memory - browser history navigation', () => {
   test('[XAT-21064] Page is restored on every return to the parent, not only the first time', async ({ personalFiles }) => {
     await goToSecondPage(personalFiles);
 
-    await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-    await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
-    await personalFiles.page.goBack();
-    await personalFiles.dataTable.spinnerWaitForReload();
+    await openFolder(personalFiles, folderOnPage2);
+    await goBack(personalFiles);
     await expectSecondPage(personalFiles, 'page 2 should be restored after the first back');
 
-    await personalFiles.dataTable.performClickFolderOrFileToOpen(secondFolderOnPage2);
-    await expect(personalFiles.breadcrumb.currentItem, 'should have opened the second folder').toHaveText(secondFolderOnPage2);
-    await personalFiles.page.goBack();
-    await personalFiles.dataTable.spinnerWaitForReload();
+    await openFolder(personalFiles, secondFolderOnPage2);
+    await goBack(personalFiles);
 
     await expectSecondPage(personalFiles, 'page 2 should still be restored after the second back');
   });
 
   test('[XAT-21065] Breadcrumb navigation up to the parent restores its stored page', async ({ personalFiles }) => {
     await goToSecondPage(personalFiles);
-
-    await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-    await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
+    await openFolder(personalFiles, folderOnPage2);
 
     await personalFiles.breadcrumb.clickItem(parent);
     await personalFiles.dataTable.spinnerWaitForReload();
@@ -161,32 +186,17 @@ test.describe('Pagination memory - browser history navigation', () => {
   });
 
   test('[XAT-21066] Forward restores the page of each list, not only the most recent one', async ({ personalFiles }) => {
-    await goToSecondPage(personalFiles);
+    await openNestedFolderFromPage2(personalFiles);
 
-    await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-    await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
-
-    await personalFiles.pagination.clickOnNextPage();
-    await personalFiles.dataTable.spinnerWaitForReload();
-    await expect(personalFiles.pagination.range, 'child folder should be on page 2').toHaveText(secondPageRange);
-
-    await personalFiles.dataTable.performClickFolderOrFileToOpen(childFolderOnPage2);
-    await expect(personalFiles.breadcrumb.currentItem, 'should have opened the nested folder').toHaveText(childFolderOnPage2);
-
-    await personalFiles.page.goBack();
-    await personalFiles.dataTable.spinnerWaitForReload();
-    await personalFiles.page.goBack();
-    await personalFiles.dataTable.spinnerWaitForReload();
+    await goBack(personalFiles);
+    await goBack(personalFiles);
     await expectSecondPage(personalFiles, 'precondition: back should land on the parent page 2');
 
-    await personalFiles.page.goForward();
-    await personalFiles.dataTable.spinnerWaitForReload();
-    await expect(personalFiles.breadcrumb.currentItem, 'forward should re-enter the child folder').toHaveText(folderOnPage2);
-    await expect(personalFiles.pagination.range, 'forward should restore the child folder own page 2').toHaveText(secondPageRange);
+    await goForward(personalFiles);
+    await expectChildFolderOnPage2(personalFiles, 'forward should restore the child folder own page 2');
     await expect(personalFiles.dataTable.getRowByName(childFolderOnPage2), 'child page 2 content should be shown').toBeVisible();
 
-    await personalFiles.page.goForward();
-    await personalFiles.dataTable.spinnerWaitForReload();
+    await goForward(personalFiles);
     await expect(personalFiles.breadcrumb.currentItem, 'forward should re-enter the nested folder').toHaveText(childFolderOnPage2);
   });
 
@@ -207,10 +217,8 @@ test.describe('Pagination memory - browser history navigation', () => {
     const shrinkingFolders = Array.from({ length: TOTAL_FOLDERS }, (_, index) => `shrink-${String(index).padStart(3, '0')}`);
     await nodesApi.createFolders(shrinkingFolders, shrinkingParent);
 
-    await personalFiles.navigate({ remoteUrl: `#/personal-files/${shrinkingParentId}` });
-    await personalFiles.dataTable.spinnerWaitForReload();
-    await personalFiles.pagination.clickOnNextPage();
-    await personalFiles.dataTable.spinnerWaitForReload();
+    await goToFolder(personalFiles, shrinkingParentId);
+    await goToNextPage(personalFiles);
 
     const removableFolders = shrinkingFolders.slice(-FOLDERS_TO_DELETE);
     const removableIds = await Promise.all(removableFolders.map((name) => nodesApi.getNodeIdFromParent(name, shrinkingParentId)));
@@ -245,8 +253,7 @@ test.describe('Pagination memory - browser history navigation', () => {
     await personalFiles.page.waitForURL('**/details/**');
     await personalFiles.detailsPage.detailsTabs.waitFor({ state: 'visible' });
 
-    await personalFiles.page.goBack();
-    await personalFiles.dataTable.spinnerWaitForReload();
+    await goBack(personalFiles);
 
     await expectSecondPage(personalFiles, 'page 2 should be restored after returning from the details page');
   });
@@ -254,16 +261,13 @@ test.describe('Pagination memory - browser history navigation', () => {
   test.describe('page refresh', () => {
     test('[XAT-21070] Parent page is restored when going back after refreshing inside a folder', async ({ personalFiles }) => {
       await goToSecondPage(personalFiles);
-
-      await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-      await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
+      await openFolder(personalFiles, folderOnPage2);
 
       await personalFiles.page.reload({ waitUntil: 'load' });
       await personalFiles.dataTable.spinnerWaitForReload();
       await expect(personalFiles.breadcrumb.currentItem, 'should still be inside the folder after reload').toHaveText(folderOnPage2);
 
-      await personalFiles.page.goBack();
-      await personalFiles.dataTable.spinnerWaitForReload();
+      await goBack(personalFiles);
 
       await expectSecondPage(personalFiles, 'page 2 should be restored from storage after a refresh');
     });
@@ -285,25 +289,12 @@ test.describe('Pagination memory - browser history navigation', () => {
 
   test.describe('multi-step navigation', () => {
     test('[XAT-21072] Each level of a nested hierarchy keeps its own page across repeated back steps', async ({ personalFiles }) => {
-      await goToSecondPage(personalFiles);
+      await openNestedFolderFromPage2(personalFiles);
 
-      await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-      await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
+      await goBack(personalFiles);
+      await expectChildFolderOnPage2(personalFiles, 'child folder should return to its own page 2');
 
-      await personalFiles.pagination.clickOnNextPage();
-      await personalFiles.dataTable.spinnerWaitForReload();
-      await expect(personalFiles.pagination.range, 'child folder should be on page 2').toHaveText(secondPageRange);
-
-      await personalFiles.dataTable.performClickFolderOrFileToOpen(childFolderOnPage2);
-      await expect(personalFiles.breadcrumb.currentItem, 'should have opened the nested folder').toHaveText(childFolderOnPage2);
-
-      await personalFiles.page.goBack();
-      await personalFiles.dataTable.spinnerWaitForReload();
-      await expect(personalFiles.breadcrumb.currentItem, 'should be back in the child folder').toHaveText(folderOnPage2);
-      await expect(personalFiles.pagination.range, 'child folder should return to its own page 2').toHaveText(secondPageRange);
-
-      await personalFiles.page.goBack();
-      await personalFiles.dataTable.spinnerWaitForReload();
+      await goBack(personalFiles);
       await expectSecondPage(personalFiles, 'parent folder should return to its own page 2');
     });
 
@@ -311,27 +302,19 @@ test.describe('Pagination memory - browser history navigation', () => {
       const cycles = 3;
 
       await goToSecondPage(personalFiles);
-
-      await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-      await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
-
-      await personalFiles.pagination.clickOnNextPage();
-      await personalFiles.dataTable.spinnerWaitForReload();
-      await expect(personalFiles.pagination.range, 'precondition: child folder should be on page 2').toHaveText(secondPageRange);
+      await openFolder(personalFiles, folderOnPage2);
+      await goToNextPage(personalFiles);
+      await expectChildFolderOnPage2(personalFiles, 'precondition: child folder should be on page 2');
 
       for (let cycle = 1; cycle <= cycles; cycle++) {
-        await personalFiles.page.goBack();
-        await personalFiles.dataTable.spinnerWaitForReload();
+        await goBack(personalFiles);
         await expectSecondPage(personalFiles, `page 2 should be restored on back cycle ${cycle}`);
 
-        await personalFiles.page.goForward();
-        await personalFiles.dataTable.spinnerWaitForReload();
-        await expect(personalFiles.breadcrumb.currentItem, `forward cycle ${cycle} should re-enter the folder`).toHaveText(folderOnPage2);
-        await expect(personalFiles.pagination.range, `forward cycle ${cycle} should restore the child folder page 2`).toHaveText(secondPageRange);
+        await goForward(personalFiles);
+        await expectChildFolderOnPage2(personalFiles, `forward cycle ${cycle} should restore the child folder page 2`);
       }
 
-      await personalFiles.page.goBack();
-      await personalFiles.dataTable.spinnerWaitForReload();
+      await goBack(personalFiles);
       await expectSecondPage(personalFiles, 'page 2 should still be correct after the final back');
     });
 
@@ -346,19 +329,15 @@ test.describe('Pagination memory - browser history navigation', () => {
         await personalFiles.dataTable.sortBy(NAME_COLUMN, 'desc');
         await expect(personalFiles.dataTable.sortedColumnHeader, 'precondition: list should be sorted by Name').toHaveText(NAME_COLUMN);
 
-        await personalFiles.pagination.clickOnNextPage();
-        await personalFiles.dataTable.spinnerWaitForReload();
+        await goToNextPage(personalFiles);
         await expect(personalFiles.pagination.range, 'precondition: should be on page 2').toHaveText(secondPageRange);
         await expect(
           personalFiles.dataTable.getRowByName(firstRowOnPage2Desc),
           'precondition: descending page 2 content should be shown'
         ).toBeVisible();
 
-        await personalFiles.dataTable.performClickFolderOrFileToOpen(firstRowOnPage2Desc);
-        await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(firstRowOnPage2Desc);
-
-        await personalFiles.page.goBack();
-        await personalFiles.dataTable.spinnerWaitForReload();
+        await openFolder(personalFiles, firstRowOnPage2Desc);
+        await goBack(personalFiles);
 
         await expect(personalFiles.pagination.range, 'page 2 should be restored').toHaveText(secondPageRange);
         await expect(personalFiles.dataTable.sortedColumnHeader, 'the sort column should be preserved').toHaveText(NAME_COLUMN);
@@ -378,11 +357,8 @@ test.describe('Pagination memory - browser history navigation', () => {
         await personalFiles.dataTable.spinnerWaitForReload();
         await expect(personalFiles.pagination.maxItems, 'page size should be applied').toContainText(CUSTOM_PAGE_SIZE);
 
-        await personalFiles.dataTable.performClickFolderOrFileToOpen(folderOnPage2);
-        await expect(personalFiles.breadcrumb.currentItem, 'should have opened the folder').toHaveText(folderOnPage2);
-
-        await personalFiles.page.goBack();
-        await personalFiles.dataTable.spinnerWaitForReload();
+        await openFolder(personalFiles, folderOnPage2);
+        await goBack(personalFiles);
 
         await expect(personalFiles.pagination.maxItems, 'page size should be preserved after back').toContainText(CUSTOM_PAGE_SIZE);
         await expect(personalFiles.pagination.range, 'all items should fit on a single page of 50').toHaveText(
@@ -395,8 +371,7 @@ test.describe('Pagination memory - browser history navigation', () => {
 
     test('[XAT-21076] Page is retained after opening and closing a file in the viewer', async ({ personalFiles }) => {
       await goToFolder(personalFiles, viewerParentId);
-      await personalFiles.pagination.clickOnNextPage();
-      await personalFiles.dataTable.spinnerWaitForReload();
+      await goToNextPage(personalFiles);
       await expect(personalFiles.pagination.range, 'precondition: should be on page 2').toHaveText(secondPageRange);
 
       await personalFiles.dataTable.performClickFolderOrFileToOpen(fileOnPage2);

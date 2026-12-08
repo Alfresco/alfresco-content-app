@@ -48,11 +48,11 @@ test.describe('Pagination memory - libraries', () => {
 
   let totalLibraries: number;
 
-  function secondPageRange(): string {
+  function getSecondPageRange(): string {
     return `Showing ${PAGE_2_FIRST_INDEX + 1}-${totalLibraries} of ${totalLibraries}`;
   }
 
-  function firstPageRange(): string {
+  function getFirstPageRange(): string {
     return `Showing 1-${PAGE_SIZE} of ${totalLibraries}`;
   }
 
@@ -85,9 +85,7 @@ test.describe('Pagination memory - libraries', () => {
 
     const docLibId = await sitesApi.getDocLibId(libraryNames[PAGE_2_FIRST_INDEX]);
     const folderNames = Array.from({ length: FOLDERS_IN_LIBRARY }, (_, index) => `lib-folder-${String(index).padStart(3, '0')}`);
-    for (const name of folderNames) {
-      await nodesApi.createFolder(name, docLibId);
-    }
+    await nodesApi.createFolders(folderNames, '/', docLibId);
     folderOnPage2InLibrary = folderNames[PAGE_2_FIRST_INDEX];
   });
 
@@ -133,7 +131,7 @@ test.describe('Pagination memory - libraries', () => {
 
     await myLibrariesPage.page.goBack();
     await myLibrariesPage.dataTable.spinnerWaitForReload();
-    await expect(myLibrariesPage.pagination.range, 'the library list should return to its own page 2').toHaveText(secondPageRange());
+    await expect(myLibrariesPage.pagination.range, 'the library list should return to its own page 2').toHaveText(getSecondPageRange());
     await expect(myLibrariesPage.dataTable.getRowByName(libraryOnPage2), 'library list page 2 content should be shown').toBeVisible();
   });
 
@@ -145,7 +143,7 @@ test.describe('Pagination memory - libraries', () => {
 
     await myLibrariesPage.page.goBack();
     await myLibrariesPage.dataTable.spinnerWaitForReload();
-    await expect(myLibrariesPage.pagination.range, 'precondition: back should restore page 2').toHaveText(secondPageRange());
+    await expect(myLibrariesPage.pagination.range, 'precondition: back should restore page 2').toHaveText(getSecondPageRange());
 
     await myLibrariesPage.page.goForward();
     await myLibrariesPage.dataTable.spinnerWaitForReload();
@@ -153,7 +151,9 @@ test.describe('Pagination memory - libraries', () => {
 
     await myLibrariesPage.page.goBack();
     await myLibrariesPage.dataTable.spinnerWaitForReload();
-    await expect(myLibrariesPage.pagination.range, 'the library list should still be on page 2 after going back again').toHaveText(secondPageRange());
+    await expect(myLibrariesPage.pagination.range, 'the library list should still be on page 2 after going back again').toHaveText(
+      getSecondPageRange()
+    );
   });
 
   test('[XAT-21079] Library list page is retained after a refresh', async ({ myLibrariesPage }) => {
@@ -162,7 +162,7 @@ test.describe('Pagination memory - libraries', () => {
     await myLibrariesPage.page.reload({ waitUntil: 'load' });
     await myLibrariesPage.dataTable.spinnerWaitForReload();
 
-    await expect(myLibrariesPage.pagination.range, 'the library list should be retained after a refresh').toHaveText(secondPageRange());
+    await expect(myLibrariesPage.pagination.range, 'the library list should be retained after a refresh').toHaveText(getSecondPageRange());
     await expect(myLibrariesPage.dataTable.getRowByName(libraryOnPage2), 'page 2 content should be shown').toBeVisible();
   });
 
@@ -175,7 +175,7 @@ test.describe('Pagination memory - libraries', () => {
     await myLibrariesPage.navigate();
     await myLibrariesPage.dataTable.spinnerWaitForReload();
 
-    await expect(myLibrariesPage.pagination.range, 'changing context should reset the library list to page 1').toHaveText(firstPageRange());
+    await expect(myLibrariesPage.pagination.range, 'changing context should reset the library list to page 1').toHaveText(getFirstPageRange());
     await expect(myLibrariesPage.dataTable.getRowByName(libraryOnPage2), 'page 2 content must not be shown after the reset').toBeHidden();
   });
 });
