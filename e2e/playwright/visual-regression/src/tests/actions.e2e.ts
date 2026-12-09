@@ -23,10 +23,22 @@
  */
 
 import { expect } from '@playwright/test';
-import { expectVisualMatch, NodesApi, SitesApi, test, timeouts, TrashcanApi, Utils } from '@alfresco/aca-playwright-shared';
+import {
+  expectVisualMatch,
+  FavoritesApi,
+  MyLibrariesPage,
+  NodesApi,
+  SitesApi,
+  test,
+  timeouts,
+  TrashcanApi,
+  Utils
+} from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
 
 const FILE_NAME = 'vr-actions-file.txt';
+const REMOVE_FAVORITE_LABEL = 'Remove Favorite';
+const FAVORITE_LABEL = 'Favorite';
 
 test.describe('Visual regression - actions', () => {
   const random = Utils.random();
@@ -48,8 +60,17 @@ test.describe('Visual regression - actions', () => {
 
     folderId = (await nodesApi.createFolder(folderName)).entry.id;
     await nodesApi.createFile(FILE_NAME, folderId);
-    await sitesApi.createSite(libraryName);
+    const siteId = (await sitesApi.createSite(libraryName)).entry.id;
+    await ensureLibraryIsFavorite(siteId);
   });
+
+  async function ensureLibraryIsFavorite(siteId: string): Promise<void> {
+    const favoritesApi = await FavoritesApi.initialize(username, username);
+    if (!(await favoritesApi.isFavorite(username, siteId))) {
+      await favoritesApi.addFavoriteById('site', siteId);
+    }
+    expect(await favoritesApi.isFavoriteWithRetry(username, siteId, { expect: true }), 'library should be a favorite').toBe(true);
+  }
 
   test.afterAll(async () => {
     await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed', sitesApi, [libraryName]);
@@ -91,8 +112,19 @@ test.describe('Visual regression - actions', () => {
       await expect(myLibrariesPage.dataTable.getRowByName(libraryName), 'library should be listed').toBeVisible({ timeout: timeouts.large });
     });
 
+    async function openMenuWithFavoriteState(myLibrariesPage: MyLibrariesPage, openMenu: () => Promise<void>): Promise<void> {
+      await openMenu();
+      const removeFavoriteButton = myLibrariesPage.page.getByRole('menuitem', { name: REMOVE_FAVORITE_LABEL, exact: true });
+      if (!(await removeFavoriteButton.isVisible())) {
+        await myLibrariesPage.page.getByRole('menuitem', { name: FAVORITE_LABEL, exact: true }).click();
+        await myLibrariesPage.snackBar.message.waitFor({ state: 'hidden', timeout: timeouts.large }).catch(() => undefined);
+        await openMenu();
+      }
+      await expect(removeFavoriteButton, 'library should be a favorite').toBeVisible();
+    }
+
     test('[XAT-21088] Library context menu matches the baseline', async ({ myLibrariesPage }) => {
-      await myLibrariesPage.dataTable.rightClickOnItem(libraryName);
+      await openMenuWithFavoriteState(myLibrariesPage, () => myLibrariesPage.dataTable.rightClickOnItem(libraryName));
 
       await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21088-library-context-menu.png');
     });
@@ -104,8 +136,10 @@ test.describe('Visual regression - actions', () => {
     });
 
     test('[XAT-21081] Library more actions menu matches the baseline', async ({ myLibrariesPage }) => {
-      await myLibrariesPage.dataTable.selectItems(libraryName);
-      await myLibrariesPage.acaHeader.clickMoreActions();
+      await openMenuWithFavoriteState(myLibrariesPage, async () => {
+        await myLibrariesPage.dataTable.selectItems(libraryName);
+        await myLibrariesPage.acaHeader.clickMoreActions();
+      });
 
       await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21081-library-more-menu.png');
     });

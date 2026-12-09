@@ -288,7 +288,7 @@ jobs:
   visual-regression:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-e2e') }}
     needs: [lint, build]
-    name: 'E2E | Visual Regression (non-blocking POC)'
+    name: 'E2E | Visual Regression'
     runs-on: ubuntu-24.04
     continue-on-error: true
     env:
