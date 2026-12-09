@@ -99,9 +99,9 @@ export class NodesApi {
     return createdFiles;
   }
 
-  async createFolders(names: string[], relativePath = '/'): Promise<NodePaging> {
+  async createFolders(names: string[], relativePath = '/', parentId = '-my-'): Promise<NodePaging> {
     try {
-      return await this.createContent({ folders: names }, relativePath);
+      return await this.createContent({ folders: names }, relativePath, parentId);
     } catch (error) {
       const message = `${this.constructor.name} ${this.createFolders.name}: ${Utils.extractErrorMessage(error)}`;
       logger.error(message);
@@ -261,9 +261,9 @@ export class NodesApi {
     return isCheckedOut;
   }
 
-  async createContent(content: NodeContentTree, relativePath: string = '/'): Promise<NodePaging> {
+  async createContent(content: NodeContentTree, relativePath = '/', parentId = '-my-'): Promise<NodePaging> {
     try {
-      return this.apiService.nodes.createNode('-my-', flattenNodeContentTree(content, relativePath) as any);
+      return this.apiService.nodes.createNode(parentId, flattenNodeContentTree(content, relativePath) as any);
     } catch (error) {
       const message = `${this.constructor.name} ${this.createContent.name}: ${Utils.extractErrorMessage(error)}`;
       logger.error(message);

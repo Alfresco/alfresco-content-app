@@ -38,7 +38,8 @@ import {
   SidenavComponent,
   CreateFromTemplateDialogComponent,
   AdfConfirmDialogComponent,
-  FolderInformationDialogComponent
+  FolderInformationDialogComponent,
+  PaginationComponent
 } from '../components';
 
 export class MyLibrariesPage extends BasePage {
@@ -60,6 +61,11 @@ export class MyLibrariesPage extends BasePage {
   public createFromTemplateDialogComponent = new CreateFromTemplateDialogComponent(this.page);
   public confirmDialogComponent = new AdfConfirmDialogComponent(this.page);
   public folderInformationDialog = new FolderInformationDialogComponent(this.page);
+  public pagination = new PaginationComponent(this.page);
+
+  constructor(page: Page) {
+    super(page, MyLibrariesPage.pageUrl);
+  }
 
   constructor(page: Page) {
     super(page, MyLibrariesPage.pageUrl);
