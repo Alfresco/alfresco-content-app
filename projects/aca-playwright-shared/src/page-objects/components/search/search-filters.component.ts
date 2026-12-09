@@ -28,10 +28,6 @@ import { Page } from '@playwright/test';
 export class SearchFilters extends BaseComponent {
   private static readonly rootElement = '.aca-content__advanced-filters';
 
-  constructor(page: Page) {
-    super(page, SearchFilters.rootElement);
-  }
-
   public logicFilter = this.getChild('adf-search-widget-chip', { hasText: 'Logic' });
   public propertiesFilter = this.getChild('adf-search-widget-chip', { hasText: 'Properties' });
   public dateFilter = this.getChild('adf-search-widget-chip', { hasText: 'Date' });
@@ -39,5 +35,10 @@ export class SearchFilters extends BaseComponent {
   public tagsFilter = this.getChild('adf-search-widget-chip', { hasText: 'Tags' });
   public categoriesFilter = this.getChild('adf-search-widget-chip', { hasText: 'Categories' });
   public resetButton = this.getChild('button', { hasText: 'Reset' });
+  public saveSearchButton = this.getChild('.aca-content__save-search-action');
   public dropdownOptions = this.page.locator(`[role="option"]`);
+
+  constructor(page: Page) {
+    super(page, SearchFilters.rootElement);
+  }
 }

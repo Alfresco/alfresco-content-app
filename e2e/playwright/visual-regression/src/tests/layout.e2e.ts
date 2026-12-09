@@ -22,30 +22,24 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import { expect } from '@playwright/test';
-import { ApiClientFactory, test, timeouts, Utils } from '@alfresco/aca-playwright-shared';
+import { expectVisualMatch, test, Utils } from '@alfresco/aca-playwright-shared';
+import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
 
 test.describe('Visual regression - layout', () => {
-  const username = `user-xat-tbd-sidebar-${Utils.random()}`;
+  const username = `user-xat-vr-layout-${Utils.random()}`;
 
-  test.beforeAll(async () => {
-    test.setTimeout(timeouts.extendedTest);
-    const apiClientFactory = new ApiClientFactory();
-    await apiClientFactory.setUpAcaBackend('admin');
-    await apiClientFactory.createUser({ username });
-  });
+  registerVisualRegressionUser(username);
 
-  test.beforeEach(async ({ loginPage, personalFiles }) => {
-    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
+  test.beforeEach(async ({ personalFiles }) => {
     await personalFiles.navigate();
     await personalFiles.dataTable.spinnerWaitForReload();
-    await personalFiles.page.mouse.move(0, 0);
   });
 
-  test('[XAT-TBD-sidebar] Left sidebar matches the baseline', async ({ personalFiles }) => {
-    const sidebar = personalFiles.sidenav.getRoot();
-    await expect(sidebar, 'sidebar should be visible').toBeVisible();
+  test('[XAT-21084] Left sidebar matches the baseline', async ({ personalFiles }) => {
+    await expectVisualMatch(personalFiles.sidenav.getRoot(), 'XAT-21084-sidebar.png');
+  });
 
-    await expect.soft(sidebar).toHaveScreenshot('XAT-TBD-sidebar.png');
+  test('[XAT-21083] Page header matches the baseline', async ({ personalFiles }) => {
+    await expectVisualMatch(personalFiles.pageLayoutHeader.getRoot(), 'XAT-21083-header.png');
   });
 });

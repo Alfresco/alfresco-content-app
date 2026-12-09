@@ -25,9 +25,17 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import {
+  AcaHeader,
+  AdfConfirmDialogComponent,
+  AdfFolderDialogComponent,
   DataTableComponent,
+  DetailsPageComponent,
   FolderInformationDialogComponent,
+  InfoDrawerComponent,
+  ManageVersionsDialog,
   MatMenuComponent,
+  PageLayoutHeaderComponent,
+  SaveSearchDialogComponent,
   SearchFilters,
   SearchFiltersCategories,
   SearchFiltersDate,
@@ -39,12 +47,10 @@ import {
   SearchMenuCard,
   SearchSortingPicker,
   SidenavComponent,
-  InfoDrawerComponent,
-  DetailsPageComponent,
+  SnackBarComponent,
+  UploadNewVersionDialog,
   ViewerComponent
 } from '../components';
-import { AcaHeader } from '../components/aca-header.component';
-import { AdfConfirmDialogComponent, AdfFolderDialogComponent, ManageVersionsDialog, UploadNewVersionDialog } from '../components/dialogs';
 import { SearchInDialogComponent } from '../components/search/search-in-dialog.components';
 
 export type SearchType = 'files' | 'folders' | 'filesAndFolders' | 'libraries';
@@ -53,11 +59,9 @@ export type SearchMode = 'regular' | 'formula';
 export class SearchPage extends BasePage {
   private static readonly pageUrl = 'search';
 
-  constructor(page: Page) {
-    super(page, SearchPage.pageUrl);
-  }
-
   public acaHeader = new AcaHeader(this.page);
+  public pageLayoutHeader = new PageLayoutHeaderComponent(this.page);
+  public saveSearchDialog = new SaveSearchDialogComponent(this.page);
   public matMenu = new MatMenuComponent(this.page);
   public folderDialog = new AdfFolderDialogComponent(this.page);
   public dataTable = new DataTableComponent(this.page);
@@ -80,6 +84,11 @@ export class SearchPage extends BasePage {
   public manageVersionsDialog = new ManageVersionsDialog(this.page);
   public folderInformationDialog = new FolderInformationDialogComponent(this.page);
   public searchMenuCard = new SearchMenuCard(this.page);
+  public snackBar = new SnackBarComponent(this.page);
+
+  constructor(page: Page) {
+    super(page, SearchPage.pageUrl);
+  }
 
   async searchWithin(searchText: string, searchType?: SearchType, searchMode?: SearchMode): Promise<void> {
     if (!(await this.searchInputComponent.searchInput.isVisible())) {

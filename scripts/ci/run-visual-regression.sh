@@ -10,16 +10,16 @@ DOCKER_ENV_FILE="$(mktemp)"
 trap 'rm -f "$DOCKER_ENV_FILE"' EXIT
 PASSTHROUGH_VARS=(BASE_URL PLAYWRIGHT_E2E_HOST ADMIN_EMAIL ADMIN_PASSWORD HR_USER HR_USER_PASSWORD GH_BUILD_NUMBER)
 
-if [ -f "$ROOT_DIR/.env" ]; then
+if [[ -f "$ROOT_DIR/.env" ]]; then
   sed -E 's/^([A-Z0-9_]+)="(.*)"$/\1=\2/' "$ROOT_DIR/.env" > "$DOCKER_ENV_FILE"
 fi
 for name in "${PASSTHROUGH_VARS[@]}"; do
-  if [ -n "${!name:-}" ]; then
+  if [[ -n "${!name:-}" ]]; then
     echo "${name}=${!name}" >> "$DOCKER_ENV_FILE"
   fi
 done
 
-if [ -z "${CI:-}" ]; then
+if [[ -z "${CI:-}" ]]; then
   sed -i.bak -E 's#(https?://)(localhost|127\.0\.0\.1)#\1host.docker.internal#g' "$DOCKER_ENV_FILE" && rm -f "$DOCKER_ENV_FILE.bak"
   NETWORK_ARGS=(--add-host=host.docker.internal:host-gateway)
 else

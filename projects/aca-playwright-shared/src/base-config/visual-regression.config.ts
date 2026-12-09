@@ -53,6 +53,7 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
   return {
     ...getGlobalConfig,
     retries: 0,
+    reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? [['github'] as ['github']] : [])],
     snapshotPathTemplate: VISUAL_REGRESSION_SNAPSHOT_PATH,
     use: {
       ...getGlobalConfig.use,
