@@ -113,11 +113,18 @@ test.describe('Visual regression - actions', () => {
     });
 
     async function openMenuWithFavoriteState(myLibrariesPage: MyLibrariesPage, openMenu: () => Promise<void>): Promise<void> {
-      await openMenu();
       const removeFavoriteButton = myLibrariesPage.page.getByRole('menuitem', { name: REMOVE_FAVORITE_LABEL, exact: true });
-      if (!(await removeFavoriteButton.isVisible())) {
-        await myLibrariesPage.page.getByRole('menuitem', { name: FAVORITE_LABEL, exact: true }).click();
-        await myLibrariesPage.snackBar.message.waitFor({ state: 'hidden', timeout: timeouts.large }).catch(() => undefined);
+      const favoriteButton = myLibrariesPage.page.getByRole('menuitem', { name: FAVORITE_LABEL, exact: true });
+
+      await openMenu();
+      await expect(removeFavoriteButton.or(favoriteButton), 'favorite toggle should be rendered').toBeVisible();
+      if (await favoriteButton.isVisible()) {
+        const favoriteSaved = myLibrariesPage.page.waitForResponse(
+          (response) => response.url().includes('/favorites') && response.request().method() === 'POST' && response.ok()
+        );
+        await favoriteButton.click();
+        await favoriteSaved;
+        await expect(myLibrariesPage.matMenu.getRoot()).toBeHidden();
         await openMenu();
       }
       await expect(removeFavoriteButton, 'library should be a favorite').toBeVisible();
@@ -136,10 +143,8 @@ test.describe('Visual regression - actions', () => {
     });
 
     test('[XAT-21081] Library more actions menu matches the baseline', async ({ myLibrariesPage }) => {
-      await openMenuWithFavoriteState(myLibrariesPage, async () => {
-        await myLibrariesPage.dataTable.selectItems(libraryName);
-        await myLibrariesPage.acaHeader.clickMoreActions();
-      });
+      await myLibrariesPage.dataTable.selectItems(libraryName);
+      await openMenuWithFavoriteState(myLibrariesPage, () => myLibrariesPage.acaHeader.clickMoreActions());
 
       await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21081-library-more-menu.png');
     });
