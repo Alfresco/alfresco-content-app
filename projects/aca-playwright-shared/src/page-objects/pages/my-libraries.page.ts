@@ -67,10 +67,6 @@ export class MyLibrariesPage extends BasePage {
     super(page, MyLibrariesPage.pageUrl);
   }
 
-  constructor(page: Page) {
-    super(page, MyLibrariesPage.pageUrl);
-  }
-
   async selectCreateLibrary(): Promise<void> {
     await this.acaHeader.createButton.click();
     await this.matMenu.createLibrary.click();
