@@ -40,25 +40,23 @@ const folderNames = Array.from({ length: TOTAL_FOLDERS }, (_, index) => `folder-
 test.describe('Pagination memory - browser history navigation', () => {
   test.describe.configure({ mode: 'serial' });
 
+  const username21064 = `user-xat-21064-${Utils.random()}`;
+  const parentFolderName21064 = `parent-folder-xat-21064-${Utils.random()}`;
+  const otherUsername21071 = `user-xat-21071-${Utils.random()}`;
+  const otherParentFolderName21071 = `parent-folder-xat-21071-${Utils.random()}`;
+  const viewerParentFolderName21076 = `parent-folder-xat-21076-${Utils.random()}`;
+
   let nodesApi: NodesApi;
   let trashcanApi: TrashcanApi;
   let otherUserNodesApi: NodesApi;
   let otherUserTrashcanApi: TrashcanApi;
 
-  const username21064 = `user-xat-21064-${Utils.random()}`;
-  const parentFolderName21064 = `parent-folder-xat-21064-${Utils.random()}`;
-
-  const otherUsername21071 = `user-xat-21071-${Utils.random()}`;
-  const otherParentFolderName21071 = `parent-folder-xat-21071-${Utils.random()}`;
-
   let parentId: string;
   let otherParentId: string;
+  let viewerParentId: string;
   let folderOnPage2: string;
   let secondFolderOnPage2: string;
   let childFolderOnPage2: string;
-
-  const viewerParentFolderName21076 = `parent-folder-xat-21076-${Utils.random()}`;
-  let viewerParentId: string;
   let fileOnPage2: string;
 
   async function goToFolder(personalFiles: PersonalFilesPage, folderId: string): Promise<void> {

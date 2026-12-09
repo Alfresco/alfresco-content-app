@@ -33,19 +33,17 @@ const FOLDERS_IN_LIBRARY = 28;
 test.describe('Pagination memory - libraries', () => {
   test.describe.configure({ mode: 'serial' });
 
+  const random = Utils.random();
+  const username21077 = `user-xat-21077-${random}`;
+  const libraryPrefix21077 = `zzz-library-xat-21077-${random}`;
+  const libraryNames = Array.from({ length: TOTAL_LIBRARIES }, (_, index) => `${libraryPrefix21077}-${String(index).padStart(3, '0')}`);
+
   let nodesApi: NodesApi;
   let trashcanApi: TrashcanApi;
   let sitesApi: SitesApi;
 
-  const random = Utils.random();
-  const username21077 = `user-xat-21077-${random}`;
-
-  const libraryPrefix21077 = `zzz-library-xat-21077-${random}`;
-  const libraryNames = Array.from({ length: TOTAL_LIBRARIES }, (_, index) => `${libraryPrefix21077}-${String(index).padStart(3, '0')}`);
-
   let libraryOnPage2: string;
   let folderOnPage2InLibrary: string;
-
   let totalLibraries: number;
 
   function getSecondPageRange(): string {

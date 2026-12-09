@@ -261,7 +261,7 @@ export class NodesApi {
     return isCheckedOut;
   }
 
-  async createContent(content: NodeContentTree, relativePath: string = '/', parentId = '-my-'): Promise<NodePaging> {
+  async createContent(content: NodeContentTree, relativePath = '/', parentId = '-my-'): Promise<NodePaging> {
     try {
       return this.apiService.nodes.createNode(parentId, flattenNodeContentTree(content, relativePath) as any);
     } catch (error) {

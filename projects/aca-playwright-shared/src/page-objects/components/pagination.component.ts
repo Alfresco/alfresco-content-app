@@ -37,6 +37,7 @@ export class PaginationComponent extends BaseComponent {
 
   readonly range = this.getChild('.adf-pagination__range');
   readonly maxItems = this.getChild('.adf-pagination__max-items');
+
   public currentPageLocator = this.getChild('.adf-pagination__current-page');
   public totalPageLocator = this.getChild('.adf-pagination__total-pages');
   public getArrowLocatorFor = (action: PaginationActionsType) => this.getChild(`[aria-label="${action}"]`);
