@@ -24,6 +24,7 @@
 
 import { devices, PlaywrightTestConfig } from '@playwright/test';
 import { getGlobalConfig } from './playwright.config';
+import { getReporter } from './report-portal.config';
 
 export const VISUAL_REGRESSION_VIEWPORT = { width: 1280, height: 720 };
 
@@ -53,7 +54,7 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
   return {
     ...getGlobalConfig,
     retries: 0,
-    reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? [['github'] as ['github']] : [])],
+    reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? getReporter() : [])],
     snapshotPathTemplate: VISUAL_REGRESSION_SNAPSHOT_PATH,
     use: {
       ...getGlobalConfig.use,
