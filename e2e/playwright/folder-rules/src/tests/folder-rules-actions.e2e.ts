@@ -149,4 +149,83 @@ test.describe('Folder Rules Actions', () => {
       await expect(personalFiles.dataTable.getRowByName(simpleWorkflowFileName)).toBeVisible();
     });
   });
+
+  test.describe('[XAT-21043] - Folder Rules Actions - Can create a folder rule with Check in action', () => {
+    const checkInFolderName21043 = `folder-check-in-xat-21043-${Utils.random()}`;
+    const checkInFileBaseName21043 = `file-check-in-xat-21043-${Utils.random()}`;
+    const checkInFileName21043 = `${checkInFileBaseName21043}.docx`;
+    const checkInWorkingCopyName21043 = `${checkInFileBaseName21043} (Working Copy).docx`;
+    const checkInRuleName21043 = `rule-check-in-xat-21043-${Utils.random()}`;
+    const checkInVersionComment21043 = `check-in-comment-xat-21043-${Utils.random()}`;
+    const checkInVersionLabel21043 = '2.0';
+    let checkInFolderId21043: string;
+    let checkInFileId21043: string;
+
+    test.beforeAll(async () => {
+      checkInFolderId21043 = (await nodesApi.createFolder(checkInFolderName21043)).entry.id;
+      checkInFileId21043 = (await uploadApi.uploadFile(TEST_FILES.DOCX.path, checkInFileName21043, checkInFolderId21043)).entry.id;
+      const checkInRule21043 = await rulesApi.createRule(checkInFolderId21043, {
+        name: checkInRuleName21043,
+        isEnabled: true,
+        triggers: ['inbound'],
+        actions: [{ actionDefinitionId: 'check-in', params: { description: checkInVersionComment21043, minorChange: false } }]
+      });
+      expect(checkInRule21043.id, `Rule ${checkInRuleName21043} was not created`).toBeTruthy();
+
+      await nodesApi.checkoutNodes([checkInFileId21043]);
+    });
+
+    test('[XAT-21043] Can create a folder rule with Check in action', async ({ personalFiles }) => {
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${checkInFolderId21043}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(checkInFolderName21043);
+      await expect(personalFiles.dataTable.getRowByName(checkInFileName21043)).toBeVisible();
+      await expect(personalFiles.dataTable.getRowByName(checkInWorkingCopyName21043)).toBeHidden();
+
+      await personalFiles.dataTable.selectItems(checkInFileName21043);
+      await personalFiles.acaHeader.clickMoreActions();
+      await personalFiles.matMenu.clickMenuItem('Manage Versions');
+      await personalFiles.manageVersionsDialog.waitForVersionListToLoad();
+      await expect(personalFiles.manageVersionsDialog.versionLabel(checkInVersionLabel21043)).toBeVisible();
+      await expect(personalFiles.manageVersionsDialog.versionComment(checkInVersionLabel21043)).toHaveText(checkInVersionComment21043);
+    });
+  });
+
+  test.describe('[XAT-21044] - Folder Rules Actions - Can create a folder rule with Check out action', () => {
+    const checkOutFolderName21044 = `folder-check-out-xat-21044-${Utils.random()}`;
+    const checkOutFileBaseName21044 = `file-check-out-xat-21044-${Utils.random()}`;
+    const checkOutFileName21044 = `${checkOutFileBaseName21044}.docx`;
+    const checkOutWorkingCopyName21044 = `${checkOutFileBaseName21044} (Working Copy).docx`;
+    const checkOutRuleName21044 = `rule-check-out-xat-21044-${Utils.random()}`;
+    let checkOutFolderId21044: string;
+    let checkOutFileId21044: string;
+
+    test.beforeAll(async () => {
+      checkOutFolderId21044 = (await nodesApi.createFolder(checkOutFolderName21044)).entry.id;
+      const checkOutRule21044 = await rulesApi.createRule(checkOutFolderId21044, {
+        name: checkOutRuleName21044,
+        isEnabled: true,
+        triggers: ['inbound'],
+        actions: [{ actionDefinitionId: 'check-out' }]
+      });
+      expect(checkOutRule21044.id, `Rule ${checkOutRuleName21044} was not created`).toBeTruthy();
+
+      checkOutFileId21044 = (await uploadApi.uploadFile(TEST_FILES.DOCX.path, checkOutFileName21044, checkOutFolderId21044)).entry.id;
+      expect(await nodesApi.isFileCheckedOutWithRetry(checkOutFileId21044, true), `Rule ${checkOutRuleName21044} was not applied`).toBe(true);
+    });
+
+    test.afterAll(async () => {
+      await nodesApi.cancelCheckout([checkOutFileId21044]);
+    });
+
+    test('[XAT-21044] Can create a folder rule with Check out action', async ({ personalFiles }) => {
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${checkOutFolderId21044}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(checkOutFolderName21044);
+      await expect(personalFiles.dataTable.getRowByName(checkOutWorkingCopyName21044)).toBeVisible();
+      await expect(personalFiles.dataTable.getRowByName(checkOutFileName21044)).toBeHidden();
+
+      await expect(personalFiles.dataTable.getRowByName(checkOutWorkingCopyName21044).locator(personalFiles.dataTable.lockOwner)).toContainText(
+        username
+      );
+    });
+  });
 });
