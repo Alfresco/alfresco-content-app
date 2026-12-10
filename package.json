@@ -43,11 +43,11 @@
   },
   "private": true,
   "dependencies": {
-    "@alfresco/adf-content-services": "10.2.0-48079243708",
-    "@alfresco/adf-core": "10.2.0-48079243708",
-    "@alfresco/adf-extensions": "10.2.0-48079243708",
-    "@alfresco/eslint-plugin-eslint-angular": "10.2.0-48079243708",
-    "@alfresco/js-api": "11.2.0-48079243708",
+    "@alfresco/adf-content-services": "10.2.0-48546391973",
+    "@alfresco/adf-core": "10.2.0-48546391973",
+    "@alfresco/adf-extensions": "10.2.0-48546391973",
+    "@alfresco/eslint-plugin-eslint-angular": "10.2.0-48546391973",
+    "@alfresco/js-api": "11.2.0-48546391973",
     "@angular/animations": "21.2.26",
     "@angular/cdk": "21.2.14",
     "@angular/common": "21.2.26",
@@ -83,7 +83,7 @@
     "zone.js": "0.16.3"
   },
   "devDependencies": {
-    "@alfresco/adf-cli": "10.2.0-48079243708",
+    "@alfresco/adf-cli": "10.2.0-48546391973",
     "@angular-devkit/build-angular": "21.2.26",
     "@angular-devkit/core": "21.2.26",
     "@angular-devkit/schematics": "21.2.26",
