@@ -1069,14 +1069,18 @@
     }
   }
 
-  .adf-layout-container .adf-container-full-width-content:focus-visible {
-    outline: 2px solid var(--adf-blue-border-color);
-    outline-offset: -2px;
+  adf-layout-container {
+    .adf-container-full-width-content:focus-visible {
+      outline: 2px solid var(--theme-blue-border-color);
+      outline-offset: -2px;
+    }
   }
 
-  .app-shell .adf-skip-link.adf-skip-link {
-    color: var(--adf-skip-link-color);
-    outline: 2px solid var(--adf-skip-link-outline);
-    background-color: var(--adf-skip-link-background);
+  app-shell {
+    .adf-skip-link.adf-skip-link {
+      color: var(--theme-skip-link-color);
+      outline: 2px solid var(--theme-skip-link-outline);
+      background-color: var(--theme-skip-link-background);
+    }
   }
 }
