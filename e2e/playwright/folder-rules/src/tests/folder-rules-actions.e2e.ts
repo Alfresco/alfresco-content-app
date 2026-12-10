@@ -173,6 +173,17 @@ test.describe('Folder Rules Actions', () => {
       expect(checkInRule21043.id, `Rule ${checkInRuleName21043} was not created`).toBeTruthy();
 
       await nodesApi.checkoutNodes([checkInFileId21043]);
+      await expect
+        .poll(async () => nodesApi.getNodeProperty(checkInFileId21043, 'cm:versionLabel'), {
+          message: `Rule ${checkInRuleName21043} was not applied`
+        })
+        .toBe(checkInVersionLabel21043);
+    });
+
+    test.afterAll(async () => {
+      if (await nodesApi.isFileCheckedOutWithRetry(checkInFileId21043, false)) {
+        await nodesApi.cancelCheckout([checkInFileId21043]);
+      }
     });
 
     test('[XAT-21043] Can create a folder rule with Check in action', async ({ personalFiles }) => {
@@ -226,6 +237,45 @@ test.describe('Folder Rules Actions', () => {
       await expect(personalFiles.dataTable.getRowByName(checkOutWorkingCopyName21044).locator(personalFiles.dataTable.lockOwner)).toContainText(
         username
       );
+    });
+  });
+
+  test.describe('[XAT-21045] - Folder Rules Actions - Can create a folder rule with Copy action', () => {
+    const copyFolderName21045 = `folder-copy-xat-21045-${Utils.random()}`;
+    const copyDestinationFolderName21045 = `folder-copy-destination-xat-21045-${Utils.random()}`;
+    const copyFileName21045 = `file-copy-xat-21045-${Utils.random()}.docx`;
+    const copyRuleName21045 = `rule-copy-xat-21045-${Utils.random()}`;
+    let copyFolderId21045: string;
+    let copyDestinationFolderId21045: string;
+
+    test.beforeAll(async () => {
+      copyFolderId21045 = (await nodesApi.createFolder(copyFolderName21045)).entry.id;
+      copyDestinationFolderId21045 = (await nodesApi.createFolder(copyDestinationFolderName21045)).entry.id;
+      const copyRule21045 = await rulesApi.createRule(copyFolderId21045, {
+        name: copyRuleName21045,
+        isEnabled: true,
+        triggers: ['inbound'],
+        actions: [{ actionDefinitionId: 'copy', params: { 'destination-folder': copyDestinationFolderId21045 } }]
+      });
+      expect(copyRule21045.id, `Rule ${copyRuleName21045} was not created`).toBeTruthy();
+
+      await uploadApi.uploadFile(TEST_FILES.DOCX.path, copyFileName21045, copyFolderId21045);
+      await expect
+        .poll(async () => nodesApi.getNodeIdFromParent(copyFileName21045, copyDestinationFolderId21045), {
+          message: `Rule ${copyRuleName21045} was not applied`
+        })
+        .toBeTruthy();
+    });
+
+    test('[XAT-21045] Can create a folder rule with Copy action', async ({ personalFiles }) => {
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${copyFolderId21045}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(copyFolderName21045);
+      await expect(personalFiles.dataTable.getRowByName(copyFileName21045)).toBeVisible();
+
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${copyDestinationFolderId21045}`, waitUntil: 'networkidle' });
+      await personalFiles.page.reload({ waitUntil: 'load' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(copyDestinationFolderName21045);
+      await expect(personalFiles.dataTable.getRowByName(copyFileName21045)).toBeVisible();
     });
   });
 });
