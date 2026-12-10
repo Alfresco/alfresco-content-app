@@ -158,6 +158,27 @@ jobs:
         if: ${{ github.event_name != 'pull_request' }}
         run: pnpm ci:test $TEST_OPTS
 
+      - name: Stage LCOV coverage for SonarCloud
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          mkdir -p sonar-coverage
+          for project in aca-content aca-shared; do
+            if [ -f "coverage/${project}/lcov.info" ]; then
+              mkdir -p "sonar-coverage/${project}"
+              cp "coverage/${project}/lcov.info" "sonar-coverage/${project}/lcov.info"
+            fi
+          done
+
+      - name: Upload LCOV coverage
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: sonar-coverage
+          path: sonar-coverage
+          if-no-files-found: ignore
+          retention-days: 1
+
   e2es-playwright:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-e2e') }}
     needs: [lint, build]
@@ -284,6 +305,35 @@ jobs:
         run: |
           kubectl get all --all-namespaces
           kubectl describe pod
+
+  sonarcloud:
+    needs: [unit-tests]
+    if: ${{ always() && needs.unit-tests.result != 'cancelled' && needs.unit-tests.result != 'skipped' && github.event.pull_request.head.repo.full_name == github.repository && github.secret_source != 'Dependabot' }}
+    name: 'SonarCloud Scan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download LCOV coverage
+        # No artifact exists when affected tests produce no LCOV; scan without coverage in that case.
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: sonar-coverage
+          path: coverage
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
 
   finalize:
     if: ${{ always() }}
