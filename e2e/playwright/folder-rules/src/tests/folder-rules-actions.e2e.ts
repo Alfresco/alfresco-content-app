@@ -151,12 +151,13 @@ test.describe('Folder Rules Actions', () => {
   });
 
   test.describe('[XAT-21043] - Folder Rules Actions - Folder rule with Check in action creates a new file version with the rule comment', () => {
-    const checkInFolderName21043 = `folder-check-in-xat-21043-${Utils.random()}`;
-    const checkInFileBaseName21043 = `file-check-in-xat-21043-${Utils.random()}`;
+    const random21043 = Utils.random();
+    const checkInFolderName21043 = `folder-check-in-xat-21043-${random21043}`;
+    const checkInFileBaseName21043 = `file-check-in-xat-21043-${random21043}`;
     const checkInFileName21043 = `${checkInFileBaseName21043}.docx`;
     const checkInWorkingCopyName21043 = `${checkInFileBaseName21043} (Working Copy).docx`;
-    const checkInRuleName21043 = `rule-check-in-xat-21043-${Utils.random()}`;
-    const checkInVersionComment21043 = `check-in-comment-xat-21043-${Utils.random()}`;
+    const checkInRuleName21043 = `rule-check-in-xat-21043-${random21043}`;
+    const checkInVersionComment21043 = `check-in-comment-xat-21043-${random21043}`;
     const checkInVersionLabel21043 = '2.0';
     let checkInFolderId21043: string;
     let checkInFileId21043: string;
@@ -202,11 +203,12 @@ test.describe('Folder Rules Actions', () => {
   });
 
   test.describe('[XAT-21044] - Folder Rules Actions - Folder rule with Check out action creates a locked working copy of an uploaded file', () => {
-    const checkOutFolderName21044 = `folder-check-out-xat-21044-${Utils.random()}`;
-    const checkOutFileBaseName21044 = `file-check-out-xat-21044-${Utils.random()}`;
+    const random21044 = Utils.random();
+    const checkOutFolderName21044 = `folder-check-out-xat-21044-${random21044}`;
+    const checkOutFileBaseName21044 = `file-check-out-xat-21044-${random21044}`;
     const checkOutFileName21044 = `${checkOutFileBaseName21044}.docx`;
     const checkOutWorkingCopyName21044 = `${checkOutFileBaseName21044} (Working Copy).docx`;
-    const checkOutRuleName21044 = `rule-check-out-xat-21044-${Utils.random()}`;
+    const checkOutRuleName21044 = `rule-check-out-xat-21044-${random21044}`;
     let checkOutFolderId21044: string;
     let checkOutFileId21044: string;
 
@@ -241,10 +243,11 @@ test.describe('Folder Rules Actions', () => {
   });
 
   test.describe('[XAT-21045] - Folder Rules Actions - Folder rule with Copy action copies an uploaded file to the destination folder', () => {
-    const copyFolderName21045 = `folder-copy-xat-21045-${Utils.random()}`;
-    const copyDestinationFolderName21045 = `folder-copy-destination-xat-21045-${Utils.random()}`;
-    const copyFileName21045 = `file-copy-xat-21045-${Utils.random()}.docx`;
-    const copyRuleName21045 = `rule-copy-xat-21045-${Utils.random()}`;
+    const random21045 = Utils.random();
+    const copyFolderName21045 = `folder-copy-xat-21045-${random21045}`;
+    const copyDestinationFolderName21045 = `folder-copy-destination-xat-21045-${random21045}`;
+    const copyFileName21045 = `file-copy-xat-21045-${random21045}.docx`;
+    const copyRuleName21045 = `rule-copy-xat-21045-${random21045}`;
     let copyFolderId21045: string;
     let copyDestinationFolderId21045: string;
 
