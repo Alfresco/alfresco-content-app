@@ -24,9 +24,15 @@
 
 import { TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { of, throwError, Subject, Observable } from 'rxjs';
+import { of, throwError, Subject, Observable, EMPTY } from 'rxjs';
 import { TranslationService } from '@alfresco/adf-core';
-import { AlfrescoApiService, DocumentListService, NodeAction } from '@alfresco/adf-content-services';
+import {
+  AlfrescoApiService,
+  ContentNodeSelectorComponent,
+  ContentNodeSelectorComponentData,
+  DocumentListService,
+  NodeAction
+} from '@alfresco/adf-content-services';
 import { LinkOperationResult, NodeActionsService } from './node-actions.service';
 import { Node, NodeChildAssociationEntry, NodeEntry } from '@alfresco/js-api';
 import { AppTestingModule } from '../testing/app-testing.module';
@@ -114,103 +120,64 @@ describe('NodeActionsService', () => {
   });
 
   describe('ContentNodeSelector configuration', () => {
+    const nodeId = 'some-node-id';
+    const siteGuid = 'site-guid';
+    let openDialogSpy: jasmine.Spy<MatDialog['open']>;
+
+    const buildEntry = (overrides: Partial<Node> & { guid?: string } = {}): Node =>
+      ({
+        name: 'some-folder',
+        isFile: false,
+        isFolder: true,
+        path: { elements: [{}, {}] },
+        allowableOperations: ['create'],
+        ...overrides
+      }) as Node;
+
+    const isSelectionValid = (overrides?: Partial<Node> & { guid?: string }): boolean => {
+      service.getContentNodeSelection(NodeAction.CHOOSE, [new TestNode(), { entry: { nodeId: '1234' } }]);
+      const dialogData = openDialogSpy.calls.mostRecent().args[1].data as ContentNodeSelectorComponentData;
+      return dialogData.isSelectionValid(buildEntry(overrides));
+    };
+
     beforeEach(() => {
-      spyOn(dialog, 'open').and.returnValue({
-        afterClosed: of
-      } as unknown as MatDialogRef<any>);
+      const dialogRef = jasmine.createSpyObj<MatDialogRef<ContentNodeSelectorComponent>>('MatDialogRef', ['afterClosed']);
+      dialogRef.afterClosed.and.returnValue(EMPTY);
+
+      openDialogSpy = spyOn(dialog, 'open').and.returnValue(dialogRef);
     });
 
     it('should validate selection when allowableOperation has `create`', () => {
-      const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
-      service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
-
-      const isSelectionValid = dialog.open['calls'].argsFor(0)[1].data.isSelectionValid({
-        name: 'some-folder-template',
-        isFile: false,
-        isFolder: true,
-        path: { elements: [{}, {}] },
-        allowableOperations: ['create']
-      });
-
-      expect(isSelectionValid).toBe(true);
+      expect(isSelectionValid({ allowableOperations: ['create'] })).toBe(true);
     });
 
     it('should invalidate selection when allowableOperation does not have `create`', () => {
-      const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
-      service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
-
-      const isSelectionValid = dialog.open['calls'].argsFor(0)[1].data.isSelectionValid({
-        name: 'some-folder-template',
-        isFile: false,
-        isFolder: true,
-        path: { elements: [{}, {}] },
-        allowableOperations: ['any']
-      });
-
-      expect(isSelectionValid).toBe(false);
+      expect(isSelectionValid({ allowableOperations: ['any'] })).toBe(false);
     });
 
     it('should invalidate selection if isSite', () => {
-      const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
-      service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
-
-      const isSelectionValid = dialog.open['calls'].argsFor(0)[1].data.isSelectionValid({
-        name: 'some-folder-template',
-        isFile: false,
-        isFolder: true,
-        path: { elements: [{}, {}] },
-        nodeType: 'st:site',
-        allowableOperations: ['create']
-      });
-
-      expect(isSelectionValid).toBe(false);
+      expect(isSelectionValid({ nodeType: 'st:site' })).toBe(false);
     });
 
     it('should validate selection if not a Site', () => {
-      const contentEntities = [new TestNode(), { entry: { nodeId: '1234' } }];
-      service.getContentNodeSelection(NodeAction.CHOOSE, contentEntities as NodeEntry[]);
-
-      const isSelectionValid = dialog.open['calls'].argsFor(0)[1].data.isSelectionValid({
-        name: 'some-folder-template',
-        isFile: false,
-        isFolder: true,
-        path: { elements: [{}, {}] },
-        nodeType: 'cm:folder',
-        allowableOperations: ['create']
-      });
-
-      expect(isSelectionValid).toBe(true);
+      expect(isSelectionValid({ nodeType: 'cm:folder' })).toBe(true);
     });
 
     describe('site detection by guid', () => {
-      const nodeId = 'some-node-id';
-      const validateSelection = (entry: Record<string, unknown>): boolean => {
-        service.getContentNodeSelection(NodeAction.CHOOSE, [new TestNode(), { entry: { nodeId: '1234' } }] as NodeEntry[]);
-
-        return dialog.open['calls'].argsFor(0)[1].data.isSelectionValid({
-          name: 'some-folder',
-          isFile: false,
-          isFolder: true,
-          path: { elements: [{}, {}] },
-          allowableOperations: ['create'],
-          ...entry
-        });
-      };
-
       it('should invalidate selection when guid differs from id', () => {
-        expect(validateSelection({ id: nodeId, guid: 'site-guid' })).toBe(false);
+        expect(isSelectionValid({ id: nodeId, guid: siteGuid })).toBe(false);
       });
 
       it('should invalidate selection when guid is set and id is missing', () => {
-        expect(validateSelection({ guid: 'site-guid' })).toBe(false);
+        expect(isSelectionValid({ guid: siteGuid })).toBe(false);
       });
 
       it('should validate selection when guid equals id', () => {
-        expect(validateSelection({ id: nodeId, guid: nodeId })).toBe(true);
+        expect(isSelectionValid({ id: nodeId, guid: nodeId })).toBe(true);
       });
 
       it('should validate selection when guid is not set', () => {
-        expect(validateSelection({ id: nodeId })).toBe(true);
+        expect(isSelectionValid({ id: nodeId })).toBe(true);
       });
     });
   });
