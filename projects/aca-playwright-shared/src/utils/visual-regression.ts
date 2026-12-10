@@ -42,6 +42,7 @@ async function waitForImagesLoaded(target: Locator): Promise<void> {
 export async function expectVisualMatch(target: Locator, snapshotName: string, options: VisualSnapshotOptions = {}): Promise<void> {
   await expect(target, `"${snapshotName}" target should be visible`).toBeVisible();
   await target.page().mouse.move(0, 0);
+  await target.page().evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await target.page().addStyleTag({ content: HIDE_TRANSIENT_OVERLAYS_STYLE });
   await waitForImagesLoaded(target);
   await expect.soft(target).toHaveScreenshot(snapshotName, options);

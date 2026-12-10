@@ -54,6 +54,15 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
   return {
     ...getGlobalConfig,
     retries: 0,
+    expect: {
+      ...getGlobalConfig.expect,
+      toHaveScreenshot: {
+        maxDiffPixelRatio: 0.001,
+        animations: 'disabled',
+        caret: 'hide',
+        scale: 'css'
+      }
+    },
     reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? getReporter() : [])],
     snapshotPathTemplate: VISUAL_REGRESSION_SNAPSHOT_PATH,
     use: {

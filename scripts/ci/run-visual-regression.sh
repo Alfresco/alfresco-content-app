@@ -13,7 +13,7 @@ PASSTHROUGH_VARS=(BASE_URL PLAYWRIGHT_E2E_HOST ADMIN_EMAIL ADMIN_PASSWORD HR_USE
   GITHUB_RUN_ID GITHUB_SERVER_URL NODE_OPTIONS)
 
 if [[ -f "$ROOT_DIR/.env" ]]; then
-  sed -E 's/^([A-Z0-9_]+)="(.*)"$/\1=\2/' "$ROOT_DIR/.env" > "$DOCKER_ENV_FILE"
+  sed -E -e '/^[[:space:]]*(#|$)/d' -e "s/^([A-Z0-9_]+)=\"(.*)\"[[:space:]]*$/\1=\2/" -e "s/^([A-Z0-9_]+)='(.*)'[[:space:]]*$/\1=\2/" "$ROOT_DIR/.env" > "$DOCKER_ENV_FILE"
 fi
 for name in "${PASSTHROUGH_VARS[@]}"; do
   if [[ -n "${!name:-}" ]]; then
@@ -37,5 +37,13 @@ docker run --rm --ipc=host \
   --env-file "$DOCKER_ENV_FILE" \
   -e CI="${CI:-}" \
   -e PLAYWRIGHT_HEADLESS=true \
+  -e HOST_UID="$(id -u)" \
+  -e HOST_GID="$(id -g)" \
   "$IMAGE" \
-  bash -c "npm i -g pnpm@${PNPM_VERSION} >/dev/null 2>&1 && pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store >/dev/null && pnpm ci:build aca-playwright-shared >/dev/null && npx playwright test --config=$CONFIG $*"
+  bash -c 'status=0
+npm i -g "pnpm@$0" >/dev/null 2>&1 &&
+  pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store >/dev/null &&
+  pnpm ci:build aca-playwright-shared >/dev/null &&
+  npx playwright test --config="$1" "${@:2}" || status=$?
+chown -R "$HOST_UID:$HOST_GID" test-results playwright-report dist 2>/dev/null || true
+exit $status' "$PNPM_VERSION" "$CONFIG" "$@"

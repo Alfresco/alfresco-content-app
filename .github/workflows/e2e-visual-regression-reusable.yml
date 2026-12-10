@@ -1,0 +1,82 @@
+name: "E2E Visual Regression (Reusable)"
+
+on:
+  workflow_call:
+    secrets:
+      REPORT_PORTAL_TOKEN:
+        required: true
+      DOCKER_USERNAME:
+        required: true
+      DOCKER_PASSWORD:
+        required: true
+      QUAY_USERNAME:
+        required: true
+      QUAY_PASSWORD:
+        required: true
+
+env:
+  BASE_URL: http://localhost
+  ADMIN_EMAIL: admin
+  ADMIN_PASSWORD: admin
+  HR_USER: admin
+  HR_USER_PASSWORD: admin
+  PLAYWRIGHT_E2E_HOST: http://localhost:4200
+  GH_BUILD_NUMBER: ${{ github.run_id }}
+  REPORT_PORTAL_URL: ${{ vars.REPORT_PORTAL_URL }}
+  REPORT_PORTAL_TOKEN: ${{ secrets.REPORT_PORTAL_TOKEN }}
+  NODE_OPTIONS: --dns-result-order=ipv4first
+
+jobs:
+  visual-regression:
+    name: "Visual Regression"
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Free hosted runner disk space
+        uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Deploy local ACS
+        id: deploy-local-acs
+        uses: ./.github/actions/deploy-local-acs
+        with:
+          docker_username: ${{ secrets.DOCKER_USERNAME }}
+          docker_password: ${{ secrets.DOCKER_PASSWORD }}
+          quay_username: ${{ secrets.QUAY_USERNAME }}
+          quay_password: ${{ secrets.QUAY_PASSWORD }}
+          acs_deployment_version: 'master'
+          log_name_identifier: 'visual-regression'
+
+      - name: Before install
+        uses: ./.github/actions/before-install
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Before e2e
+        uses: ./.github/actions/before-e2e
+
+      - name: Start app
+        run: |
+          pnpm start > /dev/null &
+          printf "Waiting for the application to be ready..."
+          until curl -sf "$PLAYWRIGHT_E2E_HOST" > /dev/null; do printf "."; sleep 1; done
+          printf "\nApplication is ready.\n"
+
+      - name: Run visual regression in Playwright Docker image
+        run: pnpm e2e:vr
+
+      - name: Upload visual diffs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-regression-results
+          path: |
+            test-results/
+            playwright-report/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
