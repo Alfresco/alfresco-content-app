@@ -58,7 +58,7 @@ test.describe('Folder Rules Actions', () => {
     await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed');
   });
 
-  test.describe('[XAT-21039] - Folder Rules Actions - Can create a folder rule with Add aspect action', () => {
+  test.describe('[XAT-21039] - Folder Rules Actions - Folder rule with Add aspect action adds the aspect to an uploaded file', () => {
     const addAspectFolderName = `folder-add-aspect-${Utils.random()}`;
     const addAspectFileName = `file-add-aspect-${Utils.random()}.docx`;
     const addAspectRuleName = `rule-add-aspect-${Utils.random()}`;
@@ -78,7 +78,7 @@ test.describe('Folder Rules Actions', () => {
       await uploadApi.uploadFile(TEST_FILES.DOCX.path, addAspectFileName, addAspectFolderId);
     });
 
-    test('[XAT-21039] Can create a folder rule with Add aspect action', async ({ personalFiles }) => {
+    test('[XAT-21039] Folder rule with Add aspect action adds the aspect to an uploaded file', async ({ personalFiles }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${addAspectFolderId}` });
       await personalFiles.dataTable.selectItems(addAspectFileName);
       await personalFiles.acaHeader.viewDetails.click();
@@ -89,7 +89,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-21040] - Folder Rules Actions - Can create a folder rule with Add simple workflow action', () => {
+  test.describe('[XAT-21040] - Folder Rules Actions - Folder rule with Add simple workflow action moves an approved file to the approve folder', () => {
     const simpleWorkflowFolderName = `folder-simple-workflow-${Utils.random()}`;
     const simpleWorkflowApproveFolderName = `folder-simple-workflow-approve-${Utils.random()}`;
     const simpleWorkflowFileName = `file-simple-workflow-${Utils.random()}.txt`;
@@ -125,7 +125,7 @@ test.describe('Folder Rules Actions', () => {
       expect(simpleWorkflowFile.entry.aspectNames, `Rule ${simpleWorkflowRuleName} was not applied`).toContain(simpleWorkflowAspect.id);
     });
 
-    test('[XAT-21040] Can create a folder rule with Add simple workflow action', async ({ personalFiles }) => {
+    test('[XAT-21040] Folder rule with Add simple workflow action moves an approved file to the approve folder', async ({ personalFiles }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${simpleWorkflowFolderId}`, waitUntil: 'networkidle' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(simpleWorkflowFolderName);
       await expect(personalFiles.dataTable.getRowByName(simpleWorkflowFileName)).toBeVisible();
@@ -150,7 +150,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-21043] - Folder Rules Actions - Can create a folder rule with Check in action', () => {
+  test.describe('[XAT-21043] - Folder Rules Actions - Folder rule with Check in action creates a new file version with the rule comment', () => {
     const checkInFolderName21043 = `folder-check-in-xat-21043-${Utils.random()}`;
     const checkInFileBaseName21043 = `file-check-in-xat-21043-${Utils.random()}`;
     const checkInFileName21043 = `${checkInFileBaseName21043}.docx`;
@@ -186,7 +186,7 @@ test.describe('Folder Rules Actions', () => {
       }
     });
 
-    test('[XAT-21043] Can create a folder rule with Check in action', async ({ personalFiles }) => {
+    test('[XAT-21043] Folder rule with Check in action creates a new file version with the rule comment', async ({ personalFiles }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${checkInFolderId21043}`, waitUntil: 'networkidle' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(checkInFolderName21043);
       await expect(personalFiles.dataTable.getRowByName(checkInFileName21043)).toBeVisible();
@@ -201,7 +201,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-21044] - Folder Rules Actions - Can create a folder rule with Check out action', () => {
+  test.describe('[XAT-21044] - Folder Rules Actions - Folder rule with Check out action creates a locked working copy of an uploaded file', () => {
     const checkOutFolderName21044 = `folder-check-out-xat-21044-${Utils.random()}`;
     const checkOutFileBaseName21044 = `file-check-out-xat-21044-${Utils.random()}`;
     const checkOutFileName21044 = `${checkOutFileBaseName21044}.docx`;
@@ -228,7 +228,7 @@ test.describe('Folder Rules Actions', () => {
       await nodesApi.cancelCheckout([checkOutFileId21044]);
     });
 
-    test('[XAT-21044] Can create a folder rule with Check out action', async ({ personalFiles }) => {
+    test('[XAT-21044] Folder rule with Check out action creates a locked working copy of an uploaded file', async ({ personalFiles }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${checkOutFolderId21044}`, waitUntil: 'networkidle' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(checkOutFolderName21044);
       await expect(personalFiles.dataTable.getRowByName(checkOutWorkingCopyName21044)).toBeVisible();
@@ -240,7 +240,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-21045] - Folder Rules Actions - Can create a folder rule with Copy action', () => {
+  test.describe('[XAT-21045] - Folder Rules Actions - Folder rule with Copy action copies an uploaded file to the destination folder', () => {
     const copyFolderName21045 = `folder-copy-xat-21045-${Utils.random()}`;
     const copyDestinationFolderName21045 = `folder-copy-destination-xat-21045-${Utils.random()}`;
     const copyFileName21045 = `file-copy-xat-21045-${Utils.random()}.docx`;
@@ -267,7 +267,7 @@ test.describe('Folder Rules Actions', () => {
         .toBeTruthy();
     });
 
-    test('[XAT-21045] Can create a folder rule with Copy action', async ({ personalFiles }) => {
+    test('[XAT-21045] Folder rule with Copy action copies an uploaded file to the destination folder', async ({ personalFiles }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${copyFolderId21045}`, waitUntil: 'networkidle' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(copyFolderName21045);
       await expect(personalFiles.dataTable.getRowByName(copyFileName21045)).toBeVisible();
