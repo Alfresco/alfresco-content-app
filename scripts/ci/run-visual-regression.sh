@@ -28,6 +28,7 @@ else
   NETWORK_ARGS=(--network=host)
 fi
 
+docker_status=0
 docker run --rm --ipc=host \
   "${NETWORK_ARGS[@]}" \
   -v "$ROOT_DIR":/work \
@@ -37,6 +38,7 @@ docker run --rm --ipc=host \
   --env-file "$DOCKER_ENV_FILE" \
   -e CI="${CI:-}" \
   -e PLAYWRIGHT_HEADLESS=true \
+  -e PLAYWRIGHT_HTML_OPEN=never \
   -e HOST_UID="$(id -u)" \
   -e HOST_GID="$(id -g)" \
   "$IMAGE" \
@@ -46,4 +48,10 @@ npm i -g "pnpm@$0" >/dev/null 2>&1 &&
   pnpm ci:build aca-playwright-shared >/dev/null &&
   npx playwright test --config="$1" "${@:2}" || status=$?
 chown -R "$HOST_UID:$HOST_GID" test-results playwright-report dist 2>/dev/null || true
-exit $status' "$PNPM_VERSION" "$CONFIG" "$@"
+exit $status' "$PNPM_VERSION" "$CONFIG" "$@" || docker_status=$?
+
+if [[ -z "${CI:-}" && $docker_status -ne 0 && -d "$ROOT_DIR/playwright-report" ]]; then
+  npx playwright show-report "$ROOT_DIR/playwright-report"
+fi
+
+exit $docker_status

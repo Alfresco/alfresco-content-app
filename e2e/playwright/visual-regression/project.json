@@ -7,21 +7,7 @@
     "e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": ["playwright test --config=e2e/playwright/visual-regression/playwright.config.ts"]
-      },
-      "configurations": {
-        "production": {
-          "devServerTarget": "content-ce:serve:production"
-        },
-        "ui": {
-          "args": ["--ui"]
-        },
-        "debug": {
-          "args": ["--debug"]
-        },
-        "headed": {
-          "args": ["--headed"]
-        }
+        "commands": ["bash scripts/ci/run-visual-regression.sh"]
       }
     },
     "lint": {

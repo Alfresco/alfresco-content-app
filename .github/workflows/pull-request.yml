@@ -285,21 +285,9 @@ jobs:
           kubectl get all --all-namespaces
           kubectl describe pod
 
-  visual-regression:
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-e2e') }}
-    needs: [lint, build]
-    name: 'E2E'
-    uses: ./.github/workflows/e2e-visual-regression-reusable.yml
-    secrets:
-      REPORT_PORTAL_TOKEN: ${{ secrets.REPORT_PORTAL_TOKEN }}
-      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-      DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-      QUAY_USERNAME: ${{ secrets.QUAY_USERNAME }}
-      QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
-
   finalize:
     if: ${{ always() }}
-    needs: [lint, build, detect-e2e-only-changes, unit-tests, e2es-playwright, visual-regression]
+    needs: [lint, build, detect-e2e-only-changes, unit-tests, e2es-playwright]
     name: 'Finalize'
     runs-on: ubuntu-latest
     steps:

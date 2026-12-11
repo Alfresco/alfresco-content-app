@@ -63,7 +63,7 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
         scale: 'css'
       }
     },
-    reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? getReporter() : [])],
+    reporter: [['list'], ['html'], ...(process.env.CI ? getReporter() : [])],
     snapshotPathTemplate: VISUAL_REGRESSION_SNAPSHOT_PATH,
     use: {
       ...getGlobalConfig.use,
