@@ -22,9 +22,13 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import { Page } from '@playwright/test';
+import { Page, Response } from '@playwright/test';
 import { BasePage } from './base.page';
 import { UserModel } from '../../models';
+import { ACS_TICKETS_API_PATH } from '../../utils/api';
+import { timeouts } from '../../utils/timeouts';
+
+const HTTP_SERVER_ERROR = 500;
 
 interface LoginOptions {
   waitForLoading?: boolean;
@@ -50,10 +54,22 @@ export class LoginPage extends BasePage {
     }
     await this.username.fill(userData.username);
     await this.password.fill(userData.password);
+    const ticketResponse = this.page
+      .waitForResponse((response) => response.url().includes(ACS_TICKETS_API_PATH) && response.request().method() === 'POST', {
+        timeout: timeouts.large
+      })
+      .catch((): null => null);
     await this.submitButton.click();
+    this.verifyTicketResponse(await ticketResponse);
 
     if (options?.waitForLoading) {
       await Promise.all([this.page.waitForLoadState('domcontentloaded'), this.spinnerWaitForReload()]);
+    }
+  }
+
+  private verifyTicketResponse(response: Response | null): void {
+    if (response && response.status() >= HTTP_SERVER_ERROR) {
+      throw new Error(`Login failed: ACS returned HTTP ${response.status()} ${response.statusText()}`);
     }
   }
 

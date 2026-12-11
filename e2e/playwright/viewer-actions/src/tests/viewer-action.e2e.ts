@@ -34,8 +34,7 @@ import {
   test,
   TEST_FILES,
   timeouts,
-  Utils,
-  VersionManagerActions
+  Utils
 } from '@alfresco/aca-playwright-shared';
 
 async function initializeApis(username: string): Promise<{ nodesApi: NodesApi; trashcanApi: TrashcanApi; uploadApi: UploadApi }> {
@@ -81,7 +80,7 @@ async function navigateAndOpenFile(page: PersonalFilesPage, folderId: string, fi
 
 async function uploadVersionAndOpenHistory(page: PersonalFilesPage, newVersionName: string, description?: string): Promise<void> {
   await uploadMajorVersionAndVerify(page, newVersionName, description);
-  await VersionManagerActions.openManageVersionsFromViewer(page);
+  await page.versionManager.openManageVersionsFromViewer();
 }
 
 test.describe('viewer action file', () => {
@@ -362,7 +361,7 @@ test.describe('viewer action file', () => {
       await navigateAndOpenFile(personalFiles, folder5714Id, file5714);
       await Utils.uploadFileNewVersion(personalFiles, file5714NewVersion, 'jpg');
       await clickUploadButtonAndWaitForApi(personalFiles);
-      await VersionManagerActions.openManageVersionsFromViewer(personalFiles);
+      await personalFiles.versionManager.openManageVersionsFromViewer();
       await personalFiles.manageVersionsDialog.openActionMenuForVersion('1.0');
       await Promise.all([Utils.waitForApiResponse(personalFiles, 'revert', 200), personalFiles.manageVersionsDialog.restoreAction('1.0').click()]);
       await personalFiles.manageVersionsDialog.waitForVersionListToLoad();
@@ -376,7 +375,7 @@ test.describe('viewer action file', () => {
         Utils.waitForApiResponse(personalFiles, 'attachment', 200),
         uploadMajorVersionAndVerify(personalFiles, file5717NewVersion)
       ]);
-      await VersionManagerActions.openManageVersionsFromViewer(personalFiles);
+      await personalFiles.versionManager.openManageVersionsFromViewer();
       await personalFiles.manageVersionsDialog.clickDeleteForVersion('1.0');
       await Promise.all([
         personalFiles.page.waitForResponse((response) => response.url().includes('1.0') && response.status() === 204),

@@ -28,12 +28,14 @@ import { CustomConfig } from '../models';
 import { users } from './global-variables';
 import fs from 'fs';
 import { paths } from '../utils/paths';
+import { waitForStableEnvironment } from './environment-check';
 
 async function globalSetup(config: FullConfig<CustomConfig>) {
   const { use } = config.projects[0];
 
   await removeOutputFolders();
   await createOutputFolders();
+  await waitForStableEnvironment();
 
   if (use.users) {
     for (const user of use.users) {

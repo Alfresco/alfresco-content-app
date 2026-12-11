@@ -24,17 +24,7 @@
 
 import { expect } from '@playwright/test';
 import { basename } from 'path';
-import {
-  ApiClientFactory,
-  NodesApi,
-  PersonalFilesPage,
-  TEST_FILES,
-  TrashcanApi,
-  UploadApi,
-  Utils,
-  VersionManagerActions,
-  test
-} from '@alfresco/aca-playwright-shared';
+import { ApiClientFactory, NodesApi, PersonalFilesPage, TEST_FILES, TrashcanApi, UploadApi, Utils, test } from '@alfresco/aca-playwright-shared';
 
 test.describe('Manage Versions - version author information', () => {
   const ownerToken = Utils.random();
@@ -61,7 +51,7 @@ test.describe('Manage Versions - version author information', () => {
 
   async function openManageVersionsFor(page: PersonalFilesPage, fileName: string): Promise<void> {
     await page.navigate({ remoteUrl: `#/personal-files/${parentFolderId}` });
-    await VersionManagerActions.openManageVersionsFromList(page, fileName);
+    await page.versionManager.openManageVersionsFromList(fileName);
   }
 
   test.beforeAll(async () => {
@@ -117,7 +107,7 @@ test.describe('Manage Versions - version author information', () => {
     const renamedFile = basename(TEST_FILES.JPG_FILE.path);
 
     await personalFiles.navigate({ remoteUrl: `#/personal-files/${parentFolderId}` });
-    await VersionManagerActions.uploadNewVersion(personalFiles, uiUploadFile, TEST_FILES.JPG_FILE.path, { comment: 'version uploaded by owner' });
+    await personalFiles.versionManager.uploadNewVersion(uiUploadFile, TEST_FILES.JPG_FILE.path, { comment: 'version uploaded by owner' });
 
     await openManageVersionsFor(personalFiles, renamedFile);
 
