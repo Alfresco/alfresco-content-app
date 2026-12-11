@@ -195,9 +195,9 @@
                 }
             },
             "FAVORITES": {
-                "TITLE": "مفضلات",
+                "TITLE": "المفضلة",
                 "SIDENAV_LINK": {
-                    "LABEL": "مفضلات",
+                    "LABEL": "المفضلة",
                     "TOOLTIP": "عرض الملفات والمجلدات المفضلة"
                 },
                 "EMPTY_STATE": {
@@ -222,7 +222,7 @@
             },
             "SEARCH": {
                 "DEFAULT_SEARCH": "تفاصيل",
-                "DUBLIN_CORE": "Dublin Core",
+                "DUBLIN_CORE": "Dublin core",
                 "EFFECTIVITY": "السريان",
                 "TITLE": "نتائج البحث",
                 "FILTER_SET": "مجموعة الفلاتر:",
@@ -528,7 +528,7 @@
             "COLLAPSE_NAVIGATION_ALT": "طي رمز قائمة التنقل",
             "OPTIONS_SETTINGS": "الخيارات والإعدادات",
             "MY_PROFILE": "ملف التعريف الخاص بي",
-            "EXPAND_NAVIGATION": "قم بتوسيع قائمة التنقل",
+            "EXPAND_NAVIGATION": "توسيع قائمة التنقل",
             "EXPAND_SECTION": "توسيع القسم",
             "COLLAPSE_SECTION": "طي القسم",
             "EDIT": "تحرير",
@@ -584,7 +584,7 @@
             },
             "ERRORS": {
                 "DESCRIPTION_TOO_LONG": "استخدم 512 حرفًا أو أقل للوصف",
-                "TITLE_TOO_LONG": "استخدم 256 أو أقل للعنوان",
+                "TITLE_TOO_LONG": "استخدم 256 حرفًا أو أقل للعنوان",
                 "REQUIRED": "الاسم مطلوب",
                 "SPECIAL_CHARACTERS": "لا يمكن أن يحتوي الاسم على هذه الرموز * \" < > \\ / ? : |",
                 "ENDING_DOT": "لا يمكن أن ينتهي الاسم بنقطة .",
