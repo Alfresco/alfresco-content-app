@@ -34,7 +34,6 @@ import {
   InfoDrawerComponent,
   ManageVersionsDialog,
   MatMenuComponent,
-  PageLayoutHeaderComponent,
   SaveSearchDialogComponent,
   SearchFilters,
   SearchFiltersCategories,
@@ -47,7 +46,6 @@ import {
   SearchMenuCard,
   SearchSortingPicker,
   SidenavComponent,
-  SnackBarComponent,
   UploadNewVersionDialog,
   ViewerComponent
 } from '../components';
@@ -60,7 +58,6 @@ export class SearchPage extends BasePage {
   private static readonly pageUrl = 'search';
 
   public acaHeader = new AcaHeader(this.page);
-  public pageLayoutHeader = new PageLayoutHeaderComponent(this.page);
   public saveSearchDialog = new SaveSearchDialogComponent(this.page);
   public matMenu = new MatMenuComponent(this.page);
   public folderDialog = new AdfFolderDialogComponent(this.page);
@@ -84,7 +81,6 @@ export class SearchPage extends BasePage {
   public manageVersionsDialog = new ManageVersionsDialog(this.page);
   public folderInformationDialog = new FolderInformationDialogComponent(this.page);
   public searchMenuCard = new SearchMenuCard(this.page);
-  public snackBar = new SnackBarComponent(this.page);
 
   constructor(page: Page) {
     super(page, SearchPage.pageUrl);
