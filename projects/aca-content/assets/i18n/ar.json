@@ -16,12 +16,12 @@
             },
             "LICENSE": {
                 "TITLE": "الترخيص",
-                "PROPERTY": "الملكية",
+                "PROPERTY": "الخاصية",
                 "VALUE": "القيمة"
             },
             "STATUS": {
                 "TITLE": "الحالة",
-                "PROPERTY": "الملكية",
+                "PROPERTY": "الخاصية",
                 "VALUE": "القيمة"
             },
             "MODULES": {
@@ -62,7 +62,7 @@
             "INVALID_EMAIL_FORMAT": "يرجى إدخال عنوان بريد إلكتروني صالح",
             "GO_TO_PERSONAL_FILES_BUTTON_LABEL": "الذهاب إلى الملفات الشخصية"
         },
-        "LOCKED_BY": "مغلق من قبل ",
+        "LOCKED_BY": "مؤمّن بواسطة: ",
         "PREVIEW": {
             "TITLE": "معاينة"
         },
@@ -225,9 +225,9 @@
                 "DUBLIN_CORE": "Dublin core",
                 "EFFECTIVITY": "السريان",
                 "TITLE": "نتائج البحث",
-                "FILTER_SET": "مجموعة الفلاتر:",
+                "FILTER_SET": "مجموعة عوامل التصفية:",
                 "LOADING": "جارٍ تحميل نتائج البحث، يرجى الانتظار.",
-                "ADVANCED_FILTERS": "فلاتر متقدمة:",
+                "ADVANCED_FILTERS": "عوامل التصفية المتقدمة:",
                 "RESET": "إعادة تعيين",
                 "RESET_ACTION": "إعادة تعيين عوامل تصفية البحث",
                 "SAVE_SEARCH": {
@@ -246,10 +246,10 @@
                         "MANAGE_BUTTON": "إدارة عمليات البحث"
                     },
                     "EDIT_DIALOG": {
-                        "CONTEXT_OPTION": "تعديل البحث",
-                        "TITLE": "تعديل البحث المحفوظ",
-                        "SUCCESS_MESSAGE": "تم تعديل البحث المحفوظ بنجاح",
-                        "ERROR_MESSAGE": "حدث خطأ. تعذَّر تعديل البحث المحفوظ."
+                        "CONTEXT_OPTION": "تحرير البحث",
+                        "TITLE": "تحرير البحث المحفوظ",
+                        "SUCCESS_MESSAGE": "تم تحرير البحث المحفوظ بنجاح",
+                        "ERROR_MESSAGE": "حدث خطأ. تعذَّر تحرير البحث المحفوظ."
                     },
                     "DELETE_DIALOG": {
                         "CONTEXT_OPTION": "حذف البحث",
@@ -280,7 +280,7 @@
                 "VIEW_ADDITIONAL_LOCATIONS": "عرض مواقع المراجع الإضافية",
                 "NO_RESULTS": "أرجع البحث 0 نتائج",
                 "EMPTY_SEARCH": "مصطلح البحث مطلوب",
-                "NO_FILTER_RESULTS": "أعاد الفلتر 0 نتيجة",
+                "NO_FILTER_RESULTS": "أعاد عامل التصفية 0 نتيجة",
                 "ERRORS": {
                     "500": "حدث خطأ أثناء معالجة استعلام البحث [500]",
                     "GENERIC": "حدث خطأ أثناء معالجة استعلام البحث"
@@ -324,7 +324,7 @@
             "ADD_ASPECTS": "إضافة جوانب",
             "NODE_INFO": "معلومات",
             "LOCATE_LINKED_ITEM": "تحديد موقع العنصر المرتبط",
-            "CREATE_LINK": "إنشاء ارتباط"
+            "CREATE_LINK": "إنشاء رابط"
         },
         "DIALOGS": {
             "CONFIRM_PURGE": {
@@ -342,12 +342,12 @@
             "CONFIRM_LEAVE": {
                 "TITLE": "أتريد مغادرة هذه المكتبة؟",
                 "MESSAGE": "ستعمل المغادرة على إزالة حق وصولك.",
-                "YES_LABEL": "نعم",
+                "YES_LABEL": "موافق",
                 "NO_LABEL": "إلغاء"
             },
             "MOBILE_APP": {
                 "MOBILE_APP_BUTTON_LABEL": "فتح في التطبيق",
-                "DOWNLOAD_APP_BUTTON_LABEL": "ليس لديك التطبيق؟ قم بالتحميل الان.",
+                "DOWNLOAD_APP_BUTTON_LABEL": "ليس لديك التطبيق؟ قم بالتنزيل الآن.",
                 "OPEN_ALFRESCO_MOBILE_APP": "فتح باستخدام تطبيق Alfresco Mobile؟"
             }
         },
@@ -378,7 +378,7 @@
                 "NODE_MOVE": "نقل غير ناجح، يوجد ملف بنفس الاسم بالفعل.",
                 "FILE_FOLDER_MOVE": "نقل غير ناجح، يوجد ملف أو مجلد بنفس الاسم بالفعل.",
                 "MOVE_UNDO": "تعذر التراجع عن النقل.",
-                "NODE_LINK_DUPLICATE": "لا يمكن إنشاء ارتباط، يوجد ارتباط بالاسم نفسه في هذا الموقع بالفعل.",
+                "NODE_LINK_DUPLICATE": "لا يمكن إنشاء رابط، يوجد رابط بالاسم نفسه في هذا الموقع بالفعل.",
                 "EXISTENT_FOLDER": "يوجد مجلد بهذا الاسم بالفعل. جرّب اسمًا مختلفًا.",
                 "NODE_DELETION": "تعذر حذف {{ name }}",
                 "NODE_DELETION_PLURAL": "تعذر حذف {{ number }} من العناصر",
@@ -396,7 +396,7 @@
                     },
                     "NODES_RESTORE": {
                         "PARTIAL_PLURAL": "لم تتم استعادة {{ number }} من العناصر بسبب مشكلات في مكان الاستعادة",
-                        "NODE_EXISTS": "تتعذر استعادة {{ name }}، الموقع الأصلي لم يعد موجودًا",
+                        "NODE_EXISTS": "تتعذر الاستعادة، العنصر {{ name }} موجود بالفعل",
                         "LOCATION_MISSING": "تتعذر استعادة {{ name }}، المكان الأصلي لم يعد موجودًا",
                         "GENERIC": "حدثت مشكلة في استعادة {{ name }}"
                     }
@@ -408,8 +408,8 @@
                 "ERROR": {
                     "GENERIC": "التحميل غير ناجح. اتصل بقسم تكنولوجيا المعلومات في حالة استمرار هذه المشكلة",
                     "CONFLICT": "لم يتم تحميل إصدار جديد، يوجد ملف آخر بنفس الاسم بالفعل.",
-                    "500": "خطأ في خادم الإنترنت، حاول مرة أخرى أو اتصل بدعم تكنولوجيا المعلومات [500]",
-                    "504": "انتهلت مهلة الخادم، حاول مرة أخرى أو اتصل بدعم تكنولوجيا المعلومات [504]",
+                    "500": "خطأ داخلي في الخادم، حاول مرة أخرى أو اتصل بدعم تكنولوجيا المعلومات [500]",
+                    "504": "انتهت مهلة الخادم، حاول مرة أخرى أو اتصل بدعم تكنولوجيا المعلومات [504]",
                     "403": "أذونات غير كافية للتحميل في هذا المكان [403]",
                     "404": "مكان التحميل لم يعد موجودًا [404]"
                 }
@@ -434,29 +434,29 @@
                     "PARTIAL_PLURAL": "تم حذف {{ success }} عناصر، تعذر حذف {{ failed }}"
                 },
                 "NODE_COPY": {
-                    "SINGULAR": "عنصر {{ success }} تم نسخه",
-                    "PLURAL": "عناصر {{ success }} تم نسخها",
-                    "PARTIAL_SINGULAR": "عنصر {{ success }} تم نسخه، تعذر نسخ {{ failed }}.",
-                    "PARTIAL_PLURAL": "عناصر {{ success }} تم نسخها، تعذر نسخ {{ failed }}.",
+                    "SINGULAR": "تم نسخ {{ success }} عنصر",
+                    "PLURAL": "تم نسخ {{ success }} عناصر",
+                    "PARTIAL_SINGULAR": "تم نسخ {{ success }} عنصر، وتعذر نسخ {{ failed }}.",
+                    "PARTIAL_PLURAL": "تم نسخ {{ success }} عناصر، وتعذر نسخ {{ failed }}.",
                     "FAIL_SINGULAR": "تعذر نسخ {{ failed }} عنصر.",
                     "FAIL_PLURAL": "تعذر نسخ {{ failed }} عناصر."
                 },
                 "NODE_LINK": {
-                    "SINGULAR": "تم إنشاء ارتباط لـ {{ success }} عنصر",
-                    "PLURAL": "تم إنشاء ارتباطات لـ {{ success }} عناصر",
-                    "PARTIAL_SINGULAR": "تم إنشاء ارتباط لـ {{ success }} عنصر، وتعذر إنشاء ارتباط لـ {{ failed }}.",
-                    "PARTIAL_PLURAL": "تم إنشاء ارتباطات لـ {{ success }} عناصر، وتعذر إنشاء ارتباطات لـ {{ failed }}.",
-                    "FAIL_SINGULAR": "تعذر إنشاء ارتباط لـ {{ failed }} عنصر.",
-                    "FAIL_PLURAL": "تعذر إنشاء ارتباطات لـ {{ failed }} عناصر."
+                    "SINGULAR": "تم إنشاء رابط لـ {{ success }} عنصر",
+                    "PLURAL": "تم إنشاء روابط لـ {{ success }} عناصر",
+                    "PARTIAL_SINGULAR": "تم إنشاء رابط لـ {{ success }} عنصر، وتعذر إنشاء رابط لـ {{ failed }}.",
+                    "PARTIAL_PLURAL": "تم إنشاء روابط لـ {{ success }} عناصر، وتعذر إنشاء روابط لـ {{ failed }}.",
+                    "FAIL_SINGULAR": "تعذر إنشاء رابط لـ {{ failed }} عنصر.",
+                    "FAIL_PLURAL": "تعذر إنشاء روابط لـ {{ failed }} عناصر."
                 },
                 "NODE_MOVE": {
-                    "SINGULAR": "عنصر {{ success }} تم نقله.",
-                    "PLURAL": "عنصر {{ success }} تم نقله.",
+                    "SINGULAR": "تم نقل {{ success }} عنصر.",
+                    "PLURAL": "تم نقل {{ success }} عناصر.",
                     "FROM_TO": "تم نقل {{ node }} إلى {{ target }}",
                     "UNDO_SUCCESS": "تم التراجع عن النقل بنجاح",
                     "PARTIAL": {
-                        "SINGULAR": "عنصر {{ partially }} تم نقله جزئيًا.",
-                        "PLURAL": "عناصر {{ partially }} تم نقلها جزئيًا.",
+                        "SINGULAR": "تم نقل {{ partially }} عنصر جزئيًا.",
+                        "PLURAL": "تم نقل {{ partially }} عناصر جزئيًا.",
                         "FAIL": "تعذر نقل {{ failed }}."
                     }
                 },
@@ -469,7 +469,7 @@
                 "FAVORITE_NODE_ADDED": "تمت الإضافة {{ name }} إلى المفضلة",
                 "FAVORITE_NODES_ADDED": "تمت إضافة {{ number }} العناصر إلى المفضلة",
                 "FAVORITE_NODE_REMOVED": "تمت الإزالة {{ name }} من المفضلة",
-                "FAVORITE_NODES_REMOVED": "امت إزالة {{ number }} عناصر من المفضلة",
+                "FAVORITE_NODES_REMOVED": "تمت إزالة {{ number }} عناصر من المفضلة",
                 "FAVORITE_NODE_NOT_FOUND": "{{ name }} ليس مفضلاً"
             }
         },
@@ -490,7 +490,7 @@
         "INFO_DRAWER": {
             "TITLE": "التفاصيل",
             "REDUCE_PANEL": "تصغير حجم اللوحة",
-            "DATA_LOADING": "يتم تحميل البيانات",
+            "DATA_LOADING": "جارٍ تحميل البيانات",
             "ICON": "أيقونة العقدة",
             "TABS": {
                 "ASSOCIATIONS": "الاقترانات",
@@ -499,7 +499,7 @@
                 "VERSIONS": "الإصدارات",
                 "COMMENTS": "تعليقات",
                 "PERMISSIONS": "أذونات",
-                "EXPAND": "يوسع"
+                "EXPAND": "توسيع اللوحة"
             },
             "ASSOCIATIONS": {
                 "EMPTY": "لا توجد اقترانات لـ {{ name }}.",
@@ -534,15 +534,15 @@
             "EDIT": "تحرير",
             "CANCEL": "إلغاء",
             "SAVE": "حفظ",
-            "LOCK_BADGE": "هذا المستند مُقفل بواسطة {{ owner }} للتحرير دون اتصال.",
-            "WORKING_COPY_BADGE": "المستند الأصلي مُقفل بواسطة {{ owner }} للتحرير دون اتصال."
+            "LOCK_BADGE": "هذا المستند مؤمّن بواسطة {{ owner }} للتحرير دون اتصال.",
+            "WORKING_COPY_BADGE": "المستند الأصلي مؤمّن بواسطة {{ owner }} للتحرير دون اتصال."
         },
         "NODE_INFO": {
             "ICON": "أيقونة العقدة",
             "TITLE": "معلومات",
             "SIZE": "الحجم",
             "NUMBER_OF_FILES": "عدد الملفات",
-            "CALCULATING": "حساب...",
+            "CALCULATING": "جارٍ الحساب...",
             "NOT_AVAILABLE": "غير متوفر",
             "LOCATION": "مكان",
             "REFERENCED": "مُشار إليه",
@@ -563,19 +563,19 @@
         "COPY_ITEMS": "نسخ {{ number }} عناصر إلى...",
         "MOVE_ITEM": "نقل '{{ name }}' إلى...",
         "MOVE_ITEMS": "نقل {{ number }} عناصر إلى...",
-        "LINK_ITEM": "إنشاء ارتباط لـ '{{ name }}' في...",
-        "LINK_ITEMS": "إنشاء ارتباطات لـ {{ number }} عناصر في...",
+        "LINK_ITEM": "إنشاء رابط لـ '{{ name }}' في...",
+        "LINK_ITEMS": "إنشاء روابط لـ {{ number }} عناصر في...",
         "SEARCH": "بحث",
         "NEXT": "التالي",
         "SELECT_FILE_TEMPLATE_TITLE": "حدد قالب مستند",
         "SELECT_FOLDER_TEMPLATE_TITLE": "حدد قالب مجلد",
-        "LINK_NAME": "ارتباط إلى {{ name }}"
+        "LINK_NAME": "رابط إلى {{ name }}"
     },
     "NODE_FROM_TEMPLATE": {
         "CANCEL": "إلغاء",
         "CREATE": "إنشاء",
         "FOLDER_DIALOG_TITLE": "إنشاء مجلد جديد من <span class=\"bold\">'{{ template }}'</span>",
-        "FILE_DIALOG_TITLE": "إنشاء مجلد جديد من <span class=\"bold\">'{{ template }}'</span>",
+        "FILE_DIALOG_TITLE": "إنشاء مستند جديد من <span class=\"bold\">'{{ template }}'</span>",
         "FORM": {
             "PLACEHOLDER": {
                 "NAME": "الاسم",
@@ -626,7 +626,7 @@
         "VISIBILITY": {
             "PRIVATE": "خاص",
             "PUBLIC": "عام",
-            "MODERATED": "معتدل"
+            "MODERATED": "خاضعة للإشراف"
         },
         "HINTS": {
             "SITE_TITLE_EXISTS": "اسم المكتبة قيد الاستخدام بالفعل"
@@ -634,12 +634,12 @@
         "ERRORS": {
             "GENERIC": "نواجه مشكلة",
             "EXISTENT_SITE": "معرف المكتبة هذا غير متاح. جرّب معرف مكتبة مختلفًا.",
-            "CONFLICT": "معرف المكتبة هذا قيد الاستخدام بالفعل. تحقق من سلة المحذوفات.",
+            "CONFLICT": "معرف المكتبة هذا قيد الاستخدام بالفعل. تحقق من المهملات.",
             "ID_TOO_LONG": "استخدم 72 حرفًا أو أقل لاسم URL",
             "DESCRIPTION_TOO_LONG": "استخدم 512 حرفًا أو أقل للوصف",
             "TITLE_TOO_LONG_OR_MISSING": "استخدم 256 حرفًا أو أقل للعنوان",
             "ILLEGAL_CHARACTERS": "استخدم الأرقام والحروف فقط",
-            "ONLY_SPACES": "لا يمكن أن يحتوي اسم المكتبة على أية مسافات",
+            "ONLY_SPACES": "لا يمكن أن يحتوي اسم المكتبة على مسافات فقط",
             "LIBRARY_UPDATE_ERROR": "حدث خطأ أثناء تحديث خصائص المكتبة"
         },
         "SUCCESS": {
@@ -648,7 +648,7 @@
     },
     "SEARCH": {
         "BULK_ACTIONS_DROPDOWN": {
-            "LABEL": "الإجراءات الشاملة",
+            "LABEL": "الإجراءات المجمعة",
             "TITLE": "حدِّد إجراءً لجميع نتائج {{ count }}",
             "BULK_NOT_AVAILABLE": "الإجراءات المجمعة (غير متاحة)",
             "BULK_NOT_AVAILABLE_TOOLTIP": "لا يمكن استخدام الإجراءات المجمعة بدون نتائج البحث"
@@ -660,17 +660,17 @@
             "LIBRARIES": "مكتبات",
             "MIN_LENGTH": "يجب أن يحتوي إدخال البحث على حرفين أبجديين رقميين على الأقل.",
             "REQUIRED": "إدخال البحث مطلوب.",
-            "WHITESPACE": "لا يمكن لمدخلات البحث أن تكون مساحة بيضاء فقط.",
+            "WHITESPACE": "لا يمكن أن يتكون إدخال البحث من مسافات فقط.",
             "IN_PREFIX": "في",
             "FILES_AND_FOLDERS": "الملفات والمجلدات",
             "RESET": "إعادة تعيين",
             "SEARCH_IN": "البحث في",
-            "SEARCH_MODE_TOGGLE_DESCRIPTION": "\nبحث.\n\nالبحث العادي: ابحث عن النص أثناء الكتابة.\n\nالبحث باستخدام الصيغ: استخدم أحرفًا خاصة لإنشاء استعلام بحث. يتعامل النظام مع الرموز كصيغة بحث.\n",
+            "SEARCH_MODE_TOGGLE_DESCRIPTION": "تبديل وضع البحث.\n\nالبحث العادي: ابحث عن النص أثناء الكتابة.\n\nالبحث باستخدام الصيغ: استخدم أحرفًا خاصة لإنشاء استعلام بحث. يتعامل النظام مع الرموز كصيغة بحث.",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_REGULAR": "البحث العادي",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_FORMULA": "البحث باستخدام الصيغ"
         },
         "SORT": {
-            "SORTING_OPTION": "صنف حسب",
+            "SORTING_OPTION": "فرز حسب",
             "ASCENDING": "تصاعدي",
             "DESCENDING": "تنازلي",
             "RELEVANCE": "الصلة",
@@ -754,7 +754,7 @@
     },
     "FILE_UPLOAD": {
         "ERRORS": {
-            "409": "هذا الاسم قيد الاستخدام بالفعل ، جرب اسمًا مختلفًا [409]"
+            "409": "هذا الاسم قيد الاستخدام بالفعل، جرب اسمًا مختلفًا [409]"
         }
     },
     "ADF_VERSION_LIST": {
@@ -773,7 +773,7 @@
     "ADF-DATATABLE": {
         "FILE_TYPE": {
             "BOOKS-24PX": "مكتبة ملفات",
-            "BASELINE-LOCK-24PX": "ملف مؤمن"
+            "BASELINE-LOCK-24PX": "ملف مؤمّن"
         }
     },
     "KNOWLEDGE_RETRIEVAL": {
@@ -783,12 +783,12 @@
         }
     },
     "CHECKOUT": {
-        "CHECKED_OUT_BY": "مغلق من قبل: ",
+        "CHECKED_OUT_BY": "الأصل مؤمّن بواسطة: ",
         "ERRORS": {
             "CHECKOUT": {
                 "400": "لا يمكن إجراء استخراج لهذه العقدة. يجب أن تكون عقدة محتوى (cm:content).",
                 "403": "ليس لديك إذن لإجراء استخراج لهذه العقدة.",
-                "409": "تم استخراج هذه العقدة بالفعل أو أنها مقفلة بواسطة مستخدم آخر."
+                "409": "تم استخراج هذه العقدة بالفعل أو أنها مؤمّنة بواسطة مستخدم آخر."
             },
             "CANCEL_CHECKOUT": {
                 "400": "لا يمكن إلغاء الاستخراج. العقدة ليست عقدة محتوى أو لم يتم استخراجها حاليًا.",
