@@ -23,7 +23,7 @@
  */
 
 import { expect } from '@playwright/test';
-import { ApiClientFactory, NodesApi, RulesApi, test, TEST_FILES, TrashcanApi, UploadApi, Utils } from '@alfresco/aca-playwright-shared';
+import { ApiClientFactory, NodesApi, RulesApi, test, TEST_FILES, timeouts, TrashcanApi, UploadApi, Utils } from '@alfresco/aca-playwright-shared';
 
 test.use({ launchOptions: { slowMo: 500 } });
 
@@ -279,6 +279,64 @@ test.describe('Folder Rules Actions', () => {
       await personalFiles.page.reload({ waitUntil: 'load' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(copyDestinationFolderName21045);
       await expect(personalFiles.dataTable.getRowByName(copyFileName21045)).toBeVisible();
+    });
+  });
+
+  test.describe('[XAT-21046] - Folder Rules Actions - Folder rule with Execute script action renames an existing file when rules are run manually', () => {
+    const random21046 = Utils.random();
+    const executeScriptFolderName21046 = `folder-execute-script-xat-21046-${random21046}`;
+    const executeScriptFileName21046 = `file-execute-script-xat-21046-${random21046}.docx`;
+    const executeScriptRenamedFileName21046 = `file-execute-script-renamed-xat-21046-${random21046}.docx`;
+    const executeScriptName21046 = `script-execute-script-xat-21046-${random21046}.js`;
+    const executeScriptRuleName21046 = `rule-execute-script-xat-21046-${random21046}`;
+    let adminNodesApi21046: NodesApi;
+    let executeScriptFolderId21046: string;
+    let executeScriptFileId21046: string;
+    let executeScriptId21046: string;
+
+    test.beforeAll(async () => {
+      adminNodesApi21046 = await NodesApi.initialize('admin');
+      const scriptsFolderId21046 = await adminNodesApi21046.getScriptsFolderId();
+      expect(scriptsFolderId21046, 'Data Dictionary Scripts folder was not found').toBeTruthy();
+      executeScriptId21046 = (await adminNodesApi21046.createFile(executeScriptName21046, scriptsFolderId21046)).entry.id;
+      await adminNodesApi21046.updateNodeContent(executeScriptId21046, `document.name = ${JSON.stringify(executeScriptRenamedFileName21046)};`);
+
+      executeScriptFolderId21046 = (await nodesApi.createFolder(executeScriptFolderName21046)).entry.id;
+      executeScriptFileId21046 = (await uploadApi.uploadFile(TEST_FILES.DOCX.path, executeScriptFileName21046, executeScriptFolderId21046)).entry.id;
+
+      const executeScriptRule21046 = await rulesApi.createRule(executeScriptFolderId21046, {
+        name: executeScriptRuleName21046,
+        isEnabled: true,
+        triggers: ['inbound'],
+        actions: [{ actionDefinitionId: 'script', params: { 'script-ref': executeScriptId21046 } }]
+      });
+      expect(executeScriptRule21046.id, `Rule ${executeScriptRuleName21046} was not created`).toBeTruthy();
+    });
+
+    test.afterAll(async () => {
+      if (executeScriptId21046) {
+        await adminNodesApi21046.deleteNodeById(executeScriptId21046);
+      }
+    });
+
+    test('[XAT-21046] Folder rule with Execute script action renames an existing file when rules are run manually', async ({ personalFiles }) => {
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${executeScriptFolderId21046}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(executeScriptFolderName21046);
+      await expect(personalFiles.dataTable.getRowByName(executeScriptFileName21046)).toBeVisible();
+      await expect(personalFiles.dataTable.getRowByName(executeScriptRenamedFileName21046)).toBeHidden();
+
+      await rulesApi.executeAction('execute-all-rules', executeScriptFolderId21046);
+      await expect
+        .poll(async () => (await nodesApi.getNodeById(executeScriptFileId21046)).entry.name, {
+          message: `Rule ${executeScriptRuleName21046} was not applied`,
+          timeout: timeouts.extraLarge
+        })
+        .toBe(executeScriptRenamedFileName21046);
+
+      await personalFiles.page.reload({ waitUntil: 'load' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(executeScriptFolderName21046);
+      await expect(personalFiles.dataTable.getRowByName(executeScriptRenamedFileName21046)).toBeVisible();
+      await expect(personalFiles.dataTable.getRowByName(executeScriptFileName21046)).toBeHidden();
     });
   });
 });

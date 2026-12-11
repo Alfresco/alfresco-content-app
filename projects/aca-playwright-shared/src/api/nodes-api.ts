@@ -368,6 +368,15 @@ export class NodesApi {
     }
   }
 
+  async getScriptsFolderId(): Promise<string> {
+    try {
+      return await this.getNodeIdFromParent('Scripts', await this.getDataDictionaryId());
+    } catch (error) {
+      logger.error(`Admin Actions - getScriptsFolderId failed: ${Utils.extractErrorMessage(error)}`);
+      return '';
+    }
+  }
+
   private async getDataDictionaryId(): Promise<string> {
     return this.getNodeIdFromParent('Data Dictionary', '-root-').catch((error) => {
       logger.error(`Admin Actions - getDataDictionaryId failed: ${Utils.extractErrorMessage(error)}`);

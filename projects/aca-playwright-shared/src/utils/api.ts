@@ -22,6 +22,9 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
+export const ACS_TICKETS_API_PATH = '/alfresco/api/-default-/public/authentication/versions/1/tickets';
+export const ACS_READY_PROBE_PATH = '/alfresco/api/-default-/public/alfresco/versions/1/probes/-ready-';
+
 export type ApiResultPredicate<T> = (result: T) => boolean;
 export type ApiCall<T> = () => Promise<T>;
 
