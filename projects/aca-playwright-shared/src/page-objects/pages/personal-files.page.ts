@@ -26,6 +26,7 @@ import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import {
   AcaHeader,
+  PageLayoutHeaderComponent,
   AdfFolderDialogComponent,
   ContentNodeSelectorDialog,
   CreateFromTemplateDialogComponent,
@@ -54,17 +55,13 @@ import {
 export class PersonalFilesPage extends BasePage {
   private static readonly pageUrl = 'personal-files';
 
-  constructor(page: Page) {
-    super(page, PersonalFilesPage.pageUrl);
-  }
-
   public acaHeader = new AcaHeader(this.page);
+  public pageLayoutHeader = new PageLayoutHeaderComponent(this.page);
   public matMenu = new MatMenuComponent(this.page);
   public folderDialog = new AdfFolderDialogComponent(this.page);
   public contentNodeSelector = new ContentNodeSelectorDialog(this.page);
   public dataTable = new DataTableComponent(this.page);
   public viewer = new ViewerComponent(this.page);
-
   public passwordDialog = new PasswordOverlayDialogComponent(this.page);
   public viewerDialog = new ViewerOverlayDialogComponent(this.page);
   public breadcrumb = new Breadcrumb(this.page);
@@ -83,6 +80,10 @@ export class PersonalFilesPage extends BasePage {
   public snackBar = new SnackBarComponent(this.page);
   public editDialog = new EditDialog(this.page);
   public folderInformationDialog = new FolderInformationDialogComponent(this.page);
+
+  constructor(page: Page) {
+    super(page, PersonalFilesPage.pageUrl);
+  }
 
   async selectCreateFolder(): Promise<void> {
     await this.acaHeader.createButton.click();

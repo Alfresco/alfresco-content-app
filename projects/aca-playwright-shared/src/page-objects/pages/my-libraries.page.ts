@@ -26,6 +26,7 @@ import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import {
   AcaHeader,
+  PageLayoutHeaderComponent,
   InfoDrawerComponent,
   AdfLibraryDialogComponent,
   DataTableComponent,
@@ -45,6 +46,7 @@ export class MyLibrariesPage extends BasePage {
   private static readonly pageUrl = 'libraries';
 
   public acaHeader = new AcaHeader(this.page);
+  public pageLayoutHeader = new PageLayoutHeaderComponent(this.page);
   public matMenu = new MatMenuComponent(this.page);
   public libraryDialog = new AdfLibraryDialogComponent(this.page);
   public dataTable = new DataTableComponent(this.page);

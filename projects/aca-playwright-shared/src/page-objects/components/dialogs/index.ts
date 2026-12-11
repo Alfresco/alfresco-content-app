@@ -37,3 +37,4 @@ export * from './delete-trash-dialog.component';
 export * from './link-rules.component';
 export * from './edit-dialog.component';
 export * from './folder-information-dialog.component';
+export * from './save-search-dialog.component';

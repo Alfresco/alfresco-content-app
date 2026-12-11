@@ -34,7 +34,8 @@ import {
   SearchPage,
   FavoritesPage,
   TrashPage,
-  RepositoryPage
+  RepositoryPage,
+  SavedSearchesPage
 } from '../page-objects';
 import { UploadApi, SharedLinksApi, FavoritesApi, NodesApi, SitesApi } from '../api';
 import { users } from '../base-config';
@@ -52,6 +53,7 @@ interface Pages {
   loginPage: LoginPage;
   favoriteLibrariesPage: FavoritesLibrariesPage;
   repositoryPage: RepositoryPage;
+  savedSearchesPage: SavedSearchesPage;
 }
 
 interface Api {
@@ -92,6 +94,9 @@ export const test = base.extend<Pages & Api>({
   },
   repositoryPage: async ({ page }, use) => {
     await use(new RepositoryPage(page));
+  },
+  savedSearchesPage: async ({ page }, use) => {
+    await use(new SavedSearchesPage(page));
   },
   // eslint-disable-next-line no-empty-pattern
   uploadApiAction: async ({}, use) => {

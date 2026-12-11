@@ -34,3 +34,4 @@ export * from './favorites.page';
 export * from './trash.page';
 export * from './favorites-libraries.page';
 export * from './repository.page';
+export * from './saved-searches.page';
