@@ -23,7 +23,18 @@
  */
 
 import { expect } from '@playwright/test';
-import { ApiClientFactory, NodesApi, RulesApi, test, TEST_FILES, timeouts, TrashcanApi, UploadApi, Utils } from '@alfresco/aca-playwright-shared';
+import {
+  ApiClientFactory,
+  NodesApi,
+  RulesApi,
+  test,
+  TEST_FILES,
+  timeouts,
+  TrashcanApi,
+  UploadApi,
+  Utils,
+  VersionManagerActions
+} from '@alfresco/aca-playwright-shared';
 
 test.use({ launchOptions: { slowMo: 500 } });
 
@@ -193,10 +204,7 @@ test.describe('Folder Rules Actions', () => {
       await expect(personalFiles.dataTable.getRowByName(checkInFileName21043)).toBeVisible();
       await expect(personalFiles.dataTable.getRowByName(checkInWorkingCopyName21043)).toBeHidden();
 
-      await personalFiles.dataTable.selectItems(checkInFileName21043);
-      await personalFiles.acaHeader.clickMoreActions();
-      await personalFiles.matMenu.clickMenuItem('Manage Versions');
-      await personalFiles.manageVersionsDialog.waitForVersionListToLoad();
+      await VersionManagerActions.openManageVersionsFromList(personalFiles, checkInFileName21043);
       await expect(personalFiles.manageVersionsDialog.versionLabel(checkInVersionLabel21043)).toBeVisible();
       await expect(personalFiles.manageVersionsDialog.versionComment(checkInVersionLabel21043)).toHaveText(checkInVersionComment21043);
     });
