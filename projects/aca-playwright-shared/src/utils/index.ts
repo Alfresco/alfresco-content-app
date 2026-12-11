@@ -34,4 +34,3 @@ export * from './api';
 export * from './logger';
 export * from './repository-test-data';
 export * from './a11y-validators';
-export * from './version-manager-actions';
