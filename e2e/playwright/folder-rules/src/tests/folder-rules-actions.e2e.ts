@@ -279,7 +279,7 @@ test.describe('Folder Rules Actions', () => {
     });
   });
 
-  test.describe('[XAT-21046] - Folder Rules Actions - Folder rule with Execute script action renames an existing file when rules are run manually', () => {
+  test.describe('[XAT-21046] - Folder Rules Actions - Folder rule with Execute script action renames an existing file when rules are executed via API', () => {
     const random21046 = Utils.random();
     const executeScriptFolderName21046 = `folder-execute-script-xat-21046-${random21046}`;
     const executeScriptFileName21046 = `file-execute-script-xat-21046-${random21046}.docx`;
@@ -316,7 +316,7 @@ test.describe('Folder Rules Actions', () => {
       }
     });
 
-    test('[XAT-21046] Folder rule with Execute script action renames an existing file when rules are run manually', async ({ personalFiles }) => {
+    test('[XAT-21046] Folder rule with Execute script action renames an existing file when rules are executed via API', async ({ personalFiles }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${executeScriptFolderId21046}`, waitUntil: 'networkidle' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(executeScriptFolderName21046);
       await expect(personalFiles.dataTable.getRowByName(executeScriptFileName21046)).toBeVisible();
