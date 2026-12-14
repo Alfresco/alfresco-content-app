@@ -27,72 +27,56 @@ import { logger } from '../utils/logger';
 import { timeouts } from '../utils/timeouts';
 import { users } from './global-variables';
 
-const ENV_CHECK_INTERVAL_MS = timeouts.medium;
-const REQUEST_TIMEOUT_MS = timeouts.large;
-const MAX_READY_PROBE_ATTEMPTS = 3;
-const LOG_PREFIX = '[Environment Check]';
+const READY_CHECK_ATTEMPTS = 3;
 
-interface CheckResult {
-  ok: boolean;
-  description: string;
-}
+async function checkAcsIsReady(baseUrl: string): Promise<void> {
+  let lastError = '';
 
-async function sendRequest(url: string, init: RequestInit = {}): Promise<CheckResult> {
-  try {
-    const response = await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-    return { ok: response.ok, description: `HTTP ${response.status} ${response.statusText}` };
-  } catch (error) {
-    const err = error as Error & { cause?: { code?: string } };
-    return { ok: false, description: err.cause?.code ? `${err.message} (${err.cause.code})` : err.message };
-  }
-}
-
-async function waitForReadyProbe(baseUrl: string): Promise<void> {
-  let lastResult: CheckResult = { ok: false, description: 'no response' };
-
-  for (let attempt = 1; attempt <= MAX_READY_PROBE_ATTEMPTS; attempt++) {
-    lastResult = await sendRequest(`${baseUrl}${ACS_READY_PROBE_PATH}`);
-    if (lastResult.ok) {
-      return;
+  for (let attempt = 1; attempt <= READY_CHECK_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(`${baseUrl}${ACS_READY_PROBE_PATH}`, { signal: AbortSignal.timeout(timeouts.large) });
+      if (response.ok) {
+        return;
+      }
+      lastError = `HTTP ${response.status}`;
+    } catch (error) {
+      lastError = error.cause?.code ?? error.message;
     }
-    logger.warn(`${LOG_PREFIX} ACS readiness check ${attempt}/${MAX_READY_PROBE_ATTEMPTS} returned ${lastResult.description}`);
-    if (attempt < MAX_READY_PROBE_ATTEMPTS) {
-      await new Promise((resolve) => setTimeout(resolve, ENV_CHECK_INTERVAL_MS));
+
+    logger.warn(`ACS readiness check ${attempt}/${READY_CHECK_ATTEMPTS} failed: ${lastError}`);
+    if (attempt < READY_CHECK_ATTEMPTS) {
+      await new Promise((resolve) => setTimeout(resolve, timeouts.medium));
     }
   }
 
-  throw new Error(
-    `${LOG_PREFIX} ACS at ${baseUrl} is not ready after ${MAX_READY_PROBE_ATTEMPTS} attempts: ` +
-      `last readiness check returned ${lastResult.description}`
-  );
+  throw new Error(`ACS at ${baseUrl} is not ready: ${lastError}`);
 }
 
-async function verifyAdminLogin(baseUrl: string): Promise<void> {
-  const { username, password } = users.admin;
-  if (!username || !password) {
-    throw new Error(`${LOG_PREFIX} Add ADMIN_EMAIL and ADMIN_PASSWORD to your .env file!`);
-  }
-  const result = await sendRequest(`${baseUrl}${ACS_TICKETS_API_PATH}`, {
+async function checkAdminLogin(baseUrl: string): Promise<void> {
+  const response = await fetch(`${baseUrl}${ACS_TICKETS_API_PATH}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ userId: username, password })
+    body: JSON.stringify({ userId: users.admin.username, password: users.admin.password }),
+    signal: AbortSignal.timeout(timeouts.large)
   });
-  if (!result.ok) {
-    throw new Error(`${LOG_PREFIX} Admin login to ACS at ${baseUrl} failed: ${result.description}`);
+
+  if (!response.ok) {
+    throw new Error(`Admin login to ACS at ${baseUrl} failed: HTTP ${response.status}`);
   }
 }
 
 export async function waitForStableEnvironment(): Promise<void> {
   if (process.env.SKIP_ENV_CHECK === 'true') {
-    logger.warn(`${LOG_PREFIX} Skipped because SKIP_ENV_CHECK is set to true`);
+    logger.warn('ACS environment check skipped');
     return;
   }
+
   const baseUrl = process.env.BASE_URL;
   if (!baseUrl) {
-    throw new Error(`${LOG_PREFIX} Add BASE_URL to your .env file!`);
+    throw new Error('Add BASE_URL to your .env file!');
   }
 
-  await waitForReadyProbe(baseUrl);
-  await verifyAdminLogin(baseUrl);
-  logger.info(`${LOG_PREFIX} ACS at ${baseUrl} is ready`);
+  await checkAcsIsReady(baseUrl);
+  await checkAdminLogin(baseUrl);
+  logger.info(`ACS at ${baseUrl} is ready`);
 }

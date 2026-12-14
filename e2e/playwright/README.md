@@ -315,9 +315,9 @@ Each test suite has its own `playwright.config.ts` that:
 | `PLAYWRIGHT_BROWSER` | Browser to use for tests | `chromium` |
 | `PLAYWRIGHT_E2E_HOST` | Base URL for the application | `http://localhost:4200` |
 | `PLAYWRIGHT_HEADLESS` | Run in headless mode | `true` (CI) / `false` (local) |
-| `SKIP_ENV_CHECK` | Skip the ACS stability check that runs in global setup before the tests | `false` |
+| `SKIP_ENV_CHECK` | Skip the ACS environment check in global setup | `false` |
 
-Before any test runs, global setup checks ACS readiness at `BASE_URL` up to 3 times, 5 seconds apart, and continues after the first successful check and a working admin login. Otherwise it stops the run with the last HTTP status. During the run, `LoginPage.loginUser` fails with `Login failed: ACS returned HTTP <status>` when the login request gets a server error, instead of failing later on a missing element.
+Before the tests start, global setup checks that ACS is up (3 tries, 5 seconds apart) and that the admin user can log in. If ACS returns a server error during login, `LoginPage.loginUser` fails straight away with the HTTP status.
 
 
 ## Troubleshooting

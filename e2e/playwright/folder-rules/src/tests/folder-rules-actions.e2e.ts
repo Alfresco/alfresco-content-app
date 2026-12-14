@@ -299,7 +299,7 @@ test.describe('Folder Rules Actions', () => {
       const scriptsFolderId21046 = await adminNodesApi21046.getScriptsFolderId();
       expect(scriptsFolderId21046, 'Data Dictionary Scripts folder was not found').toBeTruthy();
       executeScriptId21046 = (await adminNodesApi21046.createFile(executeScriptName21046, scriptsFolderId21046)).entry.id;
-      await adminNodesApi21046.updateNodeContent(executeScriptId21046, `document.name = ${JSON.stringify(executeScriptRenamedFileName21046)};`);
+      await adminNodesApi21046.updateNodeContent(executeScriptId21046, `document.name = '${executeScriptRenamedFileName21046}';`);
 
       executeScriptFolderId21046 = (await nodesApi.createFolder(executeScriptFolderName21046)).entry.id;
       executeScriptFileId21046 = (await uploadApi.uploadFile(TEST_FILES.DOCX.path, executeScriptFileName21046, executeScriptFolderId21046)).entry.id;
