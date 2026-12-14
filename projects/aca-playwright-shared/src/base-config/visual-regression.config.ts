@@ -30,6 +30,10 @@ export const VISUAL_REGRESSION_VIEWPORT = { width: 1280, height: 720 };
 
 export const VISUAL_REGRESSION_SNAPSHOT_PATH = '{testDir}/../../snapshots/{testFilePath}/{arg}{ext}';
 
+export const VISUAL_REGRESSION_WS_ENDPOINT = process.env.VR_WS_ENDPOINT || 'ws://127.0.0.1:3000/';
+
+export const VISUAL_REGRESSION_BROWSER_ARGS = ['--no-sandbox', '--disable-site-isolation-trials', '--font-render-hinting=none', '--disable-lcd-text'];
+
 export function createVisualRegressionProjects(suiteName: string, testDir: string) {
   return [
     {
@@ -42,17 +46,31 @@ export function createVisualRegressionProjects(suiteName: string, testDir: strin
         locale: 'en-US',
         timezoneId: 'UTC',
         colorScheme: 'light' as const,
-        launchOptions: {
-          args: ['--no-sandbox', '--disable-site-isolation-trials', '--font-render-hinting=none', '--disable-lcd-text']
+        connectOptions: {
+          wsEndpoint: VISUAL_REGRESSION_WS_ENDPOINT,
+          exposeNetwork: '<loopback>',
+          // launchOptions are ignored for remote browsers; the server reads them from this header instead.
+          headers: {
+            'x-playwright-launch-options': JSON.stringify({ args: VISUAL_REGRESSION_BROWSER_ARGS })
+          }
         }
       }
     }
   ];
 }
 
+export const VISUAL_REGRESSION_BROWSER = 'chromium';
+
 export function getVisualRegressionConfig(suiteName: string, testDir: string): PlaywrightTestConfig {
+  const reportPortal = {
+    browser: VISUAL_REGRESSION_BROWSER,
+    launch: `ACA - ${process.env.GITHUB_WORKFLOW || 'local'} - visual-regression`
+  };
+
   return {
     ...getGlobalConfig,
+    // Each spec creates its own users and data in beforeAll; run its tests in one worker so setup runs once.
+    fullyParallel: false,
     retries: 0,
     expect: {
       ...getGlobalConfig.expect,
@@ -63,7 +81,7 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
         scale: 'css'
       }
     },
-    reporter: [['list'], ['html'], ...(process.env.CI ? getReporter() : [])],
+    reporter: [['list'], ['html'], ...(process.env.CI ? getReporter(reportPortal) : [])],
     snapshotPathTemplate: VISUAL_REGRESSION_SNAPSHOT_PATH,
     use: {
       ...getGlobalConfig.use,

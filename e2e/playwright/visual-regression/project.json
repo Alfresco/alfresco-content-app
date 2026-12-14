@@ -8,6 +8,20 @@
       "executor": "nx:run-commands",
       "options": {
         "commands": ["bash scripts/ci/run-visual-regression.sh"]
+      },
+      "configurations": {
+        "update-snapshots": {
+          "args": ["--update-snapshots=all"]
+        },
+        "ui": {
+          "args": ["--ui"]
+        },
+        "headed": {
+          "args": ["--headed"]
+        },
+        "debug": {
+          "args": ["--debug"]
+        }
       }
     },
     "lint": {

@@ -66,7 +66,7 @@ jobs:
           until curl -sf "$PLAYWRIGHT_E2E_HOST" > /dev/null; do printf "."; sleep 1; done
           printf "\nApplication is ready.\n"
 
-      - name: Run visual regression in Playwright Docker image
+      - name: Run visual regression (browser in Playwright Docker image)
         run: pnpm e2e:vr
 
       - name: Upload visual diffs

@@ -1,57 +1,45 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Runs only the browser inside the pinned Playwright Docker image (so screenshots are identical
+# everywhere) while the test runner itself runs on the host and reaches the app on localhost.
+
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 PLAYWRIGHT_VERSION="$(node -p "require('$ROOT_DIR/node_modules/@playwright/test/package.json').version")"
 IMAGE="mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble"
-PNPM_VERSION="$(node -p "require('$ROOT_DIR/package.json').packageManager.split('@')[1].split('+')[0]")"
 CONFIG="e2e/playwright/visual-regression/playwright.config.ts"
-DOCKER_ENV_FILE="$(mktemp)"
-trap 'rm -f "$DOCKER_ENV_FILE"' EXIT
-PASSTHROUGH_VARS=(BASE_URL PLAYWRIGHT_E2E_HOST ADMIN_EMAIL ADMIN_PASSWORD HR_USER HR_USER_PASSWORD GH_BUILD_NUMBER
-  REPORT_PORTAL_URL REPORT_PORTAL_TOKEN GITHUB_JOB GITHUB_EVENT_NAME GITHUB_REPOSITORY GITHUB_WORKFLOW
-  GITHUB_RUN_ID GITHUB_SERVER_URL NODE_OPTIONS)
+PORT="${VR_SERVER_PORT:-3000}"
+CONTAINER_NAME="aca-vr-browser-${PORT}"
 
-if [[ -f "$ROOT_DIR/.env" ]]; then
-  sed -E -e '/^[[:space:]]*(#|$)/d' -e "s/^([A-Z0-9_]+)=\"(.*)\"[[:space:]]*$/\1=\2/" -e "s/^([A-Z0-9_]+)='(.*)'[[:space:]]*$/\1=\2/" "$ROOT_DIR/.env" > "$DOCKER_ENV_FILE"
-fi
-for name in "${PASSTHROUGH_VARS[@]}"; do
-  if [[ -n "${!name:-}" ]]; then
-    echo "${name}=${!name}" >> "$DOCKER_ENV_FILE"
+cleanup() {
+  docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+cleanup
+
+docker run -d --rm --init --ipc=host \
+  --name "$CONTAINER_NAME" \
+  -p "127.0.0.1:${PORT}:${PORT}" \
+  "$IMAGE" \
+  npx -y "playwright@${PLAYWRIGHT_VERSION}" run-server --port "$PORT" --host 0.0.0.0 >/dev/null
+
+printf "Waiting for the Playwright browser server on port %s..." "$PORT"
+for _ in $(seq 1 60); do
+  if curl -s -o /dev/null "http://127.0.0.1:${PORT}/"; then
+    printf "\nBrowser server is ready.\n"
+    break
   fi
+  if ! docker ps -q -f "name=^${CONTAINER_NAME}$" | grep -q .; then
+    printf "\nBrowser server container exited unexpectedly.\n" >&2
+    exit 1
+  fi
+  printf "."
+  sleep 1
 done
 
-if [[ -z "${CI:-}" ]]; then
-  sed -i.bak -E 's#(https?://)(localhost|127\.0\.0\.1)#\1host.docker.internal#g' "$DOCKER_ENV_FILE" && rm -f "$DOCKER_ENV_FILE.bak"
-  NETWORK_ARGS=(--add-host=host.docker.internal:host-gateway)
-else
-  NETWORK_ARGS=(--network=host)
-fi
+cd "$ROOT_DIR"
+test_status=0
+VR_WS_ENDPOINT="ws://127.0.0.1:${PORT}/" PLAYWRIGHT_HEADLESS=true \
+  npx playwright test --config="$CONFIG" "$@" || test_status=$?
 
-docker_status=0
-docker run --rm --ipc=host \
-  "${NETWORK_ARGS[@]}" \
-  -v "$ROOT_DIR":/work \
-  -v aca-vr-node-modules:/work/node_modules \
-  -v aca-vr-pnpm-store:/pnpm-store \
-  -w /work \
-  --env-file "$DOCKER_ENV_FILE" \
-  -e CI="${CI:-}" \
-  -e PLAYWRIGHT_HEADLESS=true \
-  -e PLAYWRIGHT_HTML_OPEN=never \
-  -e HOST_UID="$(id -u)" \
-  -e HOST_GID="$(id -g)" \
-  "$IMAGE" \
-  bash -c 'status=0
-npm i -g "pnpm@$0" >/dev/null 2>&1 &&
-  pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm-store >/dev/null &&
-  pnpm ci:build aca-playwright-shared >/dev/null &&
-  npx playwright test --config="$1" "${@:2}" || status=$?
-chown -R "$HOST_UID:$HOST_GID" test-results playwright-report dist 2>/dev/null || true
-exit $status' "$PNPM_VERSION" "$CONFIG" "$@" || docker_status=$?
-
-if [[ -z "${CI:-}" && $docker_status -ne 0 && -d "$ROOT_DIR/playwright-report" ]]; then
-  npx playwright show-report "$ROOT_DIR/playwright-report"
-fi
-
-exit $docker_status
+exit $test_status
