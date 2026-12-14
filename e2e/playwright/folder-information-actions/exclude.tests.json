@@ -1,3 +1,11 @@
 {
-  "all": {}
+  "all": {
+    "XAT-17715": "https://hyland.atlassian.net/browse/ACS-13757",
+    "XAT-17722": "https://hyland.atlassian.net/browse/ACS-13757",
+    "XAT-17752": "https://hyland.atlassian.net/browse/ACS-13757",
+    "XAT-17753": "https://hyland.atlassian.net/browse/ACS-13757",
+    "XAT-17758": "https://hyland.atlassian.net/browse/ACS-13757",
+    "XAT-17759": "https://hyland.atlassian.net/browse/ACS-13757",
+    "XAT-17766": "https://hyland.atlassian.net/browse/ACS-13757"
+  }
 }
