@@ -25,7 +25,6 @@
 import { Page } from '@playwright/test';
 import { PlaywrightBase } from '../playwright-base';
 import { SnackBarComponent } from '../components';
-import { VersionManagerFlow } from '../flows';
 
 export interface NavigateOptions {
   query?: string;
@@ -37,14 +36,12 @@ export abstract class BasePage extends PlaywrightBase {
   private readonly pageUrl: string;
   private readonly urlRequest: RegExp;
   public snackBar: SnackBarComponent;
-  public versionManager: VersionManagerFlow;
 
   protected constructor(page: Page, pageUrl: string, urlRequest?: RegExp) {
     super(page);
     this.pageUrl = pageUrl;
     this.urlRequest = urlRequest;
     this.snackBar = new SnackBarComponent(this.page);
-    this.versionManager = new VersionManagerFlow(this.page);
   }
 
   /**

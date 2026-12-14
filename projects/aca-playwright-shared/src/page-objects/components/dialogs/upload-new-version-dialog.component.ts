@@ -28,7 +28,6 @@ import { BaseComponent } from '../base.component';
 export interface UploadNewVersionOptions {
   major?: boolean;
   comment?: string;
-  cancel?: boolean;
 }
 
 export class UploadNewVersionDialog extends BaseComponent {
@@ -45,7 +44,7 @@ export class UploadNewVersionDialog extends BaseComponent {
   }
 
   async submit(options: UploadNewVersionOptions = {}): Promise<void> {
-    const { major = false, comment, cancel = false } = options;
+    const { major = false, comment } = options;
 
     if (major) {
       await this.majorOption.click();
@@ -54,11 +53,7 @@ export class UploadNewVersionDialog extends BaseComponent {
       await this.description.fill(comment);
     }
 
-    if (cancel) {
-      await this.cancelButton.click();
-    } else {
-      await this.uploadButton.click();
-    }
+    await this.uploadButton.click();
     await this.cancelButton.waitFor({ state: 'detached' });
   }
 }

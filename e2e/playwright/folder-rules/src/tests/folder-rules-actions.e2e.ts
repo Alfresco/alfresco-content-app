@@ -187,13 +187,16 @@ test.describe('Folder Rules Actions', () => {
       }
     });
 
-    test('[XAT-21043] Folder rule with Check in action creates a new file version with the rule comment', async ({ personalFiles }) => {
+    test('[XAT-21043] Folder rule with Check in action creates a new file version with the rule comment', async ({
+      personalFiles,
+      versionManager
+    }) => {
       await personalFiles.navigate({ remoteUrl: `#/personal-files/${checkInFolderId21043}`, waitUntil: 'networkidle' });
       await expect(personalFiles.breadcrumb.currentItem).toHaveText(checkInFolderName21043);
       await expect(personalFiles.dataTable.getRowByName(checkInFileName21043)).toBeVisible();
       await expect(personalFiles.dataTable.getRowByName(checkInWorkingCopyName21043)).toBeHidden();
 
-      await personalFiles.versionManager.openManageVersionsFromList(checkInFileName21043);
+      await versionManager.openManageVersionsFromList(checkInFileName21043);
       await expect(personalFiles.manageVersionsDialog.versionLabel(checkInVersionLabel21043)).toBeVisible();
       await expect(personalFiles.manageVersionsDialog.versionComment(checkInVersionLabel21043)).toHaveText(checkInVersionComment21043);
     });
