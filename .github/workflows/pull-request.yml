@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -37,7 +37,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: upload npm logs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: npm-logs
@@ -58,7 +58,7 @@ jobs:
       only-e2e-changes: ${{ steps.check.outputs.only-e2e-changes }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -85,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -108,14 +108,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
 
       - uses: ./.github/actions/before-install
       - run: pnpm install --frozen-lockfile
       - name: upload npm logs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: npm-logs
@@ -125,7 +125,7 @@ jobs:
 
       - name: dist cache
         if: ${{ success() }}
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ./dist/content-ce
           key: cache-dist-${{ github.run_id }}
@@ -137,14 +137,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - uses: ./.github/actions/before-install
       - run: pnpm install --frozen-lockfile
       - name: upload npm logs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: npm-logs
@@ -157,6 +157,27 @@ jobs:
       - name: Test all
         if: ${{ github.event_name != 'pull_request' }}
         run: pnpm ci:test $TEST_OPTS
+
+      - name: Stage LCOV coverage for SonarCloud
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          mkdir -p sonar-coverage
+          for project in aca-content aca-shared; do
+            if [ -f "coverage/${project}/lcov.info" ]; then
+              mkdir -p "sonar-coverage/${project}"
+              cp "coverage/${project}/lcov.info" "sonar-coverage/${project}/lcov.info"
+            fi
+          done
+
+      - name: Upload LCOV coverage
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonar-coverage
+          path: sonar-coverage
+          if-no-files-found: ignore
+          retention-days: 1
 
   e2es-playwright:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-e2e') }}
@@ -225,7 +246,7 @@ jobs:
         uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
 
@@ -247,7 +268,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Restore dist cache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
           path: ./dist/content-ce
@@ -285,6 +306,35 @@ jobs:
           kubectl get all --all-namespaces
           kubectl describe pod
 
+  sonarcloud:
+    needs: [unit-tests]
+    if: ${{ always() && needs.unit-tests.result != 'cancelled' && needs.unit-tests.result != 'skipped' && github.event.pull_request.head.repo.full_name == github.repository && github.secret_source != 'Dependabot' }}
+    name: 'SonarCloud Scan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download LCOV coverage
+        # No artifact exists when affected tests produce no LCOV; scan without coverage in that case.
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sonar-coverage
+          path: coverage
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+
   finalize:
     if: ${{ always() }}
     needs: [lint, build, detect-e2e-only-changes, unit-tests, e2es-playwright]
@@ -304,12 +354,12 @@ jobs:
         run: echo "E2E tests were skipped due to ci:skip-e2e label"
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
 
       - name: Extract commit message
-        uses: Alfresco/alfresco-build-tools/.github/actions/get-commit-message@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 #v19.17.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/get-commit-message@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
 
       - name: Check ADF link
         shell: bash
