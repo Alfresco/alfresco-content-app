@@ -72,4 +72,9 @@ export class ManageVersionsDialog extends BaseComponent {
   async waitForDialog(): Promise<void> {
     await this.title.waitFor();
   }
+
+  async waitForLoaded(): Promise<void> {
+    await this.waitForDialog();
+    await this.waitForVersionListToLoad();
+  }
 }

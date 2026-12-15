@@ -25,6 +25,11 @@
 import { Page } from '@playwright/test';
 import { BaseComponent } from '../base.component';
 
+export interface UploadNewVersionOptions {
+  major?: boolean;
+  comment?: string;
+}
+
 export class UploadNewVersionDialog extends BaseComponent {
   private static readonly rootElement = 'adf-new-version-uploader-dialog';
 
@@ -36,5 +41,19 @@ export class UploadNewVersionDialog extends BaseComponent {
 
   constructor(page: Page) {
     super(page, UploadNewVersionDialog.rootElement);
+  }
+
+  async submit(options: UploadNewVersionOptions = {}): Promise<void> {
+    const { major = false, comment } = options;
+
+    if (major) {
+      await this.majorOption.click();
+    }
+    if (comment) {
+      await this.description.fill(comment);
+    }
+
+    await this.uploadButton.click();
+    await this.cancelButton.waitFor({ state: 'detached' });
   }
 }

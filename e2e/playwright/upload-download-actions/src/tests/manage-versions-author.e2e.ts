@@ -32,7 +32,7 @@ import {
   TrashcanApi,
   UploadApi,
   Utils,
-  VersionManagerActions,
+  VersionManagerFlow,
   test
 } from '@alfresco/aca-playwright-shared';
 
@@ -59,9 +59,9 @@ test.describe('Manage Versions - version author information', () => {
   let collaboratorUploadApi: UploadApi;
   let parentFolderId: string;
 
-  async function openManageVersionsFor(page: PersonalFilesPage, fileName: string): Promise<void> {
+  async function openManageVersionsFor(page: PersonalFilesPage, versionManager: VersionManagerFlow, fileName: string): Promise<void> {
     await page.navigate({ remoteUrl: `#/personal-files/${parentFolderId}` });
-    await VersionManagerActions.openManageVersionsFromList(page, fileName);
+    await versionManager.openManageVersionsFromList(fileName);
   }
 
   test.beforeAll(async () => {
@@ -104,8 +104,8 @@ test.describe('Manage Versions - version author information', () => {
     await Utils.deleteNodesSitesEmptyTrashcan(ownerNodesApi, ownerTrashcanApi, 'afterAll failed');
   });
 
-  test('[XAT-20509] Author information stays correct when authors alternate across versions', async ({ personalFiles }) => {
-    await openManageVersionsFor(personalFiles, threeVersionsFile);
+  test('[XAT-20509] Author information stays correct when authors alternate across versions', async ({ personalFiles, versionManager }) => {
+    await openManageVersionsFor(personalFiles, versionManager, threeVersionsFile);
 
     await expect(personalFiles.manageVersionsDialog.versionList.rows, 'Unexpected number of versions listed').toHaveCount(3);
     await expect(personalFiles.manageVersionsDialog.versionModifiedBy('1.0'), 'Version 1.0 has the wrong author').toHaveText(ownerDisplayName);
@@ -113,13 +113,13 @@ test.describe('Manage Versions - version author information', () => {
     await expect(personalFiles.manageVersionsDialog.versionModifiedBy('3.0'), 'Version 3.0 has the wrong author').toHaveText(ownerDisplayName);
   });
 
-  test('[XAT-20508] New version uploaded through the UI is attributed to the uploading user', async ({ personalFiles }) => {
+  test('[XAT-20508] New version uploaded through the UI is attributed to the uploading user', async ({ personalFiles, versionManager }) => {
     const renamedFile = basename(TEST_FILES.JPG_FILE.path);
 
     await personalFiles.navigate({ remoteUrl: `#/personal-files/${parentFolderId}` });
-    await VersionManagerActions.uploadNewVersion(personalFiles, uiUploadFile, TEST_FILES.JPG_FILE.path, { comment: 'version uploaded by owner' });
+    await versionManager.uploadNewVersion(uiUploadFile, TEST_FILES.JPG_FILE.path, { comment: 'version uploaded by owner' });
 
-    await openManageVersionsFor(personalFiles, renamedFile);
+    await openManageVersionsFor(personalFiles, versionManager, renamedFile);
 
     await expect(personalFiles.manageVersionsDialog.versionLabel('1.1'), 'New version 1.1 is not listed').toBeVisible();
     await expect(personalFiles.manageVersionsDialog.versionModifiedBy('1.1'), 'New version has the wrong author').toHaveText(ownerDisplayName);

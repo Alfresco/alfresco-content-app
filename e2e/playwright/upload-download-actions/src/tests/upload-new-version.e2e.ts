@@ -34,8 +34,7 @@ import {
   UploadApi,
   SearchApi,
   PersonalFilesPage,
-  timeouts,
-  VersionManagerActions
+  timeouts
 } from '@alfresco/aca-playwright-shared';
 
 test.describe('Upload new version', () => {
@@ -89,9 +88,9 @@ test.describe('Upload new version', () => {
       await searchApi.waitForNodes(searchPhrase, { expect: 2 });
     });
 
-    test('[XAT-5353] file is updated after uploading a new version - minor', async ({ searchPage }) => {
+    test('[XAT-5353] file is updated after uploading a new version - minor', async ({ searchPage, versionManager }) => {
       await searchPage.searchWithin(fileSearch5353, 'files');
-      await VersionManagerActions.selectFileForNewVersion(searchPage, fileSearch5353, fileNewVersion5353.path);
+      await versionManager.selectFileForNewVersion(fileSearch5353, fileNewVersion5353.path);
 
       await searchPage.uploadNewVersionDialog.description.fill('new minor version description');
       await searchPage.uploadNewVersionDialog.uploadButton.click();
@@ -101,9 +100,9 @@ test.describe('Upload new version', () => {
       expect(await nodesApi.getNodeProperty(fileSearch5353Id, 'cm:versionType'), 'File has incorrect version type').toEqual('MINOR');
     });
 
-    test('[XAT-5354] file is not updated when clicking Cancel', async ({ searchPage }) => {
+    test('[XAT-5354] file is not updated when clicking Cancel', async ({ searchPage, versionManager }) => {
       await searchPage.searchWithin(fileSearch5354, 'files');
-      await VersionManagerActions.selectFileForNewVersion(searchPage, fileSearch5354, TEST_FILES.DOCX2.path);
+      await versionManager.selectFileForNewVersion(fileSearch5354, TEST_FILES.DOCX2.path);
 
       await searchPage.uploadNewVersionDialog.description.fill('new version description');
       await searchPage.uploadNewVersionDialog.cancelButton.click();
@@ -140,8 +139,8 @@ test.describe('Upload new version', () => {
       await personalFiles.dataTable.performClickFolderOrFileToOpen(parentPF);
     });
 
-    test('[XAT-5327] upload new version fails when new file name already exists', async ({ personalFiles }) => {
-      await VersionManagerActions.selectFileForNewVersion(personalFiles, file5327, TEST_FILES.DOCX.path);
+    test('[XAT-5327] upload new version fails when new file name already exists', async ({ personalFiles, versionManager }) => {
+      await versionManager.selectFileForNewVersion(file5327, TEST_FILES.DOCX.path);
 
       await expect(personalFiles.uploadNewVersionDialog.title).toHaveText('Upload New Version');
       await personalFiles.uploadNewVersionDialog.description.fill('new version description');
@@ -154,10 +153,10 @@ test.describe('Upload new version', () => {
       expect(await nodesApi.getNodeProperty(file5327Id, 'cm:versionType')).toEqual('MAJOR');
     });
 
-    test('[XAT-5328] file is unlocked after uploading a new version', async ({ personalFiles }) => {
+    test('[XAT-5328] file is unlocked after uploading a new version', async ({ personalFiles, versionManager }) => {
       const renamedFile5328 = basename(TEST_FILES.DOCX2.path);
 
-      await VersionManagerActions.selectFileForNewVersion(personalFiles, fileLocked5328, TEST_FILES.DOCX2.path);
+      await versionManager.selectFileForNewVersion(fileLocked5328, TEST_FILES.DOCX2.path);
 
       await personalFiles.uploadNewVersionDialog.description.fill('new version description');
       await personalFiles.uploadNewVersionDialog.uploadButton.click();
@@ -168,8 +167,8 @@ test.describe('Upload new version', () => {
       expect(await nodesApi.getNodeProperty(fileLocked5328Id, 'cm:versionLabel'), 'File has incorrect version label').toEqual('1.1');
     });
 
-    test('[XAT-5329] file remains locked after canceling of uploading a new version', async ({ personalFiles }) => {
-      await VersionManagerActions.selectFileForNewVersion(personalFiles, fileLocked5329, TEST_FILES.DOCX2.path);
+    test('[XAT-5329] file remains locked after canceling of uploading a new version', async ({ personalFiles, versionManager }) => {
+      await versionManager.selectFileForNewVersion(fileLocked5329, TEST_FILES.DOCX2.path);
       await personalFiles.uploadNewVersionDialog.cancelButton.click();
 
       expect(await personalFiles.dataTable.isItemPresent(fileLocked5329), 'File not displayed').toBe(true);
@@ -194,8 +193,8 @@ test.describe('Upload new version', () => {
       await personalFiles.dataTable.performClickFolderOrFileToOpen(parentUnsupported);
     });
 
-    test('[XAT-17776] Should display the unknown format preview for an unsupported file in the viewer', async ({ personalFiles }) => {
-      await VersionManagerActions.selectFileForNewVersion(personalFiles, fileJpg17776, TEST_FILES.AZW3_FILE.path);
+    test('[XAT-17776] Should display the unknown format preview for an unsupported file in the viewer', async ({ personalFiles, versionManager }) => {
+      await versionManager.selectFileForNewVersion(fileJpg17776, TEST_FILES.AZW3_FILE.path);
       await personalFiles.uploadNewVersionDialog.uploadButton.click();
       await previewUnsupportedFile(personalFiles, unsupportedName17776);
       await nodesApi.deleteNodes([fileJpg17776Id], true);
