@@ -56,6 +56,9 @@ $gray-panel-background-color: rgba(0, 0, 0, 0.12);
 $list-item-hover-border-color: #1f74db;
 $list-item-hover-background: #eef5fd;
 $list-item-hover-text-color: #1f74db;
+$skip-link-outline-color: #5e6063;
+$skip-link-background-color: #ededed;
+$main-content-blue-outline: #2a7de1;
 
 // CSS Variables
 $defaults: (
@@ -116,7 +119,11 @@ $defaults: (
   --theme-gray-panel-background-color: $gray-panel-background-color,
   --theme-list-item-hover-border-color: $list-item-hover-border-color,
   --theme-list-item-hover-background: $list-item-hover-background,
-  --theme-list-item-hover-text-color: $list-item-hover-text-color
+  --theme-list-item-hover-text-color: $list-item-hover-text-color,
+  --theme-skip-link-color: $selected-text-color,
+  --theme-skip-link-outline: $skip-link-outline-color,
+  --theme-skip-link-background: $skip-link-background-color,
+  --theme-blue-border-color: $main-content-blue-outline
 );
 
 // propagates SCSS variables into the CSS variables scope
