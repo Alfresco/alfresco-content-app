@@ -104,27 +104,6 @@ runs:
         done
         exit 1
 
-    - name: Show processes holding host ports 80 and 443
-      shell: bash
-      run: |
-        listeners=$(sudo ss -ltnpH '( sport = :80 or sport = :443 )' || true)
-        if [ -z "$listeners" ]; then
-          echo "Host ports 80 and 443 are free."
-          exit 0
-        fi
-        echo "::warning::Host ports 80/443 are already in use before kind cluster creation"
-        echo "$listeners"
-        for pid in $(echo "$listeners" | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u); do
-          echo "::group::Process ${pid}"
-          ps -o pid,ppid,user,lstart,args -p "$pid" || true
-          pstree -aps "$pid" || true
-          systemctl status "$pid" --no-pager --lines=20 || true
-          echo "::endgroup::"
-        done
-        echo "::group::Docker containers"
-        docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}\t{{.Status}}' || true
-        echo "::endgroup::"
-
     - name: Setup cluster
       uses: Alfresco/alfresco-build-tools/.github/actions/setup-kind@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
       with:
@@ -233,10 +212,6 @@ runs:
       if: failure()
       shell: bash
       run: |
-        echo "::group::Host listeners on ports 80 and 443"
-        sudo ss -ltnp '( sport = :80 or sport = :443 )' || true
-        echo "::endgroup::"
-
         echo "::group::Helm releases"
         helm ls --all-namespaces --all || true
         echo "::endgroup::"
