@@ -130,6 +130,7 @@ runs:
       with:
         ingress-nginx-ref: controller-v1.8.2
         ingress-creation-timeout: 180s
+        kind-config-path: ${{ github.workspace }}/.github/actions/deploy-local-acs/kind-config.yml
 
     - name: Set nginx ingress config
       shell: bash
