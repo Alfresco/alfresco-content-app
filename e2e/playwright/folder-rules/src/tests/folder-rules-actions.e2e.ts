@@ -342,9 +342,10 @@ test.describe('Folder Rules Actions', () => {
 
   test.describe('[XAT-21047] Folder rule with Extract common metadata fields action sets the author of an existing file', () => {
     const folder21047 = `xat-21047-${Utils.random()}`;
-    const file21047 = `xat-21047-${Utils.random()}.docx`;
+    const file21047 = `xat-21047-${Utils.random()}.html`;
     const rule21047 = `xat-21047-${Utils.random()}`;
-    const author21047 = 'dw75';
+    const author21047 = `xat-21047-${Utils.random()}`;
+    const fileContent21047 = `<html><head><meta name="author" content="${author21047}"></head><body>${file21047}</body></html>`;
     let folder21047Id: string;
     let file21047Id: string;
 
@@ -352,7 +353,7 @@ test.describe('Folder Rules Actions', () => {
       test.setTimeout(timeouts.extendedTest);
       try {
         folder21047Id = (await nodesApi.createFolder(folder21047)).entry.id;
-        file21047Id = (await uploadApi.uploadFile(TEST_FILES.DOCX2.path, file21047, folder21047Id)).entry.id;
+        file21047Id = (await uploadApi.uploadFileContent(fileContent21047, file21047, folder21047Id)).entry.id;
         await expect
           .poll(async () => nodesApi.getNodeProperty(file21047Id, 'cm:author'), {
             message: `Author of ${file21047} was not extracted on upload`,

@@ -69,6 +69,22 @@ export class UploadApi {
     }
   }
 
+  async uploadFileContent(content: string, fileName: string, parentFolderId: string): Promise<NodeEntry> {
+    const file = new NodeFile([content], fileName);
+    try {
+      const result = await this.apiService.upload.uploadFile(file, '', parentFolderId, undefined, {
+        name: fileName,
+        nodeType: 'cm:content',
+        renditions: 'doclib'
+      });
+      logger.info(`File uploaded successfully: ${fileName}`);
+      return result;
+    } catch (error) {
+      logger.error(`Failed to upload file: ${fileName}: ${Utils.extractErrorMessage(error)}`);
+      return Promise.reject(error);
+    }
+  }
+
   async uploadNewVersionFile(nodeId: string, fileLocation: string, newFileName: string, majorVersion = true, comment = ''): Promise<NodeEntry> {
     try {
       const existingNode = await this.apiService.nodes.getNode(nodeId);
