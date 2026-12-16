@@ -529,6 +529,16 @@ export class NodesApi {
     }
   }
 
+  async clearNodeProperty(nodeId: string, property: string): Promise<void> {
+    try {
+      await this.apiService.nodes.updateNode(nodeId, { properties: { [property]: '' } });
+    } catch (error) {
+      const message = `${this.constructor.name} ${this.clearNodeProperty.name}: ${Utils.extractErrorMessage(error)}`;
+      logger.error(message);
+      throw new Error(message);
+    }
+  }
+
   async isFileShared(nodeId: string): Promise<boolean> {
     try {
       const sharedId = await this.getNodeProperty(nodeId, 'qshare:sharedId');

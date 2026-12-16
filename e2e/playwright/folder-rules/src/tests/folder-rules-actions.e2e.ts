@@ -339,4 +339,63 @@ test.describe('Folder Rules Actions', () => {
       await expect(personalFiles.dataTable.getRowByName(executeScriptFileName21046)).toBeHidden();
     });
   });
+
+  test.describe('[XAT-21047] Folder rule with Extract common metadata fields action sets the author of an existing file', () => {
+    const folder21047 = `xat-21047-${Utils.random()}`;
+    const file21047 = `xat-21047-${Utils.random()}.docx`;
+    const rule21047 = `xat-21047-${Utils.random()}`;
+    const author21047 = 'dw75';
+    let folder21047Id: string;
+    let file21047Id: string;
+
+    test.beforeAll(async () => {
+      test.setTimeout(timeouts.extendedTest);
+      try {
+        folder21047Id = (await nodesApi.createFolder(folder21047)).entry.id;
+        file21047Id = (await uploadApi.uploadFile(TEST_FILES.DOCX2.path, file21047, folder21047Id)).entry.id;
+        await expect
+          .poll(async () => nodesApi.getNodeProperty(file21047Id, 'cm:author'), {
+            message: `Author of ${file21047} was not extracted on upload`,
+            timeout: timeouts.extraLarge
+          })
+          .toBe(author21047);
+
+        await nodesApi.clearNodeProperty(file21047Id, 'cm:author');
+        expect(await nodesApi.getNodeProperty(file21047Id, 'cm:author'), `Author of ${file21047} was not cleared`).toBe('');
+
+        const createdRule21047 = await rulesApi.createRule(folder21047Id, {
+          name: rule21047,
+          isEnabled: true,
+          triggers: ['inbound'],
+          actions: [{ actionDefinitionId: 'extract-metadata' }]
+        });
+        expect(createdRule21047.id, `Rule ${rule21047} was not created`).toBeTruthy();
+      } catch (error) {
+        console.error(`[XAT-21047] beforeAll failed : ${Utils.extractErrorMessage(error)}`);
+        throw error;
+      }
+    });
+
+    test.afterAll(async () => {
+      await nodesApi.deleteNodes([folder21047Id]);
+    });
+
+    test('[XAT-21047] Folder rule with Extract common metadata fields action sets the author of an existing file', async ({ personalFiles }) => {
+      await rulesApi.executeAction('execute-all-rules', folder21047Id);
+      await expect
+        .poll(async () => nodesApi.getNodeProperty(file21047Id, 'cm:author'), {
+          message: `Rule ${rule21047} was not applied`,
+          timeout: timeouts.extraLarge
+        })
+        .toBe(author21047);
+
+      await personalFiles.navigate({ remoteUrl: `#/personal-files/${folder21047Id}`, waitUntil: 'networkidle' });
+      await expect(personalFiles.breadcrumb.currentItem).toHaveText(folder21047);
+      await personalFiles.dataTable.selectItems(file21047);
+      await personalFiles.acaHeader.viewDetails.click();
+      await expect(personalFiles.infoDrawer.infoDrawerPanel).toBeVisible();
+
+      await expect(personalFiles.infoDrawer.generalInfoAuthorField).toHaveValue(author21047);
+    });
+  });
 });
