@@ -353,6 +353,7 @@ describe('NodeActionsService', () => {
 
     it('should not filter out row for actual selected node if action is not move', () => {
       service.getContentNodeSelection(NodeAction.COPY, [folderToCopy]);
+
       expect(
         dialogData.data.rowFilter({
           node: folderToCopy,
