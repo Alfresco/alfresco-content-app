@@ -68,7 +68,7 @@
     "@ngrx/router-store": "21.1.1",
     "@ngrx/store": "21.1.1",
     "@ngrx/store-devtools": "21.1.1",
-    "@ngx-translate/core": "^17.0.0",
+    "@ngx-translate/core": "18.1.0",
     "angular-oauth2-oidc": "^19.0.0",
     "balanced-match": "^4.0.4",
     "brace-expansion": "^5.1.1",
