@@ -235,6 +235,18 @@ export class NodeActionsService {
           },
           {
             entry: {
+              guid: '-sites-',
+              title: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL')
+            } as Site
+          },
+          {
+            entry: {
+              guid: '-favoriteSites-',
+              title: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL')
+            } as Site
+          },
+          {
+            entry: {
               guid: '-root-',
               title: this.translation.instant('APP.BROWSE.REPOSITORY_VIEW.TITLE')
             } as Site
