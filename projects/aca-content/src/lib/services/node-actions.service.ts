@@ -81,6 +81,9 @@ export class NodeActionsService {
   moveDeletedEntries: any[] = [];
   isSitesDestinationAvailable = false;
 
+  @LazyApi((self: NodeActionsService) => new NodesApi(self.apiService.getInstance()))
+  declare nodesApi: NodesApi;
+
   private readonly moveCopyDropdownTargetList: MoveCopyDropdownTarget[] = [
     { guid: '-my-', label: 'APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL' },
     { guid: '-mysites-', label: 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL' },
@@ -89,9 +92,6 @@ export class NodeActionsService {
     { guid: '-root-', label: 'APP.BROWSE.REPOSITORY_VIEW.TITLE' },
     { guid: '-favorites-', label: 'APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL' }
   ];
-
-  @LazyApi((self: NodeActionsService) => new NodesApi(self.apiService.getInstance()))
-  declare nodesApi: NodesApi;
 
   /**
    * Copy node list
