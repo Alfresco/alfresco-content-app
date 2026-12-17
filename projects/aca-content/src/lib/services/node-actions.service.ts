@@ -58,6 +58,11 @@ export interface LinkOperationResult {
   failed: Error[];
 }
 
+interface MoveCopyDropdownTarget {
+  guid: string;
+  label: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -75,6 +80,15 @@ export class NodeActionsService {
   contentLinked = new Subject<LinkOperationResult>();
   moveDeletedEntries: any[] = [];
   isSitesDestinationAvailable = false;
+
+  private readonly moveCopyDropdownTargetList: MoveCopyDropdownTarget[] = [
+    { guid: '-my-', label: 'APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL' },
+    { guid: '-mysites-', label: 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-sites-', label: 'APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-favoriteSites-', label: 'APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-root-', label: 'APP.BROWSE.REPOSITORY_VIEW.TITLE' },
+    { guid: '-favorites-', label: 'APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL' }
+  ];
 
   @LazyApi((self: NodeActionsService) => new NodesApi(self.apiService.getInstance()))
   declare nodesApi: NodesApi;
@@ -220,44 +234,9 @@ export class NodeActionsService {
 
     const customDropdown = new SitePaging({
       list: {
-        entries: [
-          {
-            entry: {
-              guid: '-my-',
-              title: this.translation.instant('APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-mysites-',
-              title: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-sites-',
-              title: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-favoriteSites-',
-              title: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-root-',
-              title: this.translation.instant('APP.BROWSE.REPOSITORY_VIEW.TITLE')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-favorites-',
-              title: this.translation.instant('APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL')
-            } as Site
-          }
-        ]
+        entries: this.moveCopyDropdownTargetList.map(({ guid, label }) => ({
+          entry: { guid, title: this.translation.instant(label) } as Site
+        }))
       } as SitePagingList
     });
 
