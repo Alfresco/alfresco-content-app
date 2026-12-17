@@ -495,13 +495,15 @@ describe('NodeActionsService', () => {
       service.copyNodes([fileToCopy]);
 
       expect(dialogData).toBeDefined();
-      expect(dialogData.data.dropdownSiteList.list.entries.length).toBe(4);
+      expect(dialogData.data.dropdownSiteList.list.entries.length).toBe(6);
 
       const entries = dialogData.data.dropdownSiteList.list.entries;
       expect(entries[0].entry.guid).toBe('-my-');
       expect(entries[1].entry.guid).toBe('-mysites-');
-      expect(entries[2].entry.guid).toBe('-root-');
-      expect(entries[3].entry.guid).toBe('-favorites-');
+      expect(entries[2].entry.guid).toBe('-sites-');
+      expect(entries[3].entry.guid).toBe('-favoriteSites-');
+      expect(entries[4].entry.guid).toBe('-root-');
+      expect(entries[5].entry.guid).toBe('-favorites-');
 
       expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL');
       expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL');
