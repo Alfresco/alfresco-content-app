@@ -50,7 +50,7 @@
             "LAST_NAME": "Sukunimi",
             "JOB_TITLE": "Tehtävänimi",
             "LOCATION": "Sijainti",
-            "TELEPHONE": "Kotipuhelinnumero",
+            "TELEPHONE": "Puhelinnumero",
             "MOBILE": "Matkapuhelinnumero",
             "EMAIL": "Sähköposti",
             "COMPANY_DETAILS": "Yhtiön tiedot",
@@ -116,10 +116,10 @@
                 }
             },
             "REPOSITORY_VIEW": {
-                "TITLE": "Säiliö",
+                "TITLE": "Säilö",
                 "SIDENAV_LINK": {
-                    "LABEL": "Säiliö",
-                    "TOOLTIP": "Näytä arkisto"
+                    "LABEL": "Säilö",
+                    "TOOLTIP": "Näytä säilö"
                 }
             },
             "LIBRARIES": {
@@ -321,7 +321,7 @@
             "EDIT_OFFLINE": "Muokkaa offline-tilassa",
             "EDIT_OFFLINE_CANCEL": "Peruuta muokkaus",
             "CHANGE_ASPECT": "Muokkaa ominaisuusjoukkoja",
-            "ADD_ASPECTS": "Lisää näkymiä",
+            "ADD_ASPECTS": "Lisää ominaisuusjoukkoja",
             "NODE_INFO": "Tiedot",
             "LOCATE_LINKED_ITEM": "Paikanna linkitetty kohde",
             "CREATE_LINK": "Luo linkki"
@@ -358,13 +358,13 @@
                 "DESCRIPTION": "Kuvaus",
                 "SIZE": "Koko",
                 "MODIFIED_ON": "Muokattu",
-                "MODIFIED_BY": "Muokkaaja:",
+                "MODIFIED_BY": "Muokkaaja",
                 "VISIBILITY": "Näkyvyys",
                 "TITLE": "Otsikko",
                 "LOCATION": "Sijainti",
-                "SHARED_BY": "Jakaja:",
+                "SHARED_BY": "Jakaja",
                 "DELETED_ON": "Poistettu",
-                "DELETED_BY": "Poistaja:",
+                "DELETED_BY": "Poistaja",
                 "ROLE": "Oma rooli",
                 "TAGS": "Tunnisteet"
             }
@@ -373,7 +373,7 @@
             "ERRORS": {
                 "CANNOT_NAVIGATE_LOCATION": "Tämän sijainnin avaaminen ei onnistu",
                 "MISSING_CONTENT": "Tätä kohdetta ei ole enää olemassa tai sinulla ei ole oikeuksia sen tarkasteluun.",
-                "GENERIC": "Toiminto ei onnistunut. Yritä uudelleen tai ota yhteyttä IT-tukeen.",
+                "GENERIC": "Toiminto ei onnistunut. Yritä uudelleen tai ota yhteyttä IT-tukeesi.",
                 "CONFLICT": "Tämä nimi on jo käytössä. Käytä toista nimeä.",
                 "NODE_MOVE": "Siirtäminen epäonnistui, koska samanniminen tiedosto on jo olemassa.",
                 "FILE_FOLDER_MOVE": "Siirtäminen epäonnistui, koska samanniminen tiedosto tai kansio on jo olemassa.",
@@ -637,7 +637,7 @@
             "CONFLICT": "Kirjastotunnus on jo käytössä. Tarkista roskakori.",
             "ID_TOO_LONG": "URL-osoitteessa voi olla enintään 72 merkkiä",
             "DESCRIPTION_TOO_LONG": "Kuvauksessa voi olla enintään 512 merkkiä",
-            "TITLE_TOO_LONG_OR_MISSING": "Otsikko saa sisältää enintään 256 merkkiä",
+            "TITLE_TOO_LONG_OR_MISSING": "Otsikossa voi olla enintään 256 merkkiä",
             "ILLEGAL_CHARACTERS": "Käytä vain kirjaimia ja numeroita",
             "ONLY_SPACES": "Kirjaston nimi ei voi sisältää pelkkiä välilyöntejä",
             "LIBRARY_UPDATE_ERROR": "Kirjaston ominaisuuksien päivittämisessä tapahtui virhe"
@@ -660,10 +660,10 @@
             "LIBRARIES": "Kirjastot",
             "MIN_LENGTH": "Hakuehdoissa täytyy olla vähintään kaksi aakkosnumeerista merkkiä.",
             "REQUIRED": "Hakusyöte on pakollinen.",
-            "WHITESPACE": "Hakusyöte ei voi olla vain valkoinen.",
+            "WHITESPACE": "Hakusyöte ei voi koostua vain välilyönneistä.",
             "IN_PREFIX": "Kohteessa",
             "FILES_AND_FOLDERS": "Tiedostot ja kansiot",
-            "RESET": "Palauta",
+            "RESET": "Nollaa",
             "SEARCH_IN": "Hae kohteessa",
             "SEARCH_MODE_TOGGLE_DESCRIPTION": "Vaihda hakutilaa.\n\nTavallinen haku: Etsi tekstiä kirjoittaessasi.\n\nKaavahaku: Käytä erikoismerkkejä kyselyn muodostamiseen. Järjestelmä tulkitsee symbolit hakusyntaksiksi.\n",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_REGULAR": "Tavallinen haku",

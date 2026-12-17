@@ -41,7 +41,7 @@
         "ACTION_REQUIRED": "Toimintakenttä on pakollinen"
       },
       "TRIGGERS": {
-        "INBOUND": "Kohteet luodaan tai syötetään tähän kansioon",
+        "INBOUND": "Kohteet luodaan tai siirretään tähän kansioon",
         "UPDATE": "Kohteet päivitetään",
         "OUTBOUND": "Kohteet poistetaan tai ne poistuvat tästä kansiosta"
       },
@@ -60,7 +60,7 @@
         "GREATER_THAN": "(>) Suurempi kuin",
         "LESS_THAN": "(<) Pienempi kuin",
         "GREATER_THAN_OR_EQUAL": "(>=) Suurempi tai yhtä suuri kuin",
-        "LESS_THAN_OR_EQUAL": "(<=) Vähemmän tai yhtä paljon",
+        "LESS_THAN_OR_EQUAL": "(<=) Pienempi tai yhtä suuri kuin",
         "ON": "(=) Tänä ajankohtana",
         "AFTER": "(>) Jälkeen",
         "BEFORE": "(<) Ennen",
@@ -74,7 +74,7 @@
         "MIMETYPE": "MIME-tyyppi",
         "ENCODING": "Koodaus",
         "HAS_CATEGORY": "Sisältää luokan",
-        "HAS_TAG": "Sisältää tunnuksen",
+        "HAS_TAG": "Sisältää tunnisteen",
         "HAS_ASPECT": "Sisältää ominaisuusjoukon"
       },
       "LOGIC_OPERATORS": {

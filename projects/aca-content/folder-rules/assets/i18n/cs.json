@@ -49,8 +49,8 @@
         "IS_INHERITABLE": "Pravidlo platí pro podsložky",
         "IS_ASYNCHRONOUS": "Spustit pravidlo na pozadí",
         "DISABLE_RULE": "Zakázat pravidlo",
-        "ERROR_SCRIPT": "Pokud se vyskytnou chyby, spusťte  skript",
-        "NO_SCRIPT": "Žádný"
+        "ERROR_SCRIPT": "Pokud se vyskytnou chyby, spusťte skript",
+        "NO_SCRIPT": "Žádné"
       },
       "COMPARATORS": {
         "EQUALS": "(=) Rovná se",
@@ -61,11 +61,11 @@
         "LESS_THAN": "(<) Menší než",
         "GREATER_THAN_OR_EQUAL": "(>=) Větší než nebo rovno",
         "LESS_THAN_OR_EQUAL": "(<=) Menší než nebo rovno",
-        "ON": "(=) Na",
+        "ON": "(=) Dne",
         "AFTER": "(>) Po",
         "BEFORE": "(<) Před",
-        "ON_OR_AFTER": "(>=) Na nebo po",
-        "ON_OR_BEFORE": "(<=) Na nebo před",
+        "ON_OR_AFTER": "(>=) Dne nebo po",
+        "ON_OR_BEFORE": "(<=) Dne nebo před",
         "INSTANCE_OF": "(=) Je"
       },
       "FIELDS": {
@@ -74,7 +74,7 @@
         "MIMETYPE": "Typ MIME",
         "ENCODING": "Kódování",
         "HAS_CATEGORY": "Má kategorii",
-        "HAS_TAG": "Má značku",
+        "HAS_TAG": "Má tag",
         "HAS_ASPECT": "Má aspekt"
       },
       "LOGIC_OPERATORS": {
@@ -103,7 +103,7 @@
         },
         "ACTIONS": {
           "CREATE_RULE": "Vytvořit pravidlo",
-          "LINK_RULES": "Pravidla pro odkazy",
+          "LINK_RULES": "Propojit pravidla",
           "EDIT_RULE": "Upravit",
           "SEE_IN_FOLDER": "Zobrazit ve složce",
           "INHERIT_RULES": "Zděděná pravidla"
@@ -120,7 +120,7 @@
         "MESSAGE": "Chcete skutečně smazat toto pravidlo?"
       },
       "DELETE_RULE_SET_LINK": {
-        "TITLE": "Smazat odkaz na nastavené pravidlo",
+        "TITLE": "Smazat odkaz na sadu pravidel",
         "MESSAGE": "Chcete skutečně smazat odkaz na toto nastavené pravidlo?"
       }
     },
@@ -146,7 +146,7 @@
       },
       "LIST_OF_RULES_TO_LINK": "Seznam pravidel, na která bude vytvořen odkaz",
       "ERRORS": {
-        "REQUEST_FAILED": "Vyskytla se chyba při vytváření odkaz na nastavené pravidlo"
+        "REQUEST_FAILED": "Vyskytla se chyba při vytváření odkazu na sadu pravidel"
       }
     },
     "ERRORS": {

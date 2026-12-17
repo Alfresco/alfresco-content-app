@@ -119,7 +119,7 @@
                 "TITLE": "Lager",
                 "SIDENAV_LINK": {
                     "LABEL": "Lager",
-                    "TOOLTIP": "Vis arkivet"
+                    "TOOLTIP": "Vis lageret"
                 }
             },
             "LIBRARIES": {
@@ -320,7 +320,7 @@
             "LEAVE": "Forlad bibliotek",
             "EDIT_OFFLINE": "Rediger offline",
             "EDIT_OFFLINE_CANCEL": "Annuller redigering",
-            "CHANGE_ASPECT": "Rediger udseende",
+            "CHANGE_ASPECT": "Rediger aspekter",
             "ADD_ASPECTS": "Tilføj aspekter",
             "NODE_INFO": "Oplysninger",
             "LOCATE_LINKED_ITEM": "Find tilknyttet element",
@@ -547,7 +547,7 @@
             "LOCATION": "Placering",
             "REFERENCED": "Refereret",
             "CREATED": "Oprettet",
-            "MODIFIED": "Modificeret",
+            "MODIFIED": "Ændret",
             "DONE": "Færdig",
             "ERROR": "Noget gik galt, luk venligst denne dialog og prøv igen"
         },
@@ -637,7 +637,7 @@
             "CONFLICT": "Dette biblioteks-id er allerede i brug. Se eventuelt papirkurven.",
             "ID_TOO_LONG": "URL-navnet må ikke være på mere end 72 tegn",
             "DESCRIPTION_TOO_LONG": "Beskrivelsen må ikke være på mere end 512 tegn",
-            "TITLE_TOO_LONG_OR_MISSING": "Brug 256 tegn eller mindre til titel",
+            "TITLE_TOO_LONG_OR_MISSING": "Titlen må ikke være på mere end 256 tegn",
             "ILLEGAL_CHARACTERS": "Brug kun tal og bogstaver",
             "ONLY_SPACES": "Biblioteksnavnet skal indeholde andet end mellemrum",
             "LIBRARY_UPDATE_ERROR": "Der opstod fejl under opdatering af egenskaberne for biblioteket"
@@ -711,7 +711,7 @@
         "SEARCH_HEADER": {
             "TITLE": "Filter",
             "TYPE": "Type",
-            "FILTER_BY": "Sorter efter {{ category }}",
+            "FILTER_BY": "Filtrer efter {{ category }}",
             "CLEAR": "Ryd",
             "APPLY": "Anvend",
             "FILTERS": {
@@ -749,7 +749,7 @@
     "ADF_VIEWER": {
         "ACTIONS": {
             "INFO": "Vis detaljer",
-            "PREVIEW": "Vis forpremiere"
+            "PREVIEW": "Vis forhåndsvisning"
         }
     },
     "FILE_UPLOAD": {
