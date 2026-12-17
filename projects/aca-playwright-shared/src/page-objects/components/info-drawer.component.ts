@@ -102,7 +102,7 @@ export class InfoDrawerComponent extends BaseComponent {
   public exifInfoProperties = this.exifInfoAccordion.locator('.adf-property');
   public generalInfoNameField = this.getChild('[data-automation-id="card-textitem-value-properties.cm:name"]');
   public generalInfoTitleField = this.getChild('[data-automation-id="card-textitem-value-properties.cm:title"]');
-  public generalInfoAuthorField = this.getChild('[data-automation-id="card-textitem-value-properties.cm:author"]');
+  public generalInfoAuthorField = this.generalInfoAccordion.locator('[data-automation-id="card-textitem-value-properties.cm:author"]');
   public generalInfoDescriptionField = this.getChild('[data-automation-id="card-textitem-value-properties.cm:description"]');
   public generalInfoCreatorField = this.getChild('[data-automation-id="card-textitem-value-createdByUser.displayName"]');
   public generalInfoCreatedDateField = this.getChild('[data-automation-id="header-createdAt"] .adf-property-value');
