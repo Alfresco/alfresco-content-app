@@ -34,8 +34,8 @@ Optional environment variables:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VR_SERVER_PORT` | `3000` | Port for the browser container |
-| `VR_WS_ENDPOINT` | `ws://127.0.0.1:3000/` | Browser server endpoint, if you start it yourself |
+| `VR_SERVER_PORT` | `3000` | Port for the browser container (the script sets `VR_WS_ENDPOINT` from it) |
+| `VR_WS_ENDPOINT` | `ws://127.0.0.1:3000/` | Browser server endpoint; only used when running `playwright test` directly against a browser server you started yourself |
 
 ## Update baselines
 
