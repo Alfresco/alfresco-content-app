@@ -316,6 +316,62 @@ describe('NodeActionsService', () => {
         })
       ).toBe(true);
     });
+
+    it('should filter out row for actual selected node if action is move and there is only one selected node', () => {
+      service.getContentNodeSelection(NodeAction.MOVE, [folderToCopy]);
+
+      expect(
+        dialogData.data.rowFilter({
+          node: folderToCopy,
+          id: folderToCopy.entry.id
+        })
+      ).toBeFalse();
+    });
+
+    it('should filter out row if action is move and there is only one selected node but row is file', () => {
+      service.getContentNodeSelection(NodeAction.MOVE, [folderToCopy]);
+
+      expect(
+        dialogData.data.rowFilter({
+          node: fileToCopy,
+          id: fileToCopy.entry.id
+        })
+      ).toBeFalse();
+    });
+
+    it('should filter out row if action is move and there is only one selected node but row has app:folderlink node type', () => {
+      folderToCopy.entry.nodeType = 'app:folderlink';
+      service.getContentNodeSelection(NodeAction.MOVE, [fileToCopy]);
+
+      expect(
+        dialogData.data.rowFilter({
+          node: folderToCopy,
+          id: folderToCopy.entry.id
+        })
+      ).toBeFalse();
+    });
+
+    it('should not filter out row for actual selected node if action is not move', () => {
+      service.getContentNodeSelection(NodeAction.COPY, [folderToCopy]);
+
+      expect(
+        dialogData.data.rowFilter({
+          node: folderToCopy,
+          id: folderToCopy.entry.id
+        })
+      ).toBeTrue();
+    });
+
+    it('should not filter out row for actual selected node if action is move and there are more than one selected node', () => {
+      service.getContentNodeSelection(NodeAction.MOVE, [folderToCopy, fileToCopy]);
+
+      expect(
+        dialogData.data.rowFilter({
+          node: folderToCopy,
+          id: folderToCopy.entry.id
+        })
+      ).toBeTrue();
+    });
   });
 
   describe('copyNodes', () => {
