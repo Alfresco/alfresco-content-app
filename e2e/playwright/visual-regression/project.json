@@ -1,0 +1,29 @@
+{
+  "name": "visual-regression-e2e",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "e2e/playwright/visual-regression/src",
+  "projectType": "application",
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["bash scripts/ci/run-visual-regression.sh"]
+      },
+      "configurations": {
+        "update-snapshots": {
+          "args": ["--update-snapshots=all"]
+        },
+        "ui": {
+          "args": ["--ui"]
+        },
+        "debug": {
+          "args": ["--debug"]
+        }
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint"
+    }
+  }
+}
+

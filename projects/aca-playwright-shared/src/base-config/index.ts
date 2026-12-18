@@ -25,3 +25,4 @@
 export * from './global.setup';
 export * from './playwright.config';
 export * from './global-variables';
+export * from './visual-regression.config';

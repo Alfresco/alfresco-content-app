@@ -27,8 +27,13 @@ import { timeouts } from '../utils';
 
 const { env } = process;
 
-export const getReportPortalConfig = () => {
-  const browser = (env.PLAYWRIGHT_BROWSER || 'chrome').toLowerCase();
+export interface ReportPortalOverrides {
+  launch?: string;
+  browser?: string;
+}
+
+export const getReportPortalConfig = (overrides: ReportPortalOverrides = {}) => {
+  const browser = overrides.browser || (env.PLAYWRIGHT_BROWSER || 'chrome').toLowerCase();
   const attributes = [
     { key: 'Job', value: `${env.GITHUB_JOB}` },
     { key: 'Build_type', value: `${env.GITHUB_EVENT_NAME}` },
@@ -38,7 +43,7 @@ export const getReportPortalConfig = () => {
   ];
 
   const workflow = env.GITHUB_WORKFLOW || 'local';
-  const launch = `ACA - ${workflow} - ${browser}`;
+  const launch = overrides.launch || `ACA - ${workflow} - ${browser}`;
 
   return {
     endpoint: env.REPORT_PORTAL_URL,
@@ -56,7 +61,7 @@ export const getReportPortalConfig = () => {
   };
 };
 
-export const getReporter = (): ReporterDescription[] => {
+export const getReporter = (reportPortalOverrides: ReportPortalOverrides = {}): ReporterDescription[] => {
   if (env.E2E_EXCLUDED_TESTS_FILE) {
     return [[require.resolve('./e2e-metrics.reporter'), { outputFile: env.E2E_EXCLUDED_TESTS_FILE, excludedOnly: true }]];
   }
@@ -65,7 +70,7 @@ export const getReporter = (): ReporterDescription[] => {
     return [['html']];
   }
 
-  const reporters: ReporterDescription[] = [['@reportportal/agent-js-playwright', getReportPortalConfig()], ['github']];
+  const reporters: ReporterDescription[] = [['@reportportal/agent-js-playwright', getReportPortalConfig(reportPortalOverrides)], ['github']];
 
   if (env.E2E_METRICS_FILE) {
     reporters.push([require.resolve('./e2e-metrics.reporter'), { outputFile: env.E2E_METRICS_FILE }]);

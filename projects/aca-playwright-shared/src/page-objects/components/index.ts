@@ -42,3 +42,4 @@ export * from './error.component';
 export * from './datetime-picker/datetime-picker.component';
 export * from './edit-mode.component';
 export * from './viewer-toolbar.component';
+export * from './page-layout-header.component';
