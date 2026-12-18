@@ -16,9 +16,6 @@
         "ui": {
           "args": ["--ui"]
         },
-        "headed": {
-          "args": ["--headed"]
-        },
         "debug": {
           "args": ["--debug"]
         }

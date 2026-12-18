@@ -9,7 +9,7 @@ The test runner runs on your machine, but the browser runs inside the pinned Pla
 1. `scripts/ci/run-visual-regression.sh` starts the browser container on `127.0.0.1:3000`.
 2. `playwright test` runs on the host and connects to it (`connectOptions.wsEndpoint`).
 3. `exposeNetwork: '<loopback>'` lets the browser in Docker reach the app on the host's `localhost`.
-4. Browser flags (font hinting, LCD text) are sent to the server with the `x-playwright-launch-options` header.
+4. Browser flags (font hinting, LCD text) are set in `launchOptions`, which Playwright forwards to the browser server.
 
 ## Prerequisites
 
@@ -26,9 +26,9 @@ pnpm e2e:vr search.e2e.ts       # run a single spec
 nx e2e visual-regression-e2e    # same, via Nx / Nx Console
 ```
 
-Nx configurations (also available in Nx Console): `update-snapshots`, `ui`, `headed`, `debug`.
-For example, `nx e2e visual-regression-e2e -c update-snapshots`. In `ui`, `headed` and `debug`,
-the browser still runs in Docker, so you see it in the Playwright UI or inspector, not as a local window.
+Nx configurations (also available in Nx Console): `update-snapshots`, `ui`, `debug`.
+For example, `nx e2e visual-regression-e2e -c update-snapshots`. The browser always runs headless in Docker,
+so there is no `headed` mode; use `ui` or `debug` to watch and step through a test.
 
 Optional environment variables:
 

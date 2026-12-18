@@ -48,11 +48,11 @@ export function createVisualRegressionProjects(suiteName: string, testDir: strin
         colorScheme: 'light' as const,
         connectOptions: {
           wsEndpoint: VISUAL_REGRESSION_WS_ENDPOINT,
-          exposeNetwork: '<loopback>',
-          // launchOptions are ignored for remote browsers; the server reads them from this header instead.
-          headers: {
-            'x-playwright-launch-options': JSON.stringify({ args: VISUAL_REGRESSION_BROWSER_ARGS })
-          }
+          exposeNetwork: '<loopback>'
+        },
+        // Playwright forwards launchOptions to the remote browser server.
+        launchOptions: {
+          args: VISUAL_REGRESSION_BROWSER_ARGS
         }
       }
     }
