@@ -17,20 +17,20 @@ importers:
   .:
     dependencies:
       '@alfresco/adf-content-services':
-        specifier: 10.2.0-48079243708
-        version: 10.2.0-48079243708(87a46aa66527b81cbfb652dd810908d2)
+        specifier: 10.2.0-50017567279
+        version: 10.2.0-50017567279(8252b4109d159b7995ff081d3de34a5f)
       '@alfresco/adf-core':
-        specifier: 10.2.0-48079243708
-        version: 10.2.0-48079243708(e66b986983ef381d7fe54e4c33e1cdcc)
+        specifier: 10.2.0-50017567279
+        version: 10.2.0-50017567279(2e2e39fb35badee57c302becd41a9016)
       '@alfresco/adf-extensions':
-        specifier: 10.2.0-48079243708
-        version: 10.2.0-48079243708(@alfresco/js-api@11.2.0-48079243708)(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))
+        specifier: 10.2.0-50017567279
+        version: 10.2.0-50017567279(@alfresco/js-api@11.2.0-50017567279)(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))
       '@alfresco/eslint-plugin-eslint-angular':
-        specifier: 10.2.0-48079243708
-        version: 10.2.0-48079243708
+        specifier: 10.2.0-50017567279
+        version: 10.2.0-50017567279
       '@alfresco/js-api':
-        specifier: 11.2.0-48079243708
-        version: 11.2.0-48079243708
+        specifier: 11.2.0-50017567279
+        version: 11.2.0-50017567279
       '@angular/animations':
         specifier: 21.2.26
         version: 21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))
@@ -132,8 +132,8 @@ importers:
         version: 0.16.3
     devDependencies:
       '@alfresco/adf-cli':
-        specifier: 10.2.0-48079243708
-        version: 10.2.0-48079243708
+        specifier: 10.2.0-50017567279
+        version: 10.2.0-50017567279
       '@angular-devkit/build-angular':
         specifier: 21.2.26
         version: 21.2.26(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(supports-color@7.2.0)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/animations@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@25.0.3)(chokidar@5.0.0)(debug@4.4.3(supports-color@7.2.0))(jiti@2.7.0)(karma@6.4.4(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0))(ng-packagr@21.2.7(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(supports-color@7.2.0)(typescript@5.9.3))(supports-color@7.2.0)(tslib@2.8.1)(typescript@5.9.3))(supports-color@7.2.0)(typescript@5.9.3)(yaml@2.9.1)
@@ -302,15 +302,15 @@ importers:
 
 packages:
 
-  '@alfresco/adf-cli@10.2.0-48079243708':
-    resolution: {integrity: sha512-hGILMcpl5OnsWzk6gZ1SUl3Yq9A+Sar44VcdiBYqz1SkmJbaZAhWvZoUKdAeMwBreo8/i6NByLXUwj3s4AEQUA==}
+  '@alfresco/adf-cli@10.2.0-50017567279':
+    resolution: {integrity: sha512-qCQsBpl3PYKHdgcFsXcKK6Pnj+8/ThxWm32uBc47B4XHBRtV8OvMWoTTFUQe+OdG22Ibl4k1zbD/ZPBbuH1k7g==}
     hasBin: true
 
-  '@alfresco/adf-content-services@10.2.0-48079243708':
-    resolution: {integrity: sha512-g/WMpVdtVQp3kjpkU+goFfhmSABP2naeWp3ezQ1wSq+QfQq9zwYrHQgY3kn9sNt+o4xDZGUIMw690SFQPxOXxw==}
+  '@alfresco/adf-content-services@10.2.0-50017567279':
+    resolution: {integrity: sha512-wqtcO0ZDsrPlPmo/Bv1R3+Yg9HAGCz8fq874bOXcX4zqVRMomUOT6ImP7PriutPlY6TbZOfZvPlRpfR9t79YbA==}
     peerDependencies:
-      '@alfresco/adf-core': '>=10.2.0-48079243708'
-      '@alfresco/js-api': '>=11.2.0-48079243708'
+      '@alfresco/adf-core': '>=10.2.0-50017567279'
+      '@alfresco/js-api': '>=11.2.0-50017567279'
       '@angular/cdk': '>=20.2.14'
       '@angular/common': '>=20.3.27'
       '@angular/compiler': '>=20.3.27'
@@ -322,11 +322,11 @@ packages:
       '@angular/router': '>=20.3.27'
       '@ngx-translate/core': '>=17.0.0'
 
-  '@alfresco/adf-core@10.2.0-48079243708':
-    resolution: {integrity: sha512-AiUgkxR9ar/F6TtThGO0QlBz4DHT/iUmmjGblacztJxMPnhElfp/bFc7VsqOzUbI2oZxEXj8lJDcfLQa+GYlWg==}
+  '@alfresco/adf-core@10.2.0-50017567279':
+    resolution: {integrity: sha512-mjRiMr2VatybnuHP6wwBdjywd6l+r2xrqmajmTqVEaVniuNJ/oVWkBIhMQ0DJd5nDz/KCFTS9lUw+y8HyKduUA==}
     peerDependencies:
-      '@alfresco/adf-extensions': '>=10.2.0-48079243708'
-      '@alfresco/js-api': '>=11.2.0-48079243708'
+      '@alfresco/adf-extensions': '>=10.2.0-50017567279'
+      '@alfresco/js-api': '>=11.2.0-50017567279'
       '@angular/cdk': '>=20.2.14'
       '@angular/common': '>=20.3.27'
       '@angular/core': '>=20.3.27'
@@ -344,18 +344,18 @@ packages:
       pdfjs-dist:
         optional: true
 
-  '@alfresco/adf-extensions@10.2.0-48079243708':
-    resolution: {integrity: sha512-9BRMx4eKULzGgirIJ39mAvc//WVnnpALw3wR65iEozyDA9lsG2TTX6CEkQpzpTIr1qmupC/GsIi+QtR+zCcvVQ==}
+  '@alfresco/adf-extensions@10.2.0-50017567279':
+    resolution: {integrity: sha512-/DAfO7SXxphkkLvBbgSyGPwP6aw8E3ecD759tr54cEXCIl7FEZdSyovVPWcm2rOMaivuOpVb2h2+Q147uYCSeA==}
     peerDependencies:
-      '@alfresco/js-api': '>=11.2.0-48079243708'
+      '@alfresco/js-api': '>=11.2.0-50017567279'
       '@angular/common': '>=20.3.27'
       '@angular/core': '>=20.3.27'
 
-  '@alfresco/eslint-plugin-eslint-angular@10.2.0-48079243708':
-    resolution: {integrity: sha512-6giRZwKaLILRpHFpyxiTLL9BKI33CPzyRacJZ/3yOYKF2p29U+eKmmEQc86A0qXqBywYQSMYwBm5NMkv6pFXbw==}
+  '@alfresco/eslint-plugin-eslint-angular@10.2.0-50017567279':
+    resolution: {integrity: sha512-/SLfYsDhu0dlP2h+f7ODIZL83J6hH6XTdmgw/2k9acHIIQpXMIfgnu8HDh8TJoWAGF+9f/BDL54aw6nynIAftw==}
 
-  '@alfresco/js-api@11.2.0-48079243708':
-    resolution: {integrity: sha512-acSQmoMOQgNpO6Pv/cE/UUVigf6w6kNGCr142tTr3tAJgVtBp/mkeD1yEUM5704PnBx3lBiazXLCSGGGEM8f1A==}
+  '@alfresco/js-api@11.2.0-50017567279':
+    resolution: {integrity: sha512-px4/VwEZZvyyoZgd0soFwvbF50AvVvZZHWod4d+ejz2oPJeEq9bITUubl2owm9ZC7W15CHiJx71Yk3TZGYJ9/w==}
 
   '@algolia/abtesting@1.14.1':
     resolution: {integrity: sha512-Dkj0BgPiLAaim9sbQ97UKDFHJE/880wgStAM18U++NaJ/2Cws34J5731ovJifr6E3Pv4T2CqvMXf8qLCC417Ew==}
@@ -8252,15 +8252,15 @@ packages:
 
 snapshots:
 
-  '@alfresco/adf-cli@10.2.0-48079243708':
+  '@alfresco/adf-cli@10.2.0-50017567279':
     dependencies:
-      '@alfresco/js-api': 11.2.0-48079243708
+      '@alfresco/js-api': 11.2.0-50017567279
       spdx-license-list: 5.0.0
 
-  '@alfresco/adf-content-services@10.2.0-48079243708(87a46aa66527b81cbfb652dd810908d2)':
+  '@alfresco/adf-content-services@10.2.0-50017567279(8252b4109d159b7995ff081d3de34a5f)':
     dependencies:
-      '@alfresco/adf-core': 10.2.0-48079243708(e66b986983ef381d7fe54e4c33e1cdcc)
-      '@alfresco/js-api': 11.2.0-48079243708
+      '@alfresco/adf-core': 10.2.0-50017567279(2e2e39fb35badee57c302becd41a9016)
+      '@alfresco/js-api': 11.2.0-50017567279
       '@angular/cdk': 21.2.14(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/animations@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@angular/common': 21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@angular/compiler': 21.2.26
@@ -8273,10 +8273,10 @@ snapshots:
       '@ngx-translate/core': 17.0.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))
       tslib: 2.8.1
 
-  '@alfresco/adf-core@10.2.0-48079243708(e66b986983ef381d7fe54e4c33e1cdcc)':
+  '@alfresco/adf-core@10.2.0-50017567279(2e2e39fb35badee57c302becd41a9016)':
     dependencies:
-      '@alfresco/adf-extensions': 10.2.0-48079243708(@alfresco/js-api@11.2.0-48079243708)(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))
-      '@alfresco/js-api': 11.2.0-48079243708
+      '@alfresco/adf-extensions': 10.2.0-50017567279(@alfresco/js-api@11.2.0-50017567279)(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))
+      '@alfresco/js-api': 11.2.0-50017567279
       '@angular/cdk': 21.2.14(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/animations@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@angular/common': 21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@angular/core': 21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)
@@ -8296,16 +8296,16 @@ snapshots:
     optionalDependencies:
       pdfjs-dist: 5.1.91
 
-  '@alfresco/adf-extensions@10.2.0-48079243708(@alfresco/js-api@11.2.0-48079243708)(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))':
+  '@alfresco/adf-extensions@10.2.0-50017567279(@alfresco/js-api@11.2.0-50017567279)(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))':
     dependencies:
-      '@alfresco/js-api': 11.2.0-48079243708
+      '@alfresco/js-api': 11.2.0-50017567279
       '@angular/common': 21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@angular/core': 21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)
       tslib: 2.8.1
 
-  '@alfresco/eslint-plugin-eslint-angular@10.2.0-48079243708': {}
+  '@alfresco/eslint-plugin-eslint-angular@10.2.0-50017567279': {}
 
-  '@alfresco/js-api@11.2.0-48079243708':
+  '@alfresco/js-api@11.2.0-50017567279':
     dependencies:
       eventemitter3: 5.0.4
       tslib: 2.8.1
