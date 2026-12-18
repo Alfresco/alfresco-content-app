@@ -250,7 +250,10 @@ export class NodeActionsService {
       actionName: action,
       dropdownHideMyFiles: true,
       dropdownSiteList: customDropdown,
-      rowFilter: this.rowFilter.bind(this),
+      rowFilter:
+        action === NodeAction.MOVE && contentEntities.length < 2
+          ? (row: ShareDataRow) => this.rowFilter(row) && row.id !== contentEntities[0].entry.id
+          : this.rowFilter.bind(this),
       imageResolver: this.imageResolver.bind(this),
       isSelectionValid: this.canCopyMoveInsideIt.bind(this),
       breadcrumbTransform: this.customizeBreadcrumb.bind(this),

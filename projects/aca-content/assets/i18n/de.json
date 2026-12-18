@@ -116,9 +116,9 @@
                 }
             },
             "REPOSITORY_VIEW": {
-                "TITLE": "Depot",
+                "TITLE": "Repository",
                 "SIDENAV_LINK": {
-                    "LABEL": "Depot",
+                    "LABEL": "Repository",
                     "TOOLTIP": "Depot ansehen"
                 }
             },
@@ -223,8 +223,8 @@
             "SEARCH": {
                 "DEFAULT_SEARCH": "Standard",
                 "DUBLIN_CORE": "Dublin Core",
-                "EFFECTIVITY": "Effektivität",
-                "TITLE": "Ergebnisse durchsuchen",
+                "EFFECTIVITY": "Gültigkeit",
+                "TITLE": "Suchergebnisse",
                 "FILTER_SET": "Filter-Satz:",
                 "LOADING": "Suchergebnisse werden geladen, bitte warten.",
                 "ADVANCED_FILTERS": "Erweiterte Filter:",
@@ -254,7 +254,7 @@
                     "DELETE_DIALOG": {
                         "CONTEXT_OPTION": "Suche löschen",
                         "TITLE": "Gespeicherte Suche löschen",
-                        "CONTENT": "Sind Sie sicher, dass Sie diese Suche löschen wollen?",
+                        "CONTENT": "Möchten Sie diese Suche wirklich löschen?",
                         "SUCCESS_MESSAGE": "Gespeicherte Suche erfolgreich gelöscht",
                         "ERROR_MESSAGE": "Fehler aufgetreten. Gespeicherte Suche konnte nicht gelöscht werden."
                     },
@@ -269,7 +269,7 @@
                     }
                 },
                 "FOUND_RESULTS": "{{ number }} Ergebnisse gefunden",
-                "FOUND_ONE_RESULT": "{{ number }} Ergebnisse gefunden",
+                "FOUND_ONE_RESULT": "{{ number }} Ergebnis gefunden",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Bearbeitet",
                     "BY_USER": "von {{ user }}",
@@ -322,7 +322,7 @@
             "EDIT_OFFLINE_CANCEL": "Bearbeitung abbrechen",
             "CHANGE_ASPECT": "Aspekte bearbeiten",
             "ADD_ASPECTS": "Aspekte hinzufügen",
-            "NODE_INFO": "Information",
+            "NODE_INFO": "Informationen",
             "LOCATE_LINKED_ITEM": "Verknüpftes Element finden",
             "CREATE_LINK": "Link erstellen"
         },
@@ -379,14 +379,14 @@
                 "FILE_FOLDER_MOVE": "Verschiebung nicht erfolgreich. Es gibt bereits eine Datei oder einen Ordner mit demselben Namen.",
                 "MOVE_UNDO": "Verschiebung konnte nicht rückgängig gemacht werden.",
                 "NODE_LINK_DUPLICATE": "Kann keinen Link erstellen, ein Link mit dem gleichen Namen existiert bereits an diesem Ort.",
-                "EXISTENT_FOLDER": "Es gibt bereits einen Ordner mit diesem Namen. Probieren Sie es mit einem anderen Namen.",
+                "EXISTENT_FOLDER": "Es gibt bereits einen Ordner mit diesem Namen. Versuchen Sie es mit einem anderen Namen.",
                 "NODE_DELETION": "{{ name }} konnte nicht gelöscht werden",
                 "NODE_DELETION_PLURAL": "{{ number }} Elemente konnten nicht gelöscht werden",
                 "NODE_DELETION_CONFLICT_FOLDER": "Dieser Ordner kann nicht gelöscht werden, da er eine Datei enthält, die gerade bearbeitet wird. Laden Sie die bearbeitete Datei hoch oder brechen Sie die Bearbeitung ab und löschen Sie dann den Ordner",
                 "NODE_DELETION_CONFLICT_FILE": "Diese Datei kann nicht gelöscht werden, da sie gerade bearbeitet wird. Laden Sie die bearbeitete Datei hoch oder brechen Sie die Bearbeitung ab und löschen Sie dann die Datei",
                 "NODE_RESTORE": "{{ name }} konnte nicht wiederhergestellt werden",
                 "NODE_RESTORE_PLURAL": "{{ number }} Elemente konnten nicht wiederhergestellt werden",
-                "PERMISSION": "Sie haben nicht die nötigen Benutzerrechte hierfür",
+                "PERMISSION": "Sie verfügen nicht über die nötigen Zugriffsrechte hierfür",
                 "LOCK_NODE": "Beim Sperren der Datei '{{ fileName }}' ist ein Problem aufgetreten",
                 "UNLOCK_NODE": "Beim Entsperren der Datei '{{ fileName }}' ist ein Problem aufgetreten",
                 "TRASH": {
@@ -468,7 +468,7 @@
                 "LEFT_LIBRARY": "Sie haben die Bibliothek verlassen",
                 "FAVORITE_NODE_ADDED": "{{ name }} zu Favoriten hinzugefügt",
                 "FAVORITE_NODES_ADDED": "{{ number }} Elemente zu Favoriten hinzugefügt",
-                "FAVORITE_NODE_REMOVED": "{{ name }} Aus Favoriten entfernt",
+                "FAVORITE_NODE_REMOVED": "{{ name }} aus Favoriten entfernt",
                 "FAVORITE_NODES_REMOVED": "{{ number }} Elemente aus Favoriten entfernt",
                 "FAVORITE_NODE_NOT_FOUND": "{{ name }} ist kein Favorit"
             }
@@ -485,7 +485,7 @@
             "GROUP_IPTC_EXT_ADMIN_INFO": "IPTC-Administratorinformationen",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "IPTC-Informationen zu Rechten",
             "GROUP_IPTC_EXT_OTHER": "IPTC-Sonstige",
-            "EFFECTIVITY_GROUP_TITLE": "Effektivität"
+            "EFFECTIVITY_GROUP_TITLE": "Gültigkeit"
         },
         "INFO_DRAWER": {
             "TITLE": "Details",
@@ -512,12 +512,12 @@
                     "CANCEL": "Abbrechen",
                     "CLOSE": "Schließen"
                 },
-                "DELETE": "Zuordnung entfernen",
+                "DELETE": "Zuordnung löschen",
                 "DELETE_SUCCESS": "Zuordnung erfolgreich gelöscht.",
                 "DELETE_ERROR": "Beim Entfernen der Zuordnung ist ein Fehler aufgetreten.",
                 "DELETE_DIALOG": {
-                    "TITLE": "Zuordnung entfernen",
-                    "MESSAGE": "Sind Sie sicher, dass Sie diese Zuordnung löschen möchten?",
+                    "TITLE": "Zuordnung löschen",
+                    "MESSAGE": "Möchten Sie diese Zuordnung wirklich löschen?",
                     "YES_LABEL": "Löschen",
                     "NO_LABEL": "Abbrechen"
                 }
@@ -539,7 +539,7 @@
         },
         "NODE_INFO": {
             "ICON": "Knotensymbol",
-            "TITLE": "Information",
+            "TITLE": "Informationen",
             "SIZE": "Größe",
             "NUMBER_OF_FILES": "Anzahl von Dateien",
             "CALCULATING": "Berechnen...",
@@ -547,9 +547,9 @@
             "LOCATION": "Speicherort",
             "REFERENCED": "Verwiesen",
             "CREATED": "Erstellt",
-            "MODIFIED": "Geändert",
+            "MODIFIED": "Bearbeitet",
             "DONE": "Fertig",
-            "ERROR": "Etwas ist schiefgelaufen. Bitte schließen Sie diesen Dialog und versuchen Sie es erneut"
+            "ERROR": "Etwas ist schiefgelaufen. Bitte schließen Sie diesen Dialog und versuchen Sie es noch einmal"
         },
         "ADDITIONAL_REFERENCES_DIALOG": {
             "TITLE": "Weitere Referenzstandorte",
@@ -572,7 +572,7 @@
         "LINK_NAME": "Link zu {{ name }}"
     },
     "NODE_FROM_TEMPLATE": {
-        "CANCEL": "Abbrechen",
+        "CANCEL": "ABBRECHEN",
         "CREATE": "Erstellen",
         "FOLDER_DIALOG_TITLE": "Neuen Ordner aus Vorlage <span class=\"bold\">'{{ template }}'</span> erstellen",
         "FILE_DIALOG_TITLE": "Neues Dokument aus Vorlage <span class=\"bold\">'{{ template }}'</span> erstellen",
@@ -587,8 +587,8 @@
                 "TITLE_TOO_LONG": "Der Titel darf höchstens 256 Zeichen lang sein",
                 "REQUIRED": "Name ist erforderlich",
                 "SPECIAL_CHARACTERS": "Name darf die folgenden Zeichen nicht enthalten: * \" < > \\ / ? : |",
-                "ENDING_DOT": "Name darf nicht mit einem Punkt enden",
-                "ONLY_SPACES": "Name darf keine Leerzeichen enthalten"
+                "ENDING_DOT": "Name darf nicht mit einem Punkt enden.",
+                "ONLY_SPACES": "Name darf nicht nur Leerzeichen enthalten"
             }
         }
     },
@@ -637,7 +637,7 @@
             "CONFLICT": "Diese Bibliotheks-ID wird bereits verwendet. Sehen Sie im Papierkorb nach.",
             "ID_TOO_LONG": "Der URL-Name darf höchstens 72 Zeichen lang sein",
             "DESCRIPTION_TOO_LONG": "Die Beschreibung darf höchstens 512 Zeichen lang sein",
-            "TITLE_TOO_LONG_OR_MISSING": "Verwenden Sie für die Überschrift 256 Zeichen oder weniger",
+            "TITLE_TOO_LONG_OR_MISSING": "Der Titel darf höchstens 256 Zeichen lang sein",
             "ILLEGAL_CHARACTERS": "Verwenden Sie nur Zahlen und Buchstaben",
             "ONLY_SPACES": "Bibliotheksname darf nicht nur aus Leerzeichen bestehen.",
             "LIBRARY_UPDATE_ERROR": "Beim Aktualisieren der Bibliothekseigenschaften ist ein Fehler aufgetreten"
@@ -695,12 +695,12 @@
             "DATE": "Datum",
             "DATE_TABS": {
                 "CREATED": "Erstellt",
-                "MODIFIED": "Geändert"
+                "MODIFIED": "Bearbeitet"
             },
-            "EFFECTIVITY_FROM": "Effektiv ab",
-            "EFFECTIVITY_TO": "Effektiv bis",
+            "EFFECTIVITY_FROM": "Gültig ab",
+            "EFFECTIVITY_TO": "Gültig bis",
             "LOCATION": "Speicherort",
-            "LOCATION_LABEL": "Seiten hinzufügen",
+            "LOCATION_LABEL": "Sites hinzufügen",
             "LOGIC": "Logik",
             "PARENT_FOLDER": "Übergeordneter Ordner",
             "PARENT_FOLDER_LABEL": "Übergeordnete Ordner hinzufügen",
@@ -793,10 +793,10 @@
             "CANCEL_CHECKOUT": {
                 "400": "Der Checkout kann nicht abgebrochen werden. Der Knoten ist kein Inhaltsknoten oder ist derzeit nicht ausgecheckt.",
                 "403": "Sie haben keine Berechtigung, den Checkout für diesen Knoten abzubrechen.",
-                "409": "Checkout konnte nicht abgebrochen werden. Bitte versuchen Sie es erneut oder kontaktieren Sie Ihr IT-Team."
+                "409": "Checkout konnte nicht abgebrochen werden. Bitte versuchen Sie es noch einmal oder kontaktieren Sie Ihr IT-Team."
             },
             "404": "Knoten nicht gefunden.",
-            "UNKNOWN": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie Ihr IT-Team."
+            "UNKNOWN": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es noch einmal oder kontaktieren Sie Ihr IT-Team."
         }
     }
 }

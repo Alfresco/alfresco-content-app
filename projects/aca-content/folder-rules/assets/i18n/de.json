@@ -121,7 +121,7 @@
       },
       "DELETE_RULE_SET_LINK": {
         "TITLE": "Link für Regelsatz löschen",
-        "MESSAGE": "Sind Sie sicher, dass Sie den Link zu diesem Regelsatz löschen möchten?"
+        "MESSAGE": "Möchten Sie den Link zu diesem Regelsatz wirklich löschen?"
       }
     },
     "RULE_LIST": {

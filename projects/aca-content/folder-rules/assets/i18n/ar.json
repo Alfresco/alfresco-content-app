@@ -17,7 +17,7 @@
       "LABEL": {
         "NAME": "الاسم",
         "DESCRIPTION": "الوصف",
-        "WHEN": "متي",
+        "WHEN": "متى",
         "PERFORM_ACTIONS": "تنفيذ الإجراءات",
         "OPTIONS": "خيارات أخرى",
         "FIELD": "الحقل",
@@ -28,8 +28,8 @@
         "CONDITIONS": "الشروط"
       },
       "PLACEHOLDER": {
-        "NAME": "أدخل اسم للقاعدة",
-        "DESCRIPTION": "أدخل وصف للقاعدة",
+        "NAME": "أدخل اسمًا للقاعدة",
+        "DESCRIPTION": "أدخل وصفًا للقاعدة",
         "NO_DESCRIPTION": "لا يوجد وصف",
         "VALUE": "القيمة",
         "CHOOSE_FOLDER": "اختر مجلد الوجهة"
@@ -103,7 +103,7 @@
         },
         "ACTIONS": {
           "CREATE_RULE": "إنشاء قاعدة",
-          "LINK_RULES": "قواعد الارتباط",
+          "LINK_RULES": "ربط القواعد",
           "EDIT_RULE": "تحرير",
           "SEE_IN_FOLDER": "انظر في المجلد",
           "INHERIT_RULES": "توريث القواعد"
@@ -117,20 +117,20 @@
     "CONFIRMATION_DIALOG": {
       "DELETE_RULE": {
         "TITLE": "حذف القاعدة",
-        "MESSAGE": "هل انت متأكد من رغبتك بحذف هذه القاعدة؟"
+        "MESSAGE": "هل أنت متأكد من رغبتك بحذف هذه القاعدة؟"
       },
       "DELETE_RULE_SET_LINK": {
-        "TITLE": "حذف ارتباط مجموعة القواعد",
-        "MESSAGE": "هل أنت متأكد أنك تريد حذف الارتباط لمجموعة القواعد هذه؟"
+        "TITLE": "حذف رابط مجموعة القواعد",
+        "MESSAGE": "هل أنت متأكد أنك تريد حذف الرابط لمجموعة القواعد هذه؟"
       }
     },
     "RULE_LIST": {
       "OWNED_RULES": "القواعد من المجلد الحالي",
       "LINKED_RULES": "قواعد من مجلد مرتبط",
       "INHERITED_RULES": "القواعد الموروثة",
-      "LOAD_MORE_RULE_SETS": "قواعد التحميل من المجلدات الأخرى",
+      "LOAD_MORE_RULE_SETS": "تحميل القواعد من المجلدات الأخرى",
       "LOAD_MORE_RULES": "تحميل المزيد من القواعد",
-      "LOADING_RULES": "قواعد التحميل",
+      "LOADING_RULES": "جارٍ تحميل القواعد",
       "TOGGLE_RULE_STATE": "تبديل القاعدة {{ name }}",
       "INHERITED_RULES_WILL_BE_RUN_FIRST": "سيتم تشغيل القواعد الموروثة أولاً",
       "ALL_LINKED_RULES_ARE_DISABLED": "تم تعطيل جميع القواعد المرتبطة من مجموعة القواعد هذه",
@@ -146,11 +146,11 @@
       },
       "LIST_OF_RULES_TO_LINK": "قائمة القواعد التي سيتم ربطها",
       "ERRORS": {
-        "REQUEST_FAILED": "حدث خطأ أثناء محاولة إنشاء ارتباط لمجموعة قواعد"
+        "REQUEST_FAILED": "حدث خطأ أثناء محاولة إنشاء رابط لمجموعة قواعد"
       }
     },
     "ERRORS": {
-      "DELETE_RULE_SET_LINK_FAILED": "خطأ أثناء محاولة حذف ارتباط من مجموعة القواعد"
+      "DELETE_RULE_SET_LINK_FAILED": "خطأ أثناء محاولة حذف رابط من مجموعة القواعد"
     },
     "AUTOCOMPLETE": {
       "NO_OPTIONS_FOUND": "لم يتم العثور على خيارات"

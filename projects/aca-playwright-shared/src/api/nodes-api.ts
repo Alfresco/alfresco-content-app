@@ -368,6 +368,10 @@ export class NodesApi {
     }
   }
 
+  async getScriptsFolderId(): Promise<string> {
+    return this.getNodeIdFromParent('Scripts', await this.getDataDictionaryId());
+  }
+
   private async getDataDictionaryId(): Promise<string> {
     return this.getNodeIdFromParent('Data Dictionary', '-root-').catch((error) => {
       logger.error(`Admin Actions - getDataDictionaryId failed: ${Utils.extractErrorMessage(error)}`);
@@ -520,6 +524,16 @@ export class NodesApi {
       return node.entry.properties?.[property] ?? '';
     } catch (error) {
       const message = `${this.constructor.name} ${this.getNodeProperty.name}: ${Utils.extractErrorMessage(error)}`;
+      logger.error(message);
+      throw new Error(message);
+    }
+  }
+
+  async clearNodeProperty(nodeId: string, property: string): Promise<void> {
+    try {
+      await this.apiService.nodes.updateNode(nodeId, { properties: { [property]: '' } });
+    } catch (error) {
+      const message = `${this.constructor.name} ${this.clearNodeProperty.name}: ${Utils.extractErrorMessage(error)}`;
       logger.error(message);
       throw new Error(message);
     }

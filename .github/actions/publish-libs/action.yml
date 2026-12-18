@@ -32,7 +32,7 @@ runs:
       shell: bash
       run: pnpm ci:build:many
 
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       name: setup GH registry
       with:
         node-version-file: '.nvmrc'
@@ -47,7 +47,7 @@ runs:
         TAG: ${{ inputs.npm_tag }}
         DRY_RUN: ${{ inputs.dry-run }}
 
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       name: setup NPM registry
       with:
         node-version-file: '.nvmrc'

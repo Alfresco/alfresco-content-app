@@ -533,7 +533,7 @@
             "COLLAPSE_SECTION": "Recolher secção",
             "EDIT": "Editar",
             "CANCEL": "Cancelar",
-            "SAVE": "Rejeitar documento",
+            "SAVE": "Guardar",
             "LOCK_BADGE": "Este documento está bloqueado por {{ owner }} para edição offline.",
             "WORKING_COPY_BADGE": "O documento original está bloqueado por {{ owner }} para edição offline."
         },

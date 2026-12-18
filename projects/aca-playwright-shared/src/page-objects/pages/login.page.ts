@@ -25,6 +25,8 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { UserModel } from '../../models';
+import { ACS_TICKETS_API_PATH } from '../../utils/api';
+import { timeouts } from '../../utils/timeouts';
 
 interface LoginOptions {
   waitForLoading?: boolean;
@@ -50,7 +52,17 @@ export class LoginPage extends BasePage {
     }
     await this.username.fill(userData.username);
     await this.password.fill(userData.password);
+    const loginResponse = this.page
+      .waitForResponse((response) => response.url().includes(ACS_TICKETS_API_PATH) && response.request().method() === 'POST', {
+        timeout: timeouts.large
+      })
+      .catch(() => null);
     await this.submitButton.click();
+
+    const response = await loginResponse;
+    if (response && response.status() >= 500) {
+      throw new Error(`Login failed: ACS returned HTTP ${response.status()}`);
+    }
 
     if (options?.waitForLoading) {
       await Promise.all([this.page.waitForLoadState('domcontentloaded'), this.spinnerWaitForReload()]);

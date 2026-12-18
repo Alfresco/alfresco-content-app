@@ -1,6 +1,6 @@
 {
     "APP": {
-        "COPYRIGHT": "2005-2026 Hyland Software, Inc. a její přidružené společnosti. Všechna práva vyhrazena.",
+        "COPYRIGHT": "© 2005-2026 Hyland Software, Inc. a její přidružené společnosti. Všechna práva vyhrazena.",
         "TITLE": "Pracovní prostor",
         "ABOUT": {
             "VERSION": "Verze:",
@@ -11,7 +11,7 @@
                 "VERSION": "Verze",
                 "VENDOR": "Dodavatel",
                 "LICENSE": "Licence",
-                "RUNTIME": "Délka",
+                "RUNTIME": "Běhové prostředí",
                 "DESCRIPTION": "Popis"
             },
             "LICENSE": {
@@ -223,7 +223,7 @@
             "SEARCH": {
                 "DEFAULT_SEARCH": "Výchozí",
                 "DUBLIN_CORE": "Dublin Core",
-                "EFFECTIVITY": "Účinnost",
+                "EFFECTIVITY": "Platnost",
                 "TITLE": "Výsledky hledání",
                 "FILTER_SET": "Sada filtrů:",
                 "LOADING": "Načítání výsledků hledání, čekejte prosím.",
@@ -236,7 +236,7 @@
                     "SAVE_AS_NEW": "Uložit jako nové",
                     "MODAL_HEADER": "Uložit toto vyhledávání",
                     "NAME_LABEL": "Název",
-                    "NAME_REQUIRED_ERROR": "Toto pole je vyžadováno",
+                    "NAME_REQUIRED_ERROR": "Toto pole je povinné",
                     "DESCRIPTION_LABEL": "Popis",
                     "SAVE_SUCCESS": "Vyhledávání bylo uloženo",
                     "SAVE_ERROR": "Došlo k chybě. Vyhledávání nelze uložit.",
@@ -366,7 +366,7 @@
                 "DELETED_ON": "Odstraněno",
                 "DELETED_BY": "Odstranil(a)",
                 "ROLE": "Moje role",
-                "TAGS": "Tag"
+                "TAGS": "Tagy"
             }
         },
         "MESSAGES": {
@@ -480,24 +480,24 @@
             "GROUP_IPTC_CORE_CONTENT_INFO": "IPTC obsah",
             "GROUP_IPTC_CORE_STATUS_INFO": "IPTC stav",
             "GROUP_IPTC_EXT_DESCRIPTION": "Popis IPTC obrázku",
-            "GROUP_IPTC_EXT_AO_DETAIL": "IPTC artwork nebo podrobnosti o objektu",
+            "GROUP_IPTC_EXT_AO_DETAIL": "IPTC umělecké dílo nebo podrobnosti o objektu",
             "GROUP_IPTC_EXT_MODEL_INFO": "Informace o IPTC modelu",
             "GROUP_IPTC_EXT_ADMIN_INFO": "Informace o IPTC správci",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "Informace o IPTC právech",
             "GROUP_IPTC_EXT_OTHER": "Jiné IPTC",
-            "EFFECTIVITY_GROUP_TITLE": "Účinnost"
+            "EFFECTIVITY_GROUP_TITLE": "Platnost"
         },
         "INFO_DRAWER": {
             "TITLE": "Podrobnosti",
             "REDUCE_PANEL": "Zmenšit panel",
-            "DATA_LOADING": "Načítání dat",
+            "DATA_LOADING": "Probíhá načítání dat",
             "ICON": "Ikona uzlu",
             "TABS": {
                 "ASSOCIATIONS": "Přidružení",
                 "PROPERTIES": "Vlastnosti",
                 "LIBRARY_PROPERTIES": "O aplikaci",
                 "VERSIONS": "Verze",
-                "COMMENTS": "Poznámky",
+                "COMMENTS": "Komentáře",
                 "PERMISSIONS": "Oprávnění",
                 "EXPAND": "Rozbalit"
             },
@@ -547,7 +547,7 @@
             "LOCATION": "Umístění",
             "REFERENCED": "Odkazováno",
             "CREATED": "Vytvořeno",
-            "MODIFIED": "Upraveno",
+            "MODIFIED": "Změněno",
             "DONE": "Dokončeno",
             "ERROR": "Něco se nepovedlo, zavřete toto okno a zkuste to znovu"
         },
@@ -584,7 +584,7 @@
             },
             "ERRORS": {
                 "DESCRIPTION_TOO_LONG": "Popis může obsahovat maximálně 512 znaků",
-                "TITLE_TOO_LONG": "Označení může obsahovat maximálně 256 znaků",
+                "TITLE_TOO_LONG": "Označení může obsahovat maximálně 256 znaků",
                 "REQUIRED": "Název je povinný",
                 "SPECIAL_CHARACTERS": "Název nemůže obsahovat tyto znaky: * \" < > \\ / ? : |",
                 "ENDING_DOT": "Název nemůže končit tečkou.",
@@ -637,7 +637,7 @@
             "CONFLICT": "ID knihovny se již používá. Prohlédněte si obsah koše.",
             "ID_TOO_LONG": "Název URL může obsahovat maximálně 72 znaků",
             "DESCRIPTION_TOO_LONG": "Popis může obsahovat maximálně 512 znaků",
-            "TITLE_TOO_LONG_OR_MISSING": "Název může mít maximálně 256 znaků",
+            "TITLE_TOO_LONG_OR_MISSING": "Označení může obsahovat maximálně 256 znaků",
             "ILLEGAL_CHARACTERS": "Používejte pouze písmena a čísla",
             "ONLY_SPACES": "Název knihovny nemůže obsahovat pouze mezery",
             "LIBRARY_UPDATE_ERROR": "Při pokusu upravit vlastnosti knihovny došlo k chybě"
@@ -658,7 +658,7 @@
             "FILES": "Soubory",
             "FOLDERS": "Složky",
             "LIBRARIES": "Knihovny",
-            "MIN_LENGTH": "Hledaný výraz musí obsahovat kombinaci alespoň 2 písmen a číslic.",
+            "MIN_LENGTH": "Hledaný výraz musí obsahovat alespoň 2 alfanumerické znaky.",
             "REQUIRED": "Je vyžadován vstup pro vyhledávání.",
             "WHITESPACE": "Zadání hledání nemůže být pouze mezera.",
             "IN_PREFIX": "V",
@@ -679,15 +679,15 @@
             "MODIFIED_DATE": "Datum úpravy",
             "SIZE": "Velikost",
             "TYPE": "Typ",
-            "MODIFIER": "Upravující",
+            "MODIFIER": "Upravil(a)",
             "CREATE_DATE": "Datum vytvoření"
         },
         "CLOSE_BUTTON": {
             "ARIA_LABEL": "Zavřít hledání"
         },
         "FACET_FIELDS": {
-            "CREATOR": "Autor",
-            "MODIFIER": "Upravující"
+            "CREATOR": "Tvůrce",
+            "MODIFIER": "Upravil(a)"
         },
         "CATEGORIES": {
             "CATEGORIES": "Kategorie",
@@ -695,17 +695,17 @@
             "DATE": "Datum",
             "DATE_TABS": {
                 "CREATED": "Vytvořeno",
-                "MODIFIED": "Upraveno"
+                "MODIFIED": "Změněno"
             },
             "EFFECTIVITY_FROM": "Platnost od",
             "EFFECTIVITY_TO": "Platnost do",
             "LOCATION": "Umístění",
-            "LOCATION_LABEL": "Přidat weby",
+            "LOCATION_LABEL": "Přidat místa",
             "LOGIC": "Logika",
             "PARENT_FOLDER": "Nadřazená složka",
             "PARENT_FOLDER_LABEL": "Přidat nadřazené složky",
             "PROPERTIES": "Vlastnosti",
-            "TAGS": "Tag",
+            "TAGS": "Tagy",
             "TAGS_LABEL": "Přidat tagy"
         },
         "SEARCH_HEADER": {

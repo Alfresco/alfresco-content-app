@@ -35,7 +35,8 @@ import {
   FavoritesPage,
   TrashPage,
   RepositoryPage,
-  SavedSearchesPage
+  SavedSearchesPage,
+  VersionManagerFlow
 } from '../page-objects';
 import { UploadApi, SharedLinksApi, FavoritesApi, NodesApi, SitesApi } from '../api';
 import { users } from '../base-config';
@@ -64,7 +65,11 @@ interface Api {
   sitesApiAction: SitesApi;
 }
 
-export const test = base.extend<Pages & Api>({
+interface Flows {
+  versionManager: VersionManagerFlow;
+}
+
+export const test = base.extend<Pages & Api & Flows>({
   personalFiles: async ({ page }, use) => {
     await use(new PersonalFilesPage(page));
   },
@@ -123,5 +128,8 @@ export const test = base.extend<Pages & Api>({
   },
   favoriteLibrariesPage: async ({ page }, use) => {
     await use(new FavoritesLibrariesPage(page));
+  },
+  versionManager: async ({ page }, use) => {
+    await use(new VersionManagerFlow(page));
   }
 });
