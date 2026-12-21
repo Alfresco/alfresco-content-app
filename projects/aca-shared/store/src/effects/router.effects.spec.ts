@@ -215,7 +215,9 @@ describe('NodeEffects', () => {
           message: 'APP.MESSAGES.ERRORS.CANNOT_NAVIGATE_LOCATION',
           showAction: true,
           callActionOnIconClick: false
-        }
+        },
+        politeness: 'off',
+        announcementMessage: undefined
       });
     }));
 
