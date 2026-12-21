@@ -24,7 +24,7 @@
 
 import { expect, Locator, PageScreenshotOptions, test } from '@playwright/test';
 
-export const DATE_CELL_SELECTOR = 'adf-date-cell';
+export const DATE_CELL_SELECTOR = '.adf-datatable-body .adf-datatable-cell--date';
 
 export type VisualSnapshotOptions = Pick<PageScreenshotOptions, 'mask' | 'maskColor'>;
 

@@ -61,11 +61,7 @@ export function createVisualRegressionProjects(suiteName: string, testDir: strin
 
 export const VISUAL_REGRESSION_BROWSER = 'chromium';
 
-/**
- * @param stylePath Absolute path to a CSS file applied to every screenshot. It must live in the consuming suite,
- * because non-TS files are not packaged into the built library.
- */
-export function getVisualRegressionConfig(suiteName: string, testDir: string, stylePath: string): PlaywrightTestConfig {
+export function getVisualRegressionConfig(suiteName: string, testDir: string, stylePath?: string): PlaywrightTestConfig {
   const reportPortal = {
     browser: VISUAL_REGRESSION_BROWSER,
     launch: `ACA - ${process.env.GITHUB_WORKFLOW || 'local'} - visual-regression`
@@ -83,7 +79,7 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string, st
         animations: 'disabled',
         caret: 'hide',
         scale: 'css',
-        stylePath
+        ...(stylePath && { stylePath })
       }
     },
     reporter: [['list'], ['html'], ...(process.env.CI ? getReporter(reportPortal) : [])],
