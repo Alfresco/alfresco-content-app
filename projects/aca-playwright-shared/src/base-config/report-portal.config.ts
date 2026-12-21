@@ -70,11 +70,7 @@ export const getReporter = (reportPortalOverrides: ReportPortalOverrides = {}): 
     return [['html']];
   }
 
-  const reporters: ReporterDescription[] = [['github']];
-
-  if (env.REPORT_PORTAL_URL && env.REPORT_PORTAL_TOKEN) {
-    reporters.unshift(['@reportportal/agent-js-playwright', getReportPortalConfig(reportPortalOverrides)]);
-  }
+  const reporters: ReporterDescription[] = [['@reportportal/agent-js-playwright', getReportPortalConfig(reportPortalOverrides)], ['github']];
 
   if (env.E2E_METRICS_FILE) {
     reporters.push([require.resolve('./e2e-metrics.reporter'), { outputFile: env.E2E_METRICS_FILE }]);
