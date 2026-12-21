@@ -58,11 +58,6 @@ export interface LinkOperationResult {
   failed: Error[];
 }
 
-interface MoveCopyDropdownTarget {
-  guid: string;
-  label: string;
-}
-
 @Injectable({
   providedIn: 'root'
 })
@@ -84,13 +79,13 @@ export class NodeActionsService {
   @LazyApi((self: NodeActionsService) => new NodesApi(self.apiService.getInstance()))
   declare nodesApi: NodesApi;
 
-  private readonly moveCopyDropdownTargetList: MoveCopyDropdownTarget[] = [
-    { guid: '-my-', label: 'APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL' },
-    { guid: '-mysites-', label: 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL' },
-    { guid: '-sites-', label: 'APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL' },
-    { guid: '-favoriteSites-', label: 'APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL' },
-    { guid: '-root-', label: 'APP.BROWSE.REPOSITORY_VIEW.TITLE' },
-    { guid: '-favorites-', label: 'APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL' }
+  private readonly moveCopyDropdownTargetList: { guid: string; title: string }[] = [
+    { guid: '-my-', title: 'APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL' },
+    { guid: '-mysites-', title: 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-sites-', title: 'APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-favoriteSites-', title: 'APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-root-', title: 'APP.BROWSE.REPOSITORY_VIEW.TITLE' },
+    { guid: '-favorites-', title: 'APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL' }
   ];
 
   /**
@@ -234,8 +229,8 @@ export class NodeActionsService {
 
     const customDropdown = new SitePaging({
       list: {
-        entries: this.moveCopyDropdownTargetList.map(({ guid, label }) => ({
-          entry: { guid, title: this.translation.instant(label) } as Site
+        entries: this.moveCopyDropdownTargetList.map(({ guid, title }) => ({
+          entry: { guid, title: this.translation.instant(title) } as Site
         }))
       } as SitePagingList
     });
@@ -291,7 +286,7 @@ export class NodeActionsService {
   }
 
   // todo: review this approach once 5.2.3 is out
-  private customizeBreadcrumb(node: Node) {
+  private customizeBreadcrumb(node: Node, site?: Site) {
     if (node?.path?.elements) {
       const elements = node.path.elements;
 
@@ -301,17 +296,17 @@ export class NodeActionsService {
 
           // make sure first item is 'Personal Files'
           if (elements[0]) {
-            elements[0].name = this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
-            elements[0].id = '-my-';
+            elements[0].name = site?.title ?? this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
+            elements[0].id = site?.guid ?? '-my-';
           } else {
-            node.name = this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
+            node.name = site?.title ?? this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
           }
         } else if (elements[1].name === 'Sites') {
-          this.normalizeSitePath(node);
+          this.normalizeSitePath(node, site);
         }
       } else if (elements.length === 1) {
         if (node.name === 'Sites') {
-          node.name = this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
+          node.name = site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
           elements.splice(0, 1);
         }
       }
@@ -326,15 +321,15 @@ export class NodeActionsService {
   }
 
   // todo: review this approach once 5.2.3 is out
-  private normalizeSitePath(node: Node) {
+  private normalizeSitePath(node: Node, site?: Site) {
     const elements = node.path.elements;
 
     // remove 'Company Home'
     elements.splice(0, 1);
 
     // replace first item with 'File Libraries'
-    elements[0].name = this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
-    elements[0].id = '-mysites-';
+    elements[0].name = site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
+    elements[0].id = site?.guid ?? '-mysites-';
 
     if (this.isSiteContainer(node)) {
       // rename 'documentLibrary' entry to the target site display name

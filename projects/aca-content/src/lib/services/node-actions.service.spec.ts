@@ -34,7 +34,7 @@ import {
   NodeAction
 } from '@alfresco/adf-content-services';
 import { LinkOperationResult, NodeActionsService } from './node-actions.service';
-import { Node, NodeChildAssociationEntry, NodeEntry } from '@alfresco/js-api';
+import { Node, NodeChildAssociationEntry, NodeEntry, Site } from '@alfresco/js-api';
 import { AppTestingModule } from '../testing/app-testing.module';
 import { ContentApiService } from '@alfresco/aca-shared';
 
@@ -120,8 +120,12 @@ describe('NodeActionsService', () => {
   });
 
   describe('ContentNodeSelector configuration', () => {
+    type BreadcrumbSite = Pick<Site, 'guid' | 'title'>;
+
     const nodeId = 'some-node-id';
     const siteGuid = 'site-guid';
+    const selectedDestination: BreadcrumbSite = { guid: '-favorites-', title: 'Favorites' };
+    let translationService: TranslationService;
     let openDialogSpy: jasmine.Spy<MatDialog['open']>;
 
     const buildEntry = (overrides: Partial<Node> & { guid?: string } = {}): Node =>
@@ -134,13 +138,29 @@ describe('NodeActionsService', () => {
         ...overrides
       }) as Node;
 
-    const isSelectionValid = (overrides?: Partial<Node> & { guid?: string }): boolean => {
+    const getDialogData = (): ContentNodeSelectorComponentData => {
       service.getContentNodeSelection(NodeAction.CHOOSE, [new TestNode(), { entry: { nodeId: '1234' } }]);
-      const dialogData = openDialogSpy.calls.mostRecent().args[1].data as ContentNodeSelectorComponentData;
-      return dialogData.isSelectionValid(buildEntry(overrides));
+      return openDialogSpy.calls.mostRecent().args[1].data as ContentNodeSelectorComponentData;
     };
 
+    const isSelectionValid = (overrides?: Partial<Node> & { guid?: string }): boolean => getDialogData().isSelectionValid(buildEntry(overrides));
+
+    const transformBreadcrumb = (node: Node, site?: BreadcrumbSite): Node => {
+      const breadcrumbTransform: (breadcrumbNode: Node, breadcrumbSite?: BreadcrumbSite) => Node = getDialogData().breadcrumbTransform;
+      return breadcrumbTransform(node, site);
+    };
+
+    const buildPathNode = (pathNames: string[], overrides: Partial<Node> = {}): Node =>
+      ({
+        name: 'current-folder',
+        path: { elements: pathNames.map((name) => ({ id: `${name}-id`, name })) },
+        ...overrides
+      }) as Node;
+
     beforeEach(() => {
+      translationService = TestBed.inject(TranslationService);
+      spyOn(translationService, 'instant').and.callFake((key: string) => key);
+
       const dialogRef = jasmine.createSpyObj<MatDialogRef<ContentNodeSelectorComponent>>('MatDialogRef', ['afterClosed']);
       dialogRef.afterClosed.and.returnValue(EMPTY);
 
@@ -161,6 +181,97 @@ describe('NodeActionsService', () => {
 
     it('should validate selection if not a Site', () => {
       expect(isSelectionValid({ nodeType: 'cm:folder' })).toBe(true);
+    });
+
+    describe('breadcrumbTransform', () => {
+      const personalTitleKey = 'APP.BROWSE.PERSONAL.TITLE';
+      const librariesTitleKey = 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE';
+      const userHomesPath = ['Company Home', 'User Homes', 'admin'];
+      const sitesPath = ['Company Home', 'Sites', 'my-site', 'documentLibrary'];
+
+      describe('when a node is inside User Homes', () => {
+        it('should use the Personal Files root when no destination is selected', () => {
+          const [root] = transformBreadcrumb(buildPathNode(userHomesPath)).path.elements;
+
+          expect(root.name).toBe(personalTitleKey);
+          expect(root.id).toBe('-my-');
+        });
+
+        it('should use the selected destination as root when a destination is selected', () => {
+          const [root] = transformBreadcrumb(buildPathNode(userHomesPath), selectedDestination).path.elements;
+
+          expect(root.name).toBe(selectedDestination.title);
+          expect(root.id).toBe(selectedDestination.guid);
+        });
+
+        it('should not translate the title of the selected destination again', () => {
+          transformBreadcrumb(buildPathNode(userHomesPath), selectedDestination);
+
+          expect(translationService.instant).not.toHaveBeenCalledWith(selectedDestination.title);
+        });
+
+        it('should rename the node when User Homes is the only remaining path element', () => {
+          const node = transformBreadcrumb(buildPathNode(['Company Home', 'User Homes']), selectedDestination);
+
+          expect(node.name).toBe(selectedDestination.title);
+        });
+      });
+
+      describe('when a node is inside Sites', () => {
+        it('should use the My Libraries root when no destination is selected', () => {
+          const [root] = transformBreadcrumb(buildPathNode(sitesPath)).path.elements;
+
+          expect(root.name).toBe(librariesTitleKey);
+          expect(root.id).toBe('-mysites-');
+        });
+
+        it('should use the selected destination as root when a destination is selected', () => {
+          const [root] = transformBreadcrumb(buildPathNode(sitesPath), selectedDestination).path.elements;
+
+          expect(root.name).toBe(selectedDestination.title);
+          expect(root.id).toBe(selectedDestination.guid);
+        });
+
+        it('should remove the documentLibrary element from the path', () => {
+          const names = transformBreadcrumb(buildPathNode(sitesPath), selectedDestination).path.elements.map(({ name }) => name);
+
+          expect(names).toEqual([selectedDestination.title, 'my-site']);
+        });
+
+        it('should use the site name as node name when the node is a site container', () => {
+          const node = transformBreadcrumb(
+            buildPathNode(['Company Home', 'Sites', 'my-site'], { aspectNames: ['st:siteContainer'] }),
+            selectedDestination
+          );
+
+          expect(node.name).toBe('my-site');
+          expect(node.path.elements.map(({ name }) => name)).toEqual([selectedDestination.title]);
+        });
+      });
+
+      describe('when a node is the Sites root', () => {
+        const sitesRoot = () => buildPathNode(['Company Home'], { name: 'Sites' });
+
+        it('should use the My Libraries title when no destination is selected', () => {
+          const node = transformBreadcrumb(sitesRoot());
+
+          expect(node.name).toBe(librariesTitleKey);
+          expect(node.path.elements).toEqual([]);
+        });
+
+        it('should use the selected destination title when a destination is selected', () => {
+          expect(transformBreadcrumb(sitesRoot(), selectedDestination).name).toBe(selectedDestination.title);
+        });
+      });
+
+      it('should leave a node outside User Homes and Sites unchanged', () => {
+        const node = buildPathNode(['Company Home', 'Data Dictionary']);
+        const pathNames = node.path.elements.map(({ name }) => name);
+
+        const result = transformBreadcrumb(node, selectedDestination);
+
+        expect(result.path.elements.map(({ name }) => name)).toEqual(pathNames);
+      });
     });
 
     describe('site detection by guid', () => {
@@ -481,34 +592,39 @@ describe('NodeActionsService', () => {
       });
     });
 
-    it('should include repository and favorites destinations in custom dropdown', () => {
-      spyOn(service, 'doBatchOperation').and.callThrough();
-      spyOn(service, 'getContentNodeSelection').and.callThrough();
-      spyOn(service, 'getEntryParentId').and.returnValue('parent-id');
+    describe('destination dropdown', () => {
+      const expectedDestinations = [
+        { guid: '-my-', titleKey: 'APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL' },
+        { guid: '-mysites-', titleKey: 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL' },
+        { guid: '-sites-', titleKey: 'APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL' },
+        { guid: '-favoriteSites-', titleKey: 'APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL' },
+        { guid: '-root-', titleKey: 'APP.BROWSE.REPOSITORY_VIEW.TITLE' },
+        { guid: '-favorites-', titleKey: 'APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL' }
+      ];
+      let dialogData: ContentNodeSelectorComponentData;
 
-      let dialogData = null;
-      spyOn(dialog, 'open').and.callFake((_contentNodeSelectorComponent: any, data: any) => {
-        dialogData = data;
-        return { componentInstance: {}, afterClosed: of } as unknown as MatDialogRef<any>;
+      beforeEach(() => {
+        spyOn(service, 'getEntryParentId').and.returnValue('parent-id');
+        const dialogRef = jasmine.createSpyObj<MatDialogRef<ContentNodeSelectorComponent>>('MatDialogRef', ['afterClosed']);
+        dialogRef.afterClosed.and.returnValue(EMPTY);
+        const openDialogSpy = spyOn(dialog, 'open').and.returnValue(dialogRef);
+
+        service.copyNodes([fileToCopy]);
+
+        dialogData = openDialogSpy.calls.mostRecent().args[1].data as ContentNodeSelectorComponentData;
       });
 
-      service.copyNodes([fileToCopy]);
+      it('should list all the destinations in the expected order', () => {
+        const destinationIds = dialogData.dropdownSiteList.list.entries.map(({ entry }) => entry.guid);
 
-      expect(dialogData).toBeDefined();
-      expect(dialogData.data.dropdownSiteList.list.entries.length).toBe(6);
+        expect(destinationIds).toEqual(expectedDestinations.map(({ guid }) => guid));
+      });
 
-      const entries = dialogData.data.dropdownSiteList.list.entries;
-      expect(entries[0].entry.guid).toBe('-my-');
-      expect(entries[1].entry.guid).toBe('-mysites-');
-      expect(entries[2].entry.guid).toBe('-sites-');
-      expect(entries[3].entry.guid).toBe('-favoriteSites-');
-      expect(entries[4].entry.guid).toBe('-root-');
-      expect(entries[5].entry.guid).toBe('-favorites-');
+      it('should show translated titles for all the destinations', () => {
+        const titles = dialogData.dropdownSiteList.list.entries.map(({ entry }) => entry.title);
 
-      expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL');
-      expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL');
-      expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.REPOSITORY_VIEW.TITLE');
-      expect(translationService.instant).toHaveBeenCalledWith('APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL');
+        expect(titles).toEqual(expectedDestinations.map(({ titleKey }) => titleKey));
+      });
     });
   });
 
