@@ -286,38 +286,48 @@ export class NodeActionsService {
   }
 
   // todo: review this approach once 5.2.3 is out
-  private customizeBreadcrumb(node: Node, site?: Site) {
-    if (node?.path?.elements) {
-      const elements = node.path.elements;
+  private customizeBreadcrumb(node: Node, site?: Site): Node {
+    if (!node?.path?.elements) {
+      return node === null && this.isSitesDestinationAvailable ? this.buildSitesRootNode(site) : node;
+    }
 
-      if (elements.length > 1) {
-        if (elements[1].name === 'User Homes') {
-          elements.splice(0, 2);
+    const elements = node.path.elements;
 
-          // make sure first item is 'Personal Files'
-          if (elements[0]) {
-            elements[0].name = site?.title ?? this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
-            elements[0].id = site?.guid ?? '-my-';
-          } else {
-            node.name = site?.title ?? this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
-          }
-        } else if (elements[1].name === 'Sites') {
-          this.normalizeSitePath(node, site);
-        }
-      } else if (elements.length === 1) {
-        if (node.name === 'Sites') {
-          node.name = site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
-          elements.splice(0, 1);
-        }
+    if (elements.length > 1) {
+      if (elements[1].name === 'User Homes') {
+        this.normalizeUserHomesPath(node, site);
+      } else if (elements[1].name === 'Sites') {
+        this.normalizeSitePath(node, site);
       }
-    } else if (node === null && this.isSitesDestinationAvailable) {
-      node = {
-        name: site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE'),
-        path: { elements: [] }
-      } as any;
+    } else if (elements.length === 1 && node.name === 'Sites') {
+      node.name = site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
+      elements.splice(0, 1);
     }
 
     return node;
+  }
+
+  private buildSitesRootNode(site?: Site): Node {
+    return {
+      name: site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE'),
+      path: { elements: [] }
+    } as Node;
+  }
+
+  private normalizeUserHomesPath(node: Node, site?: Site) {
+    const elements = node.path.elements;
+
+    // remove 'Company Home' and 'User Homes'
+    elements.splice(0, 2);
+
+    // make sure first item is 'Personal Files'
+    const title = site?.title ?? this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
+    if (elements[0]) {
+      elements[0].name = title;
+      elements[0].id = site?.guid ?? '-my-';
+    } else {
+      node.name = title;
+    }
   }
 
   // todo: review this approach once 5.2.3 is out
