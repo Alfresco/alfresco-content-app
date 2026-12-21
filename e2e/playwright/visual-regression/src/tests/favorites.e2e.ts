@@ -35,7 +35,7 @@ import {
   Utils
 } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
-import { expectEmptyList, expectRowsSortedByName } from '../helpers/data-table';
+import { expectEmptyList, sortRowsByName } from '../helpers/data-table';
 import { ensureLibraryIsFavorite } from '../helpers/library';
 
 const FAVORITE_FOLDER_NAME = 'vr-favorite-folder';
@@ -43,7 +43,7 @@ const FAVORITE_FILE_NAME = 'vr-favorite-file.txt';
 const FAVORITE_LIBRARY_TITLE = 'vr-favorite-library';
 
 test.describe('Visual Regression - Favorites', () => {
-  test.describe('favorites with items', () => {
+  test.describe('files and folders with items', () => {
     const username = `user-xat-vr-favorites-items-${Utils.random()}`;
 
     let nodesApi: NodesApi;
@@ -70,15 +70,14 @@ test.describe('Visual Regression - Favorites', () => {
     test('[XAT-21095] Favorites list - with items', async ({ favoritePage }) => {
       await favoritePage.navigate();
       await favoritePage.dataTable.spinnerWaitForReload();
-      await Utils.reloadPageIfRowNotVisible(favoritePage, FAVORITE_FILE_NAME);
-      await expectRowsSortedByName(favoritePage.dataTable, [FAVORITE_FOLDER_NAME, FAVORITE_FILE_NAME]);
+      await sortRowsByName(favoritePage.dataTable, [FAVORITE_FOLDER_NAME, FAVORITE_FILE_NAME]);
 
       const dataTable = favoritePage.dataTable.getRoot();
       await expectVisualMatch(dataTable, 'XAT-21095-favorites-list-with-items.png', { mask: [dataTable.locator(DATE_CELL_SELECTOR)] });
     });
   });
 
-  test.describe('favorites empty', () => {
+  test.describe('files and folders empty', () => {
     const username = `user-xat-vr-favorites-empty-${Utils.random()}`;
 
     registerVisualRegressionUser(username);
@@ -92,7 +91,7 @@ test.describe('Visual Regression - Favorites', () => {
     });
   });
 
-  test.describe('favorite libraries with items', () => {
+  test.describe('libraries with items', () => {
     const username = `user-xat-vr-fav-libs-items-${Utils.random()}`;
     const siteId = `vr-fav-lib-${Utils.random()}`;
 
@@ -123,7 +122,7 @@ test.describe('Visual Regression - Favorites', () => {
     });
   });
 
-  test.describe('favorite libraries empty', () => {
+  test.describe('libraries empty', () => {
     const username = `user-xat-vr-fav-libs-empty-${Utils.random()}`;
 
     registerVisualRegressionUser(username);

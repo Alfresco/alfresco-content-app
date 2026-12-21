@@ -24,7 +24,7 @@
 
 import { DATE_CELL_SELECTOR, expectVisualMatch, NodesApi, SearchApi, test, TrashcanApi, Utils } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
-import { expectEmptyList, expectRowsSortedByName } from '../helpers/data-table';
+import { expectEmptyList, sortRowsByName } from '../helpers/data-table';
 
 const RECENT_FILE_PREFIX = 'vr-recent-file';
 const RECENT_FILE_NAMES = [`${RECENT_FILE_PREFIX}-a.txt`, `${RECENT_FILE_PREFIX}-b.txt`];
@@ -55,8 +55,7 @@ test.describe('Visual Regression - Recent Files', () => {
     test('[XAT-21093] Recent files list - with items', async ({ recentFilesPage }) => {
       await recentFilesPage.navigate();
       await recentFilesPage.dataTable.spinnerWaitForReload();
-      await Utils.reloadPageIfRowNotVisible(recentFilesPage, RECENT_FILE_NAMES[0]);
-      await expectRowsSortedByName(recentFilesPage.dataTable, RECENT_FILE_NAMES);
+      await sortRowsByName(recentFilesPage.dataTable, RECENT_FILE_NAMES);
 
       const dataTable = recentFilesPage.dataTable.getRoot();
       await expectVisualMatch(dataTable, 'XAT-21093-recent-files-list-with-items.png', { mask: [dataTable.locator(DATE_CELL_SELECTOR)] });

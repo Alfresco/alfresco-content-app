@@ -22,9 +22,10 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { expect } from '@playwright/test';
 import { DATE_CELL_SELECTOR, expectVisualMatch, NodesApi, SharedLinksApi, test, TrashcanApi, Utils } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
-import { expectEmptyList, expectRowsSortedByName } from '../helpers/data-table';
+import { expectEmptyList, sortRowsByName } from '../helpers/data-table';
 
 const SHARED_FILE_NAMES = ['vr-shared-file-a.txt', 'vr-shared-file-b.txt'];
 
@@ -43,7 +44,8 @@ test.describe('Visual Regression - Shared Files', () => {
       const sharedLinksApi = await SharedLinksApi.initialize(username, username);
 
       const fileIds = (await nodesApi.createFiles(SHARED_FILE_NAMES)).list.entries.map(({ entry }) => entry.id);
-      await sharedLinksApi.shareFilesByIds(fileIds);
+      const sharedLinks = await sharedLinksApi.shareFilesByIds(fileIds);
+      expect(sharedLinks, 'all files should be shared').toHaveLength(fileIds.length);
       await sharedLinksApi.waitForFilesToBeShared(fileIds);
     });
 
@@ -54,8 +56,7 @@ test.describe('Visual Regression - Shared Files', () => {
     test('[XAT-21099] Shared files list - with items', async ({ sharedPage }) => {
       await sharedPage.navigate();
       await sharedPage.dataTable.spinnerWaitForReload();
-      await Utils.reloadPageIfRowNotVisible(sharedPage, SHARED_FILE_NAMES[0]);
-      await expectRowsSortedByName(sharedPage.dataTable, SHARED_FILE_NAMES);
+      await sortRowsByName(sharedPage.dataTable, SHARED_FILE_NAMES);
 
       const dataTable = sharedPage.dataTable.getRoot();
       await expectVisualMatch(dataTable, 'XAT-21099-shared-files-list-with-items.png', { mask: [dataTable.locator(DATE_CELL_SELECTOR)] });

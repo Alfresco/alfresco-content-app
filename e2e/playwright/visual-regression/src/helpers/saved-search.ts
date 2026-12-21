@@ -25,11 +25,11 @@
 import { expect } from '@playwright/test';
 import { SearchPage, timeouts } from '@alfresco/aca-playwright-shared';
 
-export const VISUAL_REGRESSION_SEARCH_TERM = 'visual';
+const SEARCH_TERM = 'visual';
 export const VISUAL_REGRESSION_SAVED_SEARCH_NAME = 'VR saved search';
 
 export async function openSaveSearchDialog(searchPage: SearchPage): Promise<void> {
-  await searchPage.searchWithin(VISUAL_REGRESSION_SEARCH_TERM, 'filesAndFolders');
+  await searchPage.searchWithin(SEARCH_TERM, 'filesAndFolders');
   await searchPage.dataTable.spinnerWaitForReload();
 
   const { saveSearchButton } = searchPage.searchFilters;

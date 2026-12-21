@@ -27,7 +27,7 @@ import { DataTableComponent, test, timeouts } from '@alfresco/aca-playwright-sha
 
 const NAME_COLUMN = 'Name';
 
-export async function expectRowsSortedByName(dataTable: DataTableComponent, expectedNames: string[]): Promise<void> {
+export async function sortRowsByName(dataTable: DataTableComponent, expectedNames: string[]): Promise<void> {
   await test.step(
     'Sort rows by name',
     async () => {

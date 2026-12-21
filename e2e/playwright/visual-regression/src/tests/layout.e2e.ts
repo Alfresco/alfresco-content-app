@@ -32,11 +32,6 @@ test.describe('Visual Regression - Layout', () => {
 
   registerVisualRegressionUser(username);
 
-  test.beforeEach(async ({ personalFiles }) => {
-    await personalFiles.navigate();
-    await personalFiles.dataTable.spinnerWaitForReload();
-  });
-
   test('[XAT-21084] Left sidebar - with saved search', async ({ personalFiles, searchPage }) => {
     await createSavedSearch(searchPage, VISUAL_REGRESSION_SAVED_SEARCH_NAME);
     await personalFiles.navigate();
@@ -52,6 +47,9 @@ test.describe('Visual Regression - Layout', () => {
   });
 
   test('[XAT-21083] Page header - no selection', async ({ personalFiles }) => {
+    await personalFiles.navigate();
+    await personalFiles.dataTable.spinnerWaitForReload();
+
     await expectVisualMatch(personalFiles.pageLayoutHeader.getRoot(), 'XAT-21083-page-header-no-selection.png');
   });
 });

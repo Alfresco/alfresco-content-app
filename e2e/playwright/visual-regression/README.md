@@ -68,7 +68,7 @@ After a failed local run, the standard Playwright HTML reporter opens the report
 - Use a separate user (`registerVisualRegressionUser`) for each data state, for example `with items` and `empty`, so tests never see each other's data.
 - Use deterministic data: fixed names for anything visible in the screenshot, random values only for hidden ids. Otherwise, mask them
   (for example `DATE_CELL_SELECTOR`).
-- For lists, call `expectRowsSortedByName(dataTable, names)` (`src/helpers/data-table.ts`) before the snapshot. It sorts by name and checks the
+- For lists, call `sortRowsByName(dataTable, names)` (`src/helpers/data-table.ts`) before the snapshot. It sorts by name and checks the
   exact row order. ADF lists folders before files, so pass folders first.
 - Wait for the UI to be stable (data loaded, menus open) before taking the screenshot.
 

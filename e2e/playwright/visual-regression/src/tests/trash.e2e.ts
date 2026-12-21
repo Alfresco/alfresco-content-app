@@ -24,7 +24,7 @@
 
 import { DATE_CELL_SELECTOR, expectVisualMatch, NodesApi, test, TrashcanApi, Utils } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
-import { expectEmptyList, expectRowsSortedByName } from '../helpers/data-table';
+import { expectEmptyList, sortRowsByName } from '../helpers/data-table';
 
 const TRASH_FOLDER_NAME = 'vr-trash-folder';
 const TRASH_FILE_NAME = 'vr-trash-file.txt';
@@ -49,14 +49,13 @@ test.describe('Visual Regression - Trash', () => {
     });
 
     test.afterAll(async () => {
-      await Utils.deleteNodesSitesEmptyTrashcan(undefined, trashcanApi, 'afterAll failed');
+      await trashcanApi?.emptyTrashcan();
     });
 
     test('[XAT-21101] Trash list - with items', async ({ trashPage }) => {
       await trashPage.navigate();
       await trashPage.dataTable.spinnerWaitForReload();
-      await Utils.reloadPageIfRowNotVisible(trashPage, TRASH_FILE_NAME);
-      await expectRowsSortedByName(trashPage.dataTable, [TRASH_FOLDER_NAME, TRASH_FILE_NAME]);
+      await sortRowsByName(trashPage.dataTable, [TRASH_FOLDER_NAME, TRASH_FILE_NAME]);
 
       const dataTable = trashPage.dataTable.getRoot();
       await expectVisualMatch(dataTable, 'XAT-21101-trash-list-with-items.png', { mask: [dataTable.locator(DATE_CELL_SELECTOR)] });
