@@ -121,6 +121,7 @@ describe('NodeActionsService', () => {
 
   describe('ContentNodeSelector configuration', () => {
     type BreadcrumbSite = Pick<Site, 'guid' | 'title'>;
+    type BreadcrumbTransform = (node: Node | null, site?: BreadcrumbSite) => Node;
 
     const nodeId = 'some-node-id';
     const siteGuid = 'site-guid';
@@ -145,10 +146,9 @@ describe('NodeActionsService', () => {
 
     const isSelectionValid = (overrides?: Partial<Node> & { guid?: string }): boolean => getDialogData().isSelectionValid(buildEntry(overrides));
 
-    const transformBreadcrumb = (node: Node, site?: BreadcrumbSite): Node => {
-      const breadcrumbTransform: (breadcrumbNode: Node, breadcrumbSite?: BreadcrumbSite) => Node = getDialogData().breadcrumbTransform;
-      return breadcrumbTransform(node, site);
-    };
+    const getBreadcrumbTransform = (dialogData: ContentNodeSelectorComponentData): BreadcrumbTransform => dialogData.breadcrumbTransform;
+
+    const transformBreadcrumb = (node: Node | null, site?: BreadcrumbSite): Node => getBreadcrumbTransform(getDialogData())(node, site);
 
     const buildPathNode = (pathNames: string[], overrides: Partial<Node> = {}): Node =>
       ({
@@ -261,6 +261,29 @@ describe('NodeActionsService', () => {
 
         it('should use the selected destination title when a destination is selected', () => {
           expect(transformBreadcrumb(sitesRoot(), selectedDestination).name).toBe(selectedDestination.title);
+        });
+      });
+
+      describe('when there is no node', () => {
+        const openSitesDestination = (): BreadcrumbTransform => {
+          const dialogData = getDialogData();
+          dialogData.rowFilter({ node: { entry: buildEntry({ guid: siteGuid }) } });
+          return getBreadcrumbTransform(dialogData);
+        };
+
+        it('should use the selected destination title when a sites destination is available', () => {
+          const node = openSitesDestination()(null, selectedDestination);
+
+          expect(node.name).toBe(selectedDestination.title);
+          expect(node.path.elements).toEqual([]);
+        });
+
+        it('should use the My Libraries title when a sites destination is available and no destination is selected', () => {
+          expect(openSitesDestination()(null).name).toBe(librariesTitleKey);
+        });
+
+        it('should return null when a sites destination is not available', () => {
+          expect(transformBreadcrumb(null, selectedDestination)).toBeNull();
         });
       });
 

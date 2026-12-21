@@ -312,7 +312,7 @@ export class NodeActionsService {
       }
     } else if (node === null && this.isSitesDestinationAvailable) {
       node = {
-        name: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE'),
+        name: site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE'),
         path: { elements: [] }
       } as any;
     }
