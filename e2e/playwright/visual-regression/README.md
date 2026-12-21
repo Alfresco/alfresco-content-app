@@ -58,10 +58,18 @@ After a failed local run, the standard Playwright HTML reporter opens the report
 
 ## Writing a test
 
-- Use `expectVisualMatch(locator, 'XAT-<id>-<name>.png')` from `@alfresco/aca-playwright-shared`. It takes a `Locator`, so capture
-  only the component under test, for example `expectVisualMatch(personalFiles.sidenav.getRoot(), 'XAT-21084-sidebar.png')`.
+- Use `expectVisualMatch(locator, 'XAT-<id>-<component>-<state>.png')` from `@alfresco/aca-playwright-shared`. It takes a `Locator`, so capture
+  only the component under test, for example `expectVisualMatch(personalFiles.sidenav.getRoot(), 'XAT-21084-sidebar-with-saved-search.png')`.
+  It runs as a boxed `test.step` (`Visual match: <png>`), so failures point to the calling test line.
+- Name tests `[XAT-<id>] <Component> - <state>`, for example `[XAT-21088] Context menu - opened on a library row`.
+- Overlays that must never be captured (snackbars) are hidden by `visual-regression.css`, applied to every screenshot via
+  `expect.toHaveScreenshot.stylePath`. Add new global hide rules there, not in tests.
 - Each spec runs in one worker (`fullyParallel: false`), so `beforeAll` data is created once per spec.
-- Use deterministic data: no timestamps or random names in the visible area. Otherwise, mask them.
+- Use a separate user (`registerVisualRegressionUser`) for each data state, for example `with items` and `empty`, so tests never see each other's data.
+- Use deterministic data: fixed names for anything visible in the screenshot, random values only for hidden ids. Otherwise, mask them
+  (for example `DATE_CELL_SELECTOR`).
+- For lists, call `expectRowsSortedByName(dataTable, names)` (`src/helpers/data-table.ts`) before the snapshot. It sorts by name and checks the
+  exact row order. ADF lists folders before files, so pass folders first.
 - Wait for the UI to be stable (data loaded, menus open) before taking the screenshot.
 
 ## CI

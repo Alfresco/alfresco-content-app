@@ -23,48 +23,29 @@
  */
 
 import { expect } from '@playwright/test';
-import { expectVisualMatch, SearchPage, test, timeouts, Utils } from '@alfresco/aca-playwright-shared';
+import { expectVisualMatch, test, timeouts, Utils } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
+import { createSavedSearch, openSaveSearchDialog, VISUAL_REGRESSION_SAVED_SEARCH_NAME } from '../helpers/saved-search';
 
-const SEARCH_TERM = 'visual';
-
-async function openSaveSearchDialog(searchPage: SearchPage): Promise<void> {
-  await searchPage.searchWithin(SEARCH_TERM, 'filesAndFolders');
-  await searchPage.dataTable.spinnerWaitForReload();
-
-  const { saveSearchButton } = searchPage.searchFilters;
-  await expect(saveSearchButton, 'save search should be enabled').toBeEnabled({ timeout: timeouts.large });
-  await saveSearchButton.click();
-  await expect(searchPage.saveSearchDialog.getRoot(), 'save search dialog should open').toBeVisible();
-}
-
-async function createSavedSearch(searchPage: SearchPage, name: string): Promise<void> {
-  await openSaveSearchDialog(searchPage);
-  await searchPage.saveSearchDialog.saveSearch(name);
-  await expect(searchPage.saveSearchDialog.getRoot(), 'save search dialog should close after saving').toBeHidden();
-  await expect(searchPage.snackBar.message, 'save confirmation should be shown').toBeVisible();
-}
-
-test.describe('Visual regression - search', () => {
+test.describe('Visual Regression - Search', () => {
   const username = `user-xat-vr-search-${Utils.random()}`;
 
   registerVisualRegressionUser(username);
 
-  test('[XAT-21086] Save search dialog matches the baseline', async ({ searchPage }) => {
+  test('[XAT-21086] Save search dialog - opened', async ({ searchPage }) => {
     await openSaveSearchDialog(searchPage);
 
-    await expectVisualMatch(searchPage.saveSearchDialog.getRoot(), 'XAT-21086-save-search-dialog.png');
+    await expectVisualMatch(searchPage.saveSearchDialog.getRoot(), 'XAT-21086-save-search-dialog-opened.png');
   });
 
-  test('[XAT-21089] Manage saved searches list matches the baseline', async ({ searchPage, savedSearchesPage }) => {
-    const savedSearchName = 'VR saved search';
-    await createSavedSearch(searchPage, savedSearchName);
+  test('[XAT-21089] Saved searches list - one saved search', async ({ searchPage, savedSearchesPage }) => {
+    await createSavedSearch(searchPage, VISUAL_REGRESSION_SAVED_SEARCH_NAME);
     await savedSearchesPage.navigate();
 
     const list = savedSearchesPage.savedSearchesList;
-    await expect(list.getRowByName(savedSearchName), 'saved search should be listed').toBeVisible({ timeout: timeouts.large });
+    await expect(list.getRowByName(VISUAL_REGRESSION_SAVED_SEARCH_NAME), 'saved search should be listed').toBeVisible({ timeout: timeouts.large });
     await expect(list.getRowLocator, 'only the saved search of this test should be listed').toHaveCount(1);
 
-    await expectVisualMatch(list.getRoot(), 'XAT-21089-manage-saved-searches.png');
+    await expectVisualMatch(list.getRoot(), 'XAT-21089-saved-searches-list-one-item.png');
   });
 });

@@ -22,11 +22,9 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import { expect, Locator, PageScreenshotOptions } from '@playwright/test';
+import { expect, Locator, PageScreenshotOptions, test } from '@playwright/test';
 
 export const DATE_CELL_SELECTOR = 'adf-date-cell';
-
-const HIDE_TRANSIENT_OVERLAYS_STYLE = '.cdk-overlay-pane:has(adf-snackbar-content) { visibility: hidden !important; }';
 
 export type VisualSnapshotOptions = Pick<PageScreenshotOptions, 'mask' | 'maskColor'>;
 
@@ -40,10 +38,15 @@ async function waitForImagesLoaded(target: Locator): Promise<void> {
 }
 
 export async function expectVisualMatch(target: Locator, snapshotName: string, options: VisualSnapshotOptions = {}): Promise<void> {
-  await expect(target, `"${snapshotName}" target should be visible`).toBeVisible();
-  await target.page().mouse.move(0, 0);
-  await target.page().evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  await target.page().addStyleTag({ content: HIDE_TRANSIENT_OVERLAYS_STYLE });
-  await waitForImagesLoaded(target);
-  await expect.soft(target).toHaveScreenshot(snapshotName, options);
+  await test.step(
+    `Visual match: ${snapshotName}`,
+    async () => {
+      await expect(target, `"${snapshotName}" target should be visible`).toBeVisible();
+      await target.page().mouse.move(0, 0);
+      await target.page().evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await waitForImagesLoaded(target);
+      await expect.soft(target).toHaveScreenshot(snapshotName, options);
+    },
+    { box: true }
+  );
 }

@@ -23,6 +23,7 @@
  */
 
 import { devices, PlaywrightTestConfig } from '@playwright/test';
+import * as path from 'node:path';
 import { getGlobalConfig } from './playwright.config';
 import { getReporter } from './report-portal.config';
 
@@ -78,7 +79,8 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
         maxDiffPixelRatio: 0.001,
         animations: 'disabled',
         caret: 'hide',
-        scale: 'css'
+        scale: 'css',
+        stylePath: path.join(__dirname, 'visual-regression.css')
       }
     },
     reporter: [['list'], ['html'], ...(process.env.CI ? getReporter(reportPortal) : [])],
