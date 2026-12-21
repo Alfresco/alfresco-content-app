@@ -66,6 +66,16 @@ jobs:
           until curl -sf "$PLAYWRIGHT_E2E_HOST" > /dev/null; do printf "."; sleep 1; done
           printf "\nApplication is ready.\n"
 
+      - name: Check Report Portal availability
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$REPORT_PORTAL_URL" || echo 000)
+          if [ "$status" = "000" ] || [ "$status" -ge 500 ]; then
+            echo "::warning::Report Portal is unavailable (HTTP $status); results are only in the visual-regression-results artifact."
+            echo "REPORT_PORTAL_URL=" >> "$GITHUB_ENV"
+          else
+            echo "Report Portal is available (HTTP $status)."
+          fi
+
       - name: Run visual regression (browser in Playwright Docker image)
         run: pnpm e2e:vr
 

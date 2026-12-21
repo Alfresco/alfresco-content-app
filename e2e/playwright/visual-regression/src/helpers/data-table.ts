@@ -27,14 +27,6 @@ import { DataTableComponent, test, timeouts } from '@alfresco/aca-playwright-sha
 
 const NAME_COLUMN = 'Name';
 
-/**
- * Sorts the list by name and checks the exact row order, so the snapshot does not depend on
- * the default date sorting (items created in the same second can swap places).
- * ADF lists folders before files when sorting by name, so pass folders first, each group in A-Z order.
- *
- * @param dataTable data table to sort and verify
- * @param expectedNames names of all rows, in the order they are displayed
- */
 export async function expectRowsSortedByName(dataTable: DataTableComponent, expectedNames: string[]): Promise<void> {
   await test.step(
     'Sort rows by name',

@@ -62,7 +62,7 @@ After a failed local run, the standard Playwright HTML reporter opens the report
   only the component under test, for example `expectVisualMatch(personalFiles.sidenav.getRoot(), 'XAT-21084-sidebar-with-saved-search.png')`.
   It runs as a boxed `test.step` (`Visual match: <png>`), so failures point to the calling test line.
 - Name tests `[XAT-<id>] <Component> - <state>`, for example `[XAT-21088] Context menu - opened on a library row`.
-- Overlays that must never be captured (snackbars) are hidden by `visual-regression.css`, applied to every screenshot via
+- Overlays that must never be captured (snackbars) are hidden by `visual-regression.css` in this folder, applied to every screenshot via
   `expect.toHaveScreenshot.stylePath`. Add new global hide rules there, not in tests.
 - Each spec runs in one worker (`fullyParallel: false`), so `beforeAll` data is created once per spec.
 - Use a separate user (`registerVisualRegressionUser`) for each data state, for example `with items` and `empty`, so tests never see each other's data.

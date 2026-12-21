@@ -23,7 +23,6 @@
  */
 
 import { devices, PlaywrightTestConfig } from '@playwright/test';
-import * as path from 'node:path';
 import { getGlobalConfig } from './playwright.config';
 import { getReporter } from './report-portal.config';
 
@@ -62,7 +61,11 @@ export function createVisualRegressionProjects(suiteName: string, testDir: strin
 
 export const VISUAL_REGRESSION_BROWSER = 'chromium';
 
-export function getVisualRegressionConfig(suiteName: string, testDir: string): PlaywrightTestConfig {
+/**
+ * @param stylePath Absolute path to a CSS file applied to every screenshot. It must live in the consuming suite,
+ * because non-TS files are not packaged into the built library.
+ */
+export function getVisualRegressionConfig(suiteName: string, testDir: string, stylePath: string): PlaywrightTestConfig {
   const reportPortal = {
     browser: VISUAL_REGRESSION_BROWSER,
     launch: `ACA - ${process.env.GITHUB_WORKFLOW || 'local'} - visual-regression`
@@ -80,7 +83,7 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
         animations: 'disabled',
         caret: 'hide',
         scale: 'css',
-        stylePath: path.join(__dirname, 'visual-regression.css')
+        stylePath
       }
     },
     reporter: [['list'], ['html'], ...(process.env.CI ? getReporter(reportPortal) : [])],
