@@ -68,7 +68,7 @@ test.describe('Visual Regression - Folder rules', () => {
       await page.setViewportSize(RULE_DETAILS_VIEWPORT);
       await nodesPage.navigate({ remoteUrl: `#/nodes/${folderId}/rules` });
       await nodesPage.manageRules.getGroupsList(RULE_NAME).click();
-      await expect(nodesPage.manageRules.ruleDescription, 'rule description should be loaded').toContainText(RULE_DESCRIPTION, {
+      await expect(nodesPage.manageRules.ruleDescription, 'rule description should be loaded').toHaveText(RULE_DESCRIPTION, {
         timeout: timeouts.large
       });
       await expect(nodesPage.manageRules.ruleActions, 'rule action should be loaded').toHaveCount(1);
