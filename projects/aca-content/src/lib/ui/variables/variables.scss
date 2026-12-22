@@ -22,6 +22,7 @@ $adf-upload-dragging-level1-border: none;
 $grey-background: rgba(33, 33, 33, 0.12);
 $grey-text-background: rgba(33, 33, 33, 0.05);
 $grey-hover-background: rgba(33, 33, 33, 0.24);
+$grey-outline-color: #6b7280;
 $blue-save-button-background: #1f74db;
 $blue-checkbox-background: rgb(10, 96, 206);
 $blue-active-table-row: rgb(10, 96, 206, 0.24);
@@ -74,9 +75,9 @@ $defaults: (
   --theme-dialog-background-color: white,
   --theme-header-text-color: rgba(0, 0, 0, 0.87),
   --new-button-font-size: 0.9rem,
-  --theme-grey-text-background-color: $grey-text-background,
   --theme-grey-background-color: $grey-background,
   --theme-grey-hover-background-color: $grey-hover-background,
+  --theme-grey-outline-color: $grey-outline-color,
   --theme-blue-button-color: $blue-save-button-background,
   --theme-info-snackbar-background: $info-snackbar-background,
   --theme-warning-snackbar-background: $warning-snackbar-background,
