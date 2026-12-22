@@ -57,14 +57,14 @@ test.describe('Visual Regression - Folder rules', () => {
       await nodesApi?.deleteNodes([folderId], true);
     });
 
-    test('[XAT-TBD7] Folder rules list - with items', async ({ nodesPage }) => {
+    test('[XAT-21109] Folder rules list - with items', async ({ nodesPage }) => {
       await nodesPage.navigate({ remoteUrl: `#/nodes/${folderId}/rules` });
       await nodesPage.manageRules.checkIfRuleIsOnTheList(RULE_NAME);
 
-      await expectVisualMatch(nodesPage.manageRules.getChild('aca-rule-list'), 'XAT-TBD7-folder-rules-list-with-items.png');
+      await expectVisualMatch(nodesPage.manageRules.getChild('aca-rule-list'), 'XAT-21109-folder-rules-list-with-items.png');
     });
 
-    test('[XAT-TBD8] Folder rules - rule details', async ({ nodesPage, page }) => {
+    test('[XAT-21110] Folder rules - rule details', async ({ nodesPage, page }) => {
       await page.setViewportSize(RULE_DETAILS_VIEWPORT);
       await nodesPage.navigate({ remoteUrl: `#/nodes/${folderId}/rules` });
       await nodesPage.manageRules.getGroupsList(RULE_NAME).click();
@@ -80,7 +80,7 @@ test.describe('Visual Regression - Folder rules', () => {
         })
         .toBe(true);
 
-      await expectVisualMatch(ruleDetails, 'XAT-TBD8-folder-rules-rule-details.png');
+      await expectVisualMatch(ruleDetails, 'XAT-21110-folder-rules-rule-details.png');
     });
   });
 
@@ -101,11 +101,11 @@ test.describe('Visual Regression - Folder rules', () => {
       await nodesApi?.deleteNodes([folderId], true);
     });
 
-    test('[XAT-TBD9] Folder rules - empty', async ({ nodesPage }) => {
+    test('[XAT-21111] Folder rules - empty', async ({ nodesPage }) => {
       await nodesPage.navigate({ remoteUrl: `#/nodes/${folderId}/rules` });
       await expect(nodesPage.manageRules.rulesEmptyList, 'empty rules state should be visible').toBeVisible({ timeout: timeouts.large });
 
-      await expectVisualMatch(nodesPage.manageRules.getRoot(), 'XAT-TBD9-folder-rules-empty.png');
+      await expectVisualMatch(nodesPage.manageRules.getRoot(), 'XAT-21111-folder-rules-empty.png');
     });
   });
 });

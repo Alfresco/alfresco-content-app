@@ -33,7 +33,7 @@ test.describe('Visual Regression - About and error pages', () => {
 
   registerVisualRegressionUser(username);
 
-  test('[XAT-TBD10] About page - collapsed panels', async ({ personalFiles, page }) => {
+  test('[XAT-21112] About page - collapsed panels', async ({ personalFiles, page }) => {
     await personalFiles.navigate({ remoteUrl: '#/about' });
 
     const aboutPage = page.locator('app-about-page');
@@ -41,24 +41,24 @@ test.describe('Visual Regression - About and error pages', () => {
     await expect(panelHeaders.first(), 'about panels should be loaded').toBeVisible({ timeout: timeouts.large });
     await expect(aboutPage.locator('mat-expansion-panel-header[aria-expanded="true"]'), 'all about panels should be collapsed').toHaveCount(0);
 
-    await expectVisualMatch(aboutPage, 'XAT-TBD10-about-page-collapsed-panels.png');
+    await expectVisualMatch(aboutPage, 'XAT-21112-about-page-collapsed-panels.png');
   });
 
-  test('[XAT-TBD11] Error page - unknown route', async ({ personalFiles, page }) => {
+  test('[XAT-21113] Error page - unknown route', async ({ personalFiles, page }) => {
     await personalFiles.navigate({ remoteUrl: '#/vr-unknown-route' });
 
     const genericError = page.locator('aca-generic-error');
     await expect(genericError, 'generic error should be visible').toBeVisible({ timeout: timeouts.large });
 
-    await expectVisualMatch(genericError, 'XAT-TBD11-error-page-unknown-route.png');
+    await expectVisualMatch(genericError, 'XAT-21113-error-page-unknown-route.png');
   });
 
-  test('[XAT-TBD12] Error page - missing library', async ({ personalFiles, page }) => {
+  test('[XAT-21114] Error page - missing library', async ({ personalFiles, page }) => {
     await personalFiles.navigate({ remoteUrl: `#/libraries/${MISSING_LIBRARY_ID}` });
 
     const genericError = page.locator('aca-generic-error');
     await expect(genericError, 'library not found error should be visible').toBeVisible({ timeout: timeouts.large });
 
-    await expectVisualMatch(genericError, 'XAT-TBD12-error-page-missing-library.png');
+    await expectVisualMatch(genericError, 'XAT-21114-error-page-missing-library.png');
   });
 });

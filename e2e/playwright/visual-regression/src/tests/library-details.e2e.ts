@@ -56,16 +56,16 @@ test.describe('Visual Regression - Library details', () => {
       await sitesApi?.deleteSites([siteId]);
     });
 
-    test('[XAT-TBD1] Library file list - with items', async ({ myLibrariesPage }) => {
+    test('[XAT-21103] Library file list - with items', async ({ myLibrariesPage }) => {
       await myLibrariesPage.navigate({ remoteUrl: `#/libraries/${docLibId}` });
       await myLibrariesPage.dataTable.spinnerWaitForReload();
       await sortRowsByName(myLibrariesPage.dataTable, [LIBRARY_FOLDER_NAME, LIBRARY_FILE_NAME]);
 
       const dataTable = myLibrariesPage.dataTable.getRoot();
-      await expectVisualMatch(dataTable, 'XAT-TBD1-library-file-list-with-items.png', { mask: [dataTable.locator(DATE_CELL_SELECTOR)] });
+      await expectVisualMatch(dataTable, 'XAT-21103-library-file-list-with-items.png', { mask: [dataTable.locator(DATE_CELL_SELECTOR)] });
     });
 
-    test('[XAT-TBD2] Library details panel - properties', async ({ myLibrariesPage }) => {
+    test('[XAT-21104] Library details panel - properties', async ({ myLibrariesPage }) => {
       await myLibrariesPage.navigate();
       await myLibrariesPage.dataTable.spinnerWaitForReload();
       await Utils.reloadPageIfRowNotVisible(myLibrariesPage, LIBRARY_TITLE);
@@ -77,7 +77,7 @@ test.describe('Visual Regression - Library details', () => {
       await expect(details.nameField, 'library name should be loaded').toHaveValue(LIBRARY_TITLE);
       await expect(details.descriptionField, 'library description should be loaded').toHaveValue(LIBRARY_DESCRIPTION);
 
-      await expectVisualMatch(details.infoDrawerPanel, 'XAT-TBD2-library-details-panel-properties.png', { mask: [details.idField] });
+      await expectVisualMatch(details.infoDrawerPanel, 'XAT-21104-library-details-panel-properties.png', { mask: [details.idField] });
     });
   });
 
@@ -100,12 +100,12 @@ test.describe('Visual Regression - Library details', () => {
       await sitesApi?.deleteSites([siteId]);
     });
 
-    test('[XAT-TBD3] Library file list - empty', async ({ myLibrariesPage }) => {
+    test('[XAT-21105] Library file list - empty', async ({ myLibrariesPage }) => {
       await myLibrariesPage.navigate({ remoteUrl: `#/libraries/${docLibId}` });
       await myLibrariesPage.dataTable.spinnerWaitForReload();
       await expectEmptyList(myLibrariesPage.dataTable);
 
-      await expectVisualMatch(myLibrariesPage.dataTable.getRoot(), 'XAT-TBD3-library-file-list-empty.png');
+      await expectVisualMatch(myLibrariesPage.dataTable.getRoot(), 'XAT-21105-library-file-list-empty.png');
     });
   });
 });

@@ -61,20 +61,20 @@ test.describe('Visual Regression - Search results', () => {
       });
     });
 
-    test('[XAT-TBD4] Search results list - with items', async ({ searchPage }) => {
+    test('[XAT-21106] Search results list - with items', async ({ searchPage }) => {
       await searchPage.searchSortingPicker.sortBy('Filename', 'asc');
       await expectRowOrder(searchPage.dataTable, SEARCH_FILE_NAMES);
 
       const dataTable = searchPage.dataTable.getRoot();
-      await expectVisualMatch(dataTable, 'XAT-TBD4-search-results-list-with-items.png', {
+      await expectVisualMatch(dataTable, 'XAT-21106-search-results-list-with-items.png', {
         mask: [dataTable.locator(DATE_CELL_SELECTOR), dataTable.locator(LOCATION_SELECTOR)]
       });
     });
 
-    test('[XAT-TBD5] Search filter chips - default', async ({ searchPage }) => {
+    test('[XAT-21107] Search filter chips - default', async ({ searchPage }) => {
       await expect(searchPage.searchFilters.categoriesFilter, 'filter chips should be loaded').toBeVisible();
 
-      await expectVisualMatch(searchPage.searchFilters.getRoot(), 'XAT-TBD5-search-filter-chips-default.png');
+      await expectVisualMatch(searchPage.searchFilters.getRoot(), 'XAT-21107-search-filter-chips-default.png');
     });
   });
 
@@ -83,12 +83,12 @@ test.describe('Visual Regression - Search results', () => {
 
     registerVisualRegressionUser(username);
 
-    test('[XAT-TBD6] Search results list - no results', async ({ searchPage }) => {
+    test('[XAT-21108] Search results list - no results', async ({ searchPage }) => {
       await searchPage.searchWithin(NO_RESULTS_TERM, 'files');
       await expect(searchPage.dataTable.emptySearchText, 'no results message should be shown').toBeVisible({ timeout: timeouts.large });
       await expect(searchPage.dataTable.getRowLocator, 'list should have no rows').toHaveCount(0);
 
-      await expectVisualMatch(searchPage.dataTable.getRoot(), 'XAT-TBD6-search-results-list-no-results.png');
+      await expectVisualMatch(searchPage.dataTable.getRoot(), 'XAT-21108-search-results-list-no-results.png');
     });
   });
 });
