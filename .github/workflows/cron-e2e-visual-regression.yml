@@ -5,19 +5,6 @@ on:
   schedule:
     - cron: '0 6 * * *'
   workflow_dispatch:
-  # TEMPORARY (ACS-13753): run on PRs to check for flaky tests. Remove before the final merge.
-  pull_request:
-    branches:
-      - develop
-    paths:
-      - 'e2e/playwright/visual-regression/**'
-      - 'projects/aca-playwright-shared/**'
-      - '.github/workflows/*visual-regression*.yml'
-      - 'scripts/ci/run-visual-regression.sh'
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   visual-regression:
