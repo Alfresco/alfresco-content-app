@@ -22,24 +22,34 @@
  * from Hyland Software. If not, see <http://www.gnu.org/licenses/>.
  */
 
-import { expectVisualMatch, test, Utils } from '@alfresco/aca-playwright-shared';
+import { expect } from '@playwright/test';
+import { expectVisualMatch, test, timeouts, Utils } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
+import { createSavedSearch, VISUAL_REGRESSION_SAVED_SEARCH_NAME } from '../helpers/saved-search';
 
-test.describe('Visual regression - layout', () => {
+test.describe('Visual Regression - Layout', () => {
   const username = `user-xat-vr-layout-${Utils.random()}`;
 
   registerVisualRegressionUser(username);
 
-  test.beforeEach(async ({ personalFiles }) => {
+  test('[XAT-21084] Left sidebar - with saved search', async ({ personalFiles, searchPage }) => {
+    await createSavedSearch(searchPage, VISUAL_REGRESSION_SAVED_SEARCH_NAME);
     await personalFiles.navigate();
     await personalFiles.dataTable.spinnerWaitForReload();
+    await expect(
+      personalFiles.sidenav.getRoot().getByText(VISUAL_REGRESSION_SAVED_SEARCH_NAME, { exact: true }),
+      'saved search should be listed in the sidebar'
+    ).toBeVisible({
+      timeout: timeouts.large
+    });
+
+    await expectVisualMatch(personalFiles.sidenav.getRoot(), 'XAT-21084-sidebar-with-saved-search.png');
   });
 
-  test('[XAT-21084] Left sidebar matches the baseline', async ({ personalFiles }) => {
-    await expectVisualMatch(personalFiles.sidenav.getRoot(), 'XAT-21084-sidebar.png');
-  });
+  test('[XAT-21083] Page header - no selection', async ({ personalFiles }) => {
+    await personalFiles.navigate();
+    await personalFiles.dataTable.spinnerWaitForReload();
 
-  test('[XAT-21083] Page header matches the baseline', async ({ personalFiles }) => {
-    await expectVisualMatch(personalFiles.pageLayoutHeader.getRoot(), 'XAT-21083-header.png');
+    await expectVisualMatch(personalFiles.pageLayoutHeader.getRoot(), 'XAT-21083-page-header-no-selection.png');
   });
 });

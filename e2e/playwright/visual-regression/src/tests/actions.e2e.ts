@@ -23,24 +23,15 @@
  */
 
 import { expect } from '@playwright/test';
-import {
-  expectVisualMatch,
-  FavoritesApi,
-  MyLibrariesPage,
-  NodesApi,
-  SitesApi,
-  test,
-  timeouts,
-  TrashcanApi,
-  Utils
-} from '@alfresco/aca-playwright-shared';
+import { expectVisualMatch, MyLibrariesPage, NodesApi, SitesApi, test, timeouts, TrashcanApi, Utils } from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
+import { ensureLibraryIsFavorite } from '../helpers/library';
 
 const FILE_NAME = 'vr-actions-file.txt';
 const REMOVE_FAVORITE_LABEL = 'Remove Favorite';
 const FAVORITE_LABEL = 'Favorite';
 
-test.describe('Visual regression - actions', () => {
+test.describe('Visual Regression - Actions', () => {
   const random = Utils.random();
   const username = `user-xat-vr-actions-${random}`;
   const folderName = `folder-vr-actions-${random}`;
@@ -61,16 +52,8 @@ test.describe('Visual regression - actions', () => {
     folderId = (await nodesApi.createFolder(folderName)).entry.id;
     await nodesApi.createFile(FILE_NAME, folderId);
     const siteId = (await sitesApi.createSite(libraryName)).entry.id;
-    await ensureLibraryIsFavorite(siteId);
+    await ensureLibraryIsFavorite(username, siteId);
   });
-
-  async function ensureLibraryIsFavorite(siteId: string): Promise<void> {
-    const favoritesApi = await FavoritesApi.initialize(username, username);
-    if (!(await favoritesApi.isFavorite(username, siteId))) {
-      await favoritesApi.addFavoriteById('site', siteId);
-    }
-    expect(await favoritesApi.isFavoriteWithRetry(username, siteId, { expect: true }), 'library should be a favorite').toBe(true);
-  }
 
   test.afterAll(async () => {
     await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed', sitesApi, [libraryName]);
@@ -84,23 +67,23 @@ test.describe('Visual regression - actions', () => {
       await expect(personalFiles.dataTable.getRowByName(FILE_NAME), 'file should be listed').toBeVisible({ timeout: timeouts.large });
     });
 
-    test('[XAT-21090] File context menu matches the baseline', async ({ personalFiles }) => {
+    test('[XAT-21090] Context menu - opened on a file row', async ({ personalFiles }) => {
       await personalFiles.dataTable.rightClickOnItem(FILE_NAME);
 
-      await expectVisualMatch(personalFiles.matMenu.getRoot(), 'XAT-21090-file-context-menu.png');
+      await expectVisualMatch(personalFiles.matMenu.getRoot(), 'XAT-21090-context-menu-file-row.png');
     });
 
-    test('[XAT-21091] Header with a selected file matches the baseline', async ({ personalFiles }) => {
+    test('[XAT-21091] Page header - file selected', async ({ personalFiles }) => {
       await personalFiles.dataTable.selectItems(FILE_NAME);
 
-      await expectVisualMatch(personalFiles.pageLayoutHeader.getRoot(), 'XAT-21091-file-selected-header.png');
+      await expectVisualMatch(personalFiles.pageLayoutHeader.getRoot(), 'XAT-21091-page-header-file-selected.png');
     });
 
-    test('[XAT-21087] File more actions menu matches the baseline', async ({ personalFiles }) => {
+    test('[XAT-21087] More actions menu - file selected', async ({ personalFiles }) => {
       await personalFiles.dataTable.selectItems(FILE_NAME);
       await personalFiles.acaHeader.clickMoreActions();
 
-      await expectVisualMatch(personalFiles.matMenu.getRoot(), 'XAT-21087-file-more-menu.png');
+      await expectVisualMatch(personalFiles.matMenu.getRoot(), 'XAT-21087-more-actions-menu-file-selected.png');
     });
   });
 
@@ -130,23 +113,23 @@ test.describe('Visual regression - actions', () => {
       await expect(removeFavoriteButton, 'library should be a favorite').toBeVisible();
     }
 
-    test('[XAT-21088] Library context menu matches the baseline', async ({ myLibrariesPage }) => {
+    test('[XAT-21088] Context menu - opened on a library row', async ({ myLibrariesPage }) => {
       await openMenuWithFavoriteState(myLibrariesPage, () => myLibrariesPage.dataTable.rightClickOnItem(libraryName));
 
-      await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21088-library-context-menu.png');
+      await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21088-context-menu-library-row.png');
     });
 
-    test('[XAT-21092] Header with a selected library matches the baseline', async ({ myLibrariesPage }) => {
+    test('[XAT-21092] Page header - library selected', async ({ myLibrariesPage }) => {
       await myLibrariesPage.dataTable.selectItems(libraryName);
 
-      await expectVisualMatch(myLibrariesPage.pageLayoutHeader.getRoot(), 'XAT-21092-library-selected-header.png');
+      await expectVisualMatch(myLibrariesPage.pageLayoutHeader.getRoot(), 'XAT-21092-page-header-library-selected.png');
     });
 
-    test('[XAT-21081] Library more actions menu matches the baseline', async ({ myLibrariesPage }) => {
+    test('[XAT-21081] More actions menu - library selected', async ({ myLibrariesPage }) => {
       await myLibrariesPage.dataTable.selectItems(libraryName);
       await openMenuWithFavoriteState(myLibrariesPage, () => myLibrariesPage.acaHeader.clickMoreActions());
 
-      await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21081-library-more-menu.png');
+      await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21081-more-actions-menu-library-selected.png');
     });
   });
 });

@@ -61,7 +61,7 @@ export function createVisualRegressionProjects(suiteName: string, testDir: strin
 
 export const VISUAL_REGRESSION_BROWSER = 'chromium';
 
-export function getVisualRegressionConfig(suiteName: string, testDir: string): PlaywrightTestConfig {
+export function getVisualRegressionConfig(suiteName: string, testDir: string, stylePath?: string): PlaywrightTestConfig {
   const reportPortal = {
     browser: VISUAL_REGRESSION_BROWSER,
     launch: `ACA - ${process.env.GITHUB_WORKFLOW || 'local'} - visual-regression`
@@ -78,7 +78,8 @@ export function getVisualRegressionConfig(suiteName: string, testDir: string): P
         maxDiffPixelRatio: 0.001,
         animations: 'disabled',
         caret: 'hide',
-        scale: 'css'
+        scale: 'css',
+        ...(stylePath && { stylePath })
       }
     },
     reporter: [['list'], ['html'], ...(process.env.CI ? getReporter(reportPortal) : [])],

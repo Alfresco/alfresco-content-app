@@ -144,7 +144,7 @@ export class Utils {
   }
 
   static async reloadPageIfRowNotVisible(
-    pageContext: PersonalFilesPage | MyLibrariesPage | FavoritesLibrariesPage | SearchPage | SharedPage,
+    pageContext: Pick<PersonalFilesPage, 'page' | 'dataTable'>,
     nodeName: string,
     errorMessage = 'reloadPageIfRowNotVisible Error '
   ): Promise<void> {

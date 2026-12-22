@@ -1,0 +1,8 @@
+/*
+ * Applied to every visual regression screenshot via expect.toHaveScreenshot.stylePath.
+ * Targets the CDK overlay (third-party class) and must override inline overlay styles.
+ */
+/* stylelint-disable selector-class-pattern, declaration-no-important */
+.cdk-overlay-pane:has(adf-snackbar-content) {
+  visibility: hidden !important;
+}

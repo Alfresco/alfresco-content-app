@@ -23,13 +23,15 @@
  */
 
 import { PlaywrightTestConfig } from '@playwright/test';
+import * as path from 'node:path';
 import { CustomConfig, getExcludedTestsRegExpArray, getVisualRegressionConfig } from '@alfresco/aca-playwright-shared';
 import EXCLUDED_JSON from './exclude.tests.json';
 
 const SUITE_NAME = 'Visual Regression';
+const STYLE_PATH = path.join(__dirname, 'visual-regression.css');
 
 const config: PlaywrightTestConfig<CustomConfig> = {
-  ...getVisualRegressionConfig(SUITE_NAME, './src/tests'),
+  ...getVisualRegressionConfig(SUITE_NAME, './src/tests', STYLE_PATH),
   grepInvert: getExcludedTestsRegExpArray(EXCLUDED_JSON, SUITE_NAME)
 };
 
