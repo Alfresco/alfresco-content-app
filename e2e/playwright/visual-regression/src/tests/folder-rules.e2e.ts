@@ -29,6 +29,7 @@ import { registerVisualRegressionUser } from '../helpers/visual-regression-user'
 const FOLDER_NAME = 'vr-rules-folder';
 const RULE_NAME = 'vr-rule';
 const RULE_DESCRIPTION = 'Visual regression rule';
+const RULE_DETAILS_VIEWPORT = { width: 1920, height: 1080 };
 
 test.describe('Visual Regression - Folder rules', () => {
   test.describe('with items', () => {
@@ -63,7 +64,8 @@ test.describe('Visual Regression - Folder rules', () => {
       await expectVisualMatch(nodesPage.manageRules.getChild('aca-rule-list'), 'XAT-TBD7-folder-rules-list-with-items.png');
     });
 
-    test('[XAT-TBD8] Folder rules - rule details', async ({ nodesPage }) => {
+    test('[XAT-TBD8] Folder rules - rule details', async ({ nodesPage, page }) => {
+      await page.setViewportSize(RULE_DETAILS_VIEWPORT);
       await nodesPage.navigate({ remoteUrl: `#/nodes/${folderId}/rules` });
       await nodesPage.manageRules.getGroupsList(RULE_NAME).click();
       await expect(nodesPage.manageRules.ruleDescription, 'rule description should be loaded').toContainText(RULE_DESCRIPTION, {
@@ -71,7 +73,14 @@ test.describe('Visual Regression - Folder rules', () => {
       });
       await expect(nodesPage.manageRules.ruleActions, 'rule action should be loaded').toHaveCount(1);
 
-      await expectVisualMatch(nodesPage.manageRules.getChild('.aca-manage-rules__container__rule-details'), 'XAT-TBD8-folder-rules-rule-details.png');
+      const ruleDetails = nodesPage.manageRules.getChild('.aca-manage-rules__container__rule-details');
+      await expect
+        .poll(() => ruleDetails.evaluate((element) => element.scrollWidth <= element.clientWidth), {
+          message: 'rule details should not scroll horizontally'
+        })
+        .toBe(true);
+
+      await expectVisualMatch(ruleDetails, 'XAT-TBD8-folder-rules-rule-details.png');
     });
   });
 
