@@ -23,18 +23,19 @@
  */
 
 import { expect } from '@playwright/test';
-import { ApiClientFactory, Utils, test, TrashcanApi, NodesApi, SitesApi } from '@alfresco/aca-playwright-shared';
+import { ApiClientFactory, Utils, test, TrashcanApi, NodesApi, SitesApi, SearchApi } from '@alfresco/aca-playwright-shared';
 
 test.describe('Search Results - General', () => {
   let trashcanApi: TrashcanApi;
   let nodesApi: NodesApi;
   let sitesApi: SitesApi;
+  let searchApi: SearchApi;
 
   const random = Utils.random();
   const usernameSearchGeneral = `${random}-user1`;
-  const file = `${random}-jsbwf-file.txt`;
-  const site = `${random}-vbcmw-site`;
-  const folder = `${random}-prnww-folder`;
+  const file = `${random}-file.txt`;
+  const site = `${random}-site`;
+  const folder = `${random}-folder`;
 
   test.beforeAll(async () => {
     try {
@@ -44,6 +45,7 @@ test.describe('Search Results - General', () => {
       trashcanApi = await TrashcanApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
       nodesApi = await NodesApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
       sitesApi = await SitesApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
+      searchApi = await SearchApi.initialize(usernameSearchGeneral, usernameSearchGeneral);
       await nodesApi.createFolder(folder);
       await nodesApi.createFile(file, '-my-');
       await sitesApi.createSite(site);
@@ -100,5 +102,30 @@ test.describe('Search Results - General', () => {
     await searchPage.dataTable.spinnerWaitForReload();
 
     expect(await searchPage.dataTable.isItemPresent(site)).toBe(true);
+  });
+
+  test.describe('Case insensitive search', () => {
+    const searchedWord = `${Utils.random()}banana`;
+    const upperCaseFileName = `${searchedWord.toUpperCase()} one`;
+    const lowerCaseFileName = `${searchedWord} two`;
+    const capitalizedFileName = `${searchedWord.charAt(0).toUpperCase()}${searchedWord.slice(1)} three`;
+
+    test.beforeAll(async () => {
+      const fileNames = [upperCaseFileName, lowerCaseFileName, capitalizedFileName];
+      await nodesApi.createFiles(fileNames);
+      await Promise.all(fileNames.map((name) => searchApi.waitForNodes(name, { expect: 1 })));
+    });
+
+    test('[XAT-21036] should find files regardless of letter case in the search term', async ({ searchPage }) => {
+      const mixedCaseWord = Array.from(searchedWord, (character, index) =>
+        index % 2 === 0 ? character.toUpperCase() : character.toLowerCase()
+      ).join('');
+      await searchPage.searchWithin(mixedCaseWord, 'filesAndFolders');
+
+      await expect(searchPage.dataTable.getRowByName(upperCaseFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(lowerCaseFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(capitalizedFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(3);
+    });
   });
 });
