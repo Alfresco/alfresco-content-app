@@ -79,6 +79,15 @@ export class NodeActionsService {
   @LazyApi((self: NodeActionsService) => new NodesApi(self.apiService.getInstance()))
   declare nodesApi: NodesApi;
 
+  private readonly moveCopyDropdownTargetList: { guid: string; title: string }[] = [
+    { guid: '-my-', title: 'APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL' },
+    { guid: '-mysites-', title: 'APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-sites-', title: 'APP.BROWSE.LIBRARIES.MENU.ALL_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-favoriteSites-', title: 'APP.BROWSE.LIBRARIES.MENU.FAVORITE_LIBRARIES.SIDENAV_LINK.LABEL' },
+    { guid: '-root-', title: 'APP.BROWSE.REPOSITORY_VIEW.TITLE' },
+    { guid: '-favorites-', title: 'APP.BROWSE.FAVORITES.SIDENAV_LINK.LABEL' }
+  ];
+
   /**
    * Copy node list
    *
@@ -220,26 +229,9 @@ export class NodeActionsService {
 
     const customDropdown = new SitePaging({
       list: {
-        entries: [
-          {
-            entry: {
-              guid: '-my-',
-              title: this.translation.instant('APP.BROWSE.PERSONAL.SIDENAV_LINK.LABEL')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-mysites-',
-              title: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.SIDENAV_LINK.LABEL')
-            } as Site
-          },
-          {
-            entry: {
-              guid: '-root-',
-              title: this.translation.instant('APP.BROWSE.REPOSITORY_VIEW.TITLE')
-            } as Site
-          }
-        ]
+        entries: this.moveCopyDropdownTargetList.map(({ guid, title }) => ({
+          entry: { guid, title: this.translation.instant(title) } as Site
+        }))
       } as SitePagingList
     });
 
@@ -284,8 +276,9 @@ export class NodeActionsService {
     return this.contentService.hasAllowableOperations(entry, 'create');
   }
 
-  private isSite(entry) {
-    return !!entry.guid || entry.nodeType === 'st:site' || entry.nodeType === 'st:sites';
+  private isSite(entry: Node & { guid?: string }): boolean {
+    const isSiteObject = !!entry.guid && entry.guid !== entry.id;
+    return isSiteObject || entry.nodeType === 'st:site' || entry.nodeType === 'st:sites';
   }
 
   close() {
@@ -293,50 +286,60 @@ export class NodeActionsService {
   }
 
   // todo: review this approach once 5.2.3 is out
-  private customizeBreadcrumb(node: Node) {
-    if (node?.path?.elements) {
-      const elements = node.path.elements;
+  private customizeBreadcrumb(node: Node, site?: Site): Node {
+    if (!node?.path?.elements) {
+      return node === null && this.isSitesDestinationAvailable ? this.buildSitesRootNode(site) : node;
+    }
 
-      if (elements.length > 1) {
-        if (elements[1].name === 'User Homes') {
-          elements.splice(0, 2);
+    const elements = node.path.elements;
 
-          // make sure first item is 'Personal Files'
-          if (elements[0]) {
-            elements[0].name = this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
-            elements[0].id = '-my-';
-          } else {
-            node.name = this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
-          }
-        } else if (elements[1].name === 'Sites') {
-          this.normalizeSitePath(node);
-        }
-      } else if (elements.length === 1) {
-        if (node.name === 'Sites') {
-          node.name = this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
-          elements.splice(0, 1);
-        }
+    if (elements.length > 1) {
+      if (elements[1].name === 'User Homes') {
+        this.normalizeUserHomesPath(node, site);
+      } else if (elements[1].name === 'Sites') {
+        this.normalizeSitePath(node, site);
       }
-    } else if (node === null && this.isSitesDestinationAvailable) {
-      node = {
-        name: this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE'),
-        path: { elements: [] }
-      } as any;
+    } else if (elements.length === 1 && node.name === 'Sites') {
+      node.name = site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
+      elements.splice(0, 1);
     }
 
     return node;
   }
 
+  private buildSitesRootNode(site?: Site): Node {
+    return {
+      name: site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE'),
+      path: { elements: [] }
+    } as Node;
+  }
+
+  private normalizeUserHomesPath(node: Node, site?: Site) {
+    const elements = node.path.elements;
+
+    // remove 'Company Home' and 'User Homes'
+    elements.splice(0, 2);
+
+    // make sure first item is 'Personal Files'
+    const title = site?.title ?? this.translation.instant('APP.BROWSE.PERSONAL.TITLE');
+    if (elements[0]) {
+      elements[0].name = title;
+      elements[0].id = site?.guid ?? '-my-';
+    } else {
+      node.name = title;
+    }
+  }
+
   // todo: review this approach once 5.2.3 is out
-  private normalizeSitePath(node: Node) {
+  private normalizeSitePath(node: Node, site?: Site) {
     const elements = node.path.elements;
 
     // remove 'Company Home'
     elements.splice(0, 1);
 
     // replace first item with 'File Libraries'
-    elements[0].name = this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
-    elements[0].id = '-mysites-';
+    elements[0].name = site?.title ?? this.translation.instant('APP.BROWSE.LIBRARIES.MENU.MY_LIBRARIES.TITLE');
+    elements[0].id = site?.guid ?? '-mysites-';
 
     if (this.isSiteContainer(node)) {
       // rename 'documentLibrary' entry to the target site display name
