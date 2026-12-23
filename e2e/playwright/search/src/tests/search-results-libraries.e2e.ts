@@ -23,6 +23,7 @@
  */
 
 import { expect } from '@playwright/test';
+import { Site } from '@alfresco/js-api';
 import {
   ApiClientFactory,
   Utils,
@@ -46,18 +47,18 @@ test.describe('Search Results - General', () => {
   const random = Utils.random();
   const username = `user-${random}`;
   const randomDescription = random + '-' + random;
-  const r = Utils.random();
-  const hyphenLib = {
-    name: `${r}-site`,
-    id: `${r}-site`
+  const libraryNamePrefix = Utils.random();
+  const hyphenLib: Pick<Site, 'id' | 'title'> = {
+    title: `${libraryNamePrefix}-site`,
+    id: `${libraryNamePrefix}-site`
   };
-  const mixedLib = {
-    name: `${r}My_Site`,
-    id: `${r}-my-site`
+  const mixedLib: Pick<Site, 'id' | 'title'> = {
+    title: `${libraryNamePrefix}My_Site`,
+    id: `${libraryNamePrefix}-my-site`
   };
-  const digitLib = {
-    name: `${r}site2024`,
-    id: `${r}site2024`
+  const digitLib: Pick<Site, 'id' | 'title'> = {
+    title: `${libraryNamePrefix}site2024`,
+    id: `${libraryNamePrefix}site2024`
   };
 
   const site1 = {
@@ -126,12 +127,10 @@ test.describe('Search Results - General', () => {
       await sitesAdminApi.createSite(adminPrivate, SITE_VISIBILITY.PRIVATE);
 
       await sitesApi.createSite(siteRussian.name, SITE_VISIBILITY.PUBLIC, '', siteRussian.id);
-      await sitesApi.createSite(hyphenLib.name, undefined, undefined, hyphenLib.id);
-      await sitesApi.createSite(mixedLib.name, undefined, undefined, mixedLib.id);
-      await sitesApi.createSite(digitLib.name, undefined, undefined, digitLib.id);
-      await searchApi.waitForNodes(hyphenLib.id, { expect: 1 });
-      await searchApi.waitForNodes(mixedLib.id, { expect: 1 });
-      await searchApi.waitForNodes(digitLib.id, { expect: 1 });
+      await sitesApi.createSite(hyphenLib.title, undefined, undefined, hyphenLib.id);
+      await sitesApi.createSite(mixedLib.title, undefined, undefined, mixedLib.id);
+      await sitesApi.createSite(digitLib.title, undefined, undefined, digitLib.id);
+      await Promise.all([hyphenLib, mixedLib, digitLib].map((library) => searchApi.waitForNodes(library.id, { expect: 1 })));
     } catch (error) {
       console.error(`beforeAll failed: ${Utils.extractErrorMessage(error)}`);
     }
@@ -241,24 +240,24 @@ test.describe('Search Results - General', () => {
   });
 
   test('[XAT-21037] should find libraries whose names contain hyphen, underscore, mixed case or digits', async ({ searchPage }) => {
-    await searchPage.searchWithin(hyphenLib.name, 'libraries');
+    await searchPage.searchWithin(hyphenLib.title, 'libraries');
 
-    expect(await searchPage.dataTable.isItemPresent(hyphenLib.name)).toBe(true);
-    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
+    await expect(searchPage.dataTable.getRowByName(hyphenLib.title)).toBeVisible();
+    await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
 
-    await searchPage.searchWithin(mixedLib.name, 'libraries');
+    await searchPage.searchWithin(mixedLib.title, 'libraries');
 
-    expect(await searchPage.dataTable.isItemPresent(mixedLib.name)).toBe(true);
-    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
+    await expect(searchPage.dataTable.getRowByName(mixedLib.title)).toBeVisible();
+    await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
 
-    await searchPage.searchWithin(`${r}my_site`, 'libraries');
+    await searchPage.searchWithin(`${libraryNamePrefix}my_site`, 'libraries');
 
-    expect(await searchPage.dataTable.isItemPresent(mixedLib.name)).toBe(true);
+    await expect(searchPage.dataTable.getRowByName(mixedLib.title)).toBeVisible();
 
-    await searchPage.searchWithin(digitLib.name, 'libraries');
+    await searchPage.searchWithin(digitLib.title, 'libraries');
 
-    expect(await searchPage.dataTable.isItemPresent(digitLib.name)).toBe(true);
-    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
+    await expect(searchPage.dataTable.getRowByName(digitLib.title)).toBeVisible();
+    await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
   });
 
   test('[XAT-5591] Empty Search results - Libraries', async ({ searchPage }) => {

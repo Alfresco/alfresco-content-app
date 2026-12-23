@@ -49,43 +49,9 @@ test.describe('Search - Filters - Logic', () => {
     description: `${randomFileDescription}logic-${randomFileDescription}sky`
   };
 
-  const w1 = `${Utils.random()}scary`;
-  const w2 = `${Utils.random()}fish`;
-  const w3 = `${Utils.random()}gigantic`;
-  const phraseFile = {
-    name: `phrase-ordered there are ${w1} ${w2} in the water`
+  const waitForNodesToBeIndexed = async (names: string[]): Promise<void> => {
+    await Promise.all(names.map((name) => searchApi.waitForNodes(name, { expect: 1 })));
   };
-  const gapFile = {
-    name: `gap-separated ${w1} ${w3} ${w2}`
-  };
-  const reversedFile = {
-    name: `reversed-words ${w2} ${w1}`
-  };
-
-  const a = `${Utils.random()}big`;
-  const b = `${Utils.random()}yellow`;
-  const c = `${Utils.random()}banana`;
-  const phraseFileABC = {
-    name: `phrase-match ${a} ${b} ${c}`
-  };
-  const singleFileABC = {
-    name: `single-match ${a} ${c}`
-  };
-  const bFileABC = {
-    name: `only-b-c ${b} ${c}`
-  };
-  const excludeOnlyWord = `${Utils.random()}banana`;
-  const otherWord = `${Utils.random()}orange`;
-  const excludedFile = `${excludeOnlyWord} one`;
-  const otherFile = `${otherWord} two`;
-  const common = `${Utils.random()}common`;
-  const w = `${Utils.random()}banana`;
-  const x = `${Utils.random()}orange`;
-  const t = `${Utils.random()}ttl`;
-  const caseFile1 = `${common} ${w} one`;
-  const caseFile2 = `${common} ${x} two`;
-  const titledFile = `${common} three`;
-  const untitledFile = `${common} four`;
 
   test.beforeAll(async () => {
     try {
@@ -97,32 +63,8 @@ test.describe('Search - Filters - Logic', () => {
       searchApi = await SearchApi.initialize(username, username);
       await nodesApi.createFile(logicFile1.name, undefined, logicFile1.title, logicFile1.description);
       await nodesApi.createFile(logicFile2.name, undefined, logicFile2.title, logicFile2.description);
-      await nodesApi.createFile(phraseFile.name);
-      await nodesApi.createFile(gapFile.name);
-      await nodesApi.createFile(reversedFile.name);
-      await nodesApi.createFile(phraseFileABC.name);
-      await nodesApi.createFile(singleFileABC.name);
-      await nodesApi.createFile(bFileABC.name);
-      await nodesApi.createFile(excludedFile);
-      await nodesApi.createFile(otherFile);
-      await nodesApi.createFile(caseFile1, undefined, undefined, undefined);
-      await nodesApi.createFile(caseFile2, undefined, undefined, undefined);
-      await nodesApi.createFile(titledFile, undefined, t, undefined);
-      await nodesApi.createFile(untitledFile, undefined, undefined, undefined);
       await searchApi.waitForNodes(logicFile1.name, { expect: 1 });
       await searchApi.waitForNodes(logicFile2.name, { expect: 1 });
-      await searchApi.waitForNodes(phraseFile.name, { expect: 1 });
-      await searchApi.waitForNodes(gapFile.name, { expect: 1 });
-      await searchApi.waitForNodes(reversedFile.name, { expect: 1 });
-      await searchApi.waitForNodes(phraseFileABC.name, { expect: 1 });
-      await searchApi.waitForNodes(singleFileABC.name, { expect: 1 });
-      await searchApi.waitForNodes(bFileABC.name, { expect: 1 });
-      await searchApi.waitForNodes(excludedFile, { expect: 1 });
-      await searchApi.waitForNodes(otherFile, { expect: 1 });
-      await searchApi.waitForNodes(caseFile1, { expect: 1 });
-      await searchApi.waitForNodes(caseFile2, { expect: 1 });
-      await searchApi.waitForNodes(titledFile, { expect: 1 });
-      await searchApi.waitForNodes(untitledFile, { expect: 1 });
     } catch (error) {
       console.error(`beforeAll failed: ${Utils.extractErrorMessage(error)}`);
       throw error;
@@ -222,73 +164,125 @@ test.describe('Search - Filters - Logic', () => {
     await expect(searchPage.dataTable.getRowByName(logicFile2.name)).toBeVisible();
   });
 
-  test('[XAT-21030] should match the exact phrase only when words are adjacent and in order', async ({ searchPage }) => {
-    await searchPage.searchFilters.logicFilter.click();
-    await searchPage.searchFiltersLogic.matchExactInput.fill(`${w1} ${w2}`);
-    await searchPage.searchMenuCard.menuCardApply.click();
-    await searchPage.dataTable.spinnerWaitForReload();
+  test.describe('Exact phrase', () => {
+    const firstWord = `${Utils.random()}scary`;
+    const secondWord = `${Utils.random()}fish`;
+    const gapWord = `${Utils.random()}gigantic`;
+    const adjacentWordsFileName = `phrase-ordered there are ${firstWord} ${secondWord} in the water`;
+    const gapSeparatedWordsFileName = `gap-separated ${firstWord} ${gapWord} ${secondWord}`;
+    const reversedWordsFileName = `reversed-words ${secondWord} ${firstWord}`;
 
-    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
-    await expect(searchPage.dataTable.getRowByName(phraseFile.name)).toBeVisible();
-    await expect(searchPage.dataTable.getRowByName(gapFile.name)).toBeHidden();
-    await expect(searchPage.dataTable.getRowByName(reversedFile.name)).toBeHidden();
+    test.beforeAll(async () => {
+      const fileNames = [adjacentWordsFileName, gapSeparatedWordsFileName, reversedWordsFileName];
+      await nodesApi.createFiles(fileNames);
+      await waitForNodesToBeIndexed(fileNames);
+    });
+
+    test('[XAT-21030] should match the exact phrase only when words are adjacent and in order', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchExactInput.fill(`${firstWord} ${secondWord}`);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(adjacentWordsFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
+      await expect(searchPage.dataTable.getRowByName(gapSeparatedWordsFileName)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(reversedWordsFileName)).toBeHidden();
+
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchExactInput.fill(`${secondWord} ${firstWord}`);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(reversedWordsFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
+      await expect(searchPage.dataTable.getRowByName(adjacentWordsFileName)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(gapSeparatedWordsFileName)).toBeHidden();
+    });
   });
 
-  test('[XAT-21031] should not match the exact phrase when the word order is reversed', async ({ searchPage }) => {
-    await searchPage.searchFilters.logicFilter.click();
-    await searchPage.searchFiltersLogic.matchExactInput.fill(`${w2} ${w1}`);
-    await searchPage.searchMenuCard.menuCardApply.click();
-    await searchPage.dataTable.spinnerWaitForReload();
+  test.describe('Exclude', () => {
+    const excludedWord = `${Utils.random()}banana`;
+    const otherWord = `${Utils.random()}orange`;
+    const excludedWordFileName = `${excludedWord} one`;
+    const otherWordFileName = `${otherWord} two`;
 
-    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
-    await expect(searchPage.dataTable.getRowByName(reversedFile.name)).toBeVisible();
-    await expect(searchPage.dataTable.getRowByName(phraseFile.name)).toBeHidden();
-    await expect(searchPage.dataTable.getRowByName(gapFile.name)).toBeHidden();
+    const sharedWord = `${Utils.random()}common`;
+    const lowerCaseWord = `${Utils.random()}banana`;
+    const unrelatedWord = `${Utils.random()}orange`;
+    const lowerCaseWordFileName = `${sharedWord} ${lowerCaseWord} one`;
+    const unrelatedWordFileName = `${sharedWord} ${unrelatedWord} two`;
+
+    const titleWord = `${Utils.random()}ttl`;
+    const titledFileName = `${sharedWord} three`;
+    const untitledFileName = `${sharedWord} four`;
+
+    test.beforeAll(async () => {
+      const fileNames = [excludedWordFileName, otherWordFileName, lowerCaseWordFileName, unrelatedWordFileName, untitledFileName];
+      await nodesApi.createFiles(fileNames);
+      await nodesApi.createFile(titledFileName, undefined, titleWord);
+      await waitForNodesToBeIndexed([...fileNames, titledFileName]);
+    });
+
+    test('[XAT-21032] should hide the excluded file when Exclude is used with no other term', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.excludeInput.fill(excludedWord);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await searchPage.dataTable.goThroughPagesLookingForRowWithName(otherWordFileName);
+      await expect(searchPage.dataTable.getRowByName(otherWordFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(excludedWordFileName)).toBeHidden();
+    });
+
+    test('[XAT-21033] should exclude regardless of the letter case of the excluded word', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchAnyInput.fill(sharedWord);
+      await searchPage.searchFiltersLogic.excludeInput.fill(lowerCaseWord.toUpperCase());
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(unrelatedWordFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(lowerCaseWordFileName)).toBeHidden();
+    });
+
+    test('[XAT-21034] should keep untitled files when excluding by title', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchAnyInput.fill(sharedWord);
+      await searchPage.searchFiltersLogic.excludeInput.fill(titleWord);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(untitledFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(titledFileName)).toBeHidden();
+    });
   });
 
-  test('[XAT-21032] should hide the excluded file when Exclude is used with no other term', async ({ searchPage }) => {
-    await searchPage.searchFilters.logicFilter.click();
-    await searchPage.searchFiltersLogic.excludeInput.fill(excludeOnlyWord);
-    await searchPage.searchMenuCard.menuCardApply.click();
-    await searchPage.dataTable.spinnerWaitForReload();
+  test.describe('Match All with Exclude', () => {
+    const bigWord = `${Utils.random()}big`;
+    const yellowWord = `${Utils.random()}yellow`;
+    const bananaWord = `${Utils.random()}banana`;
+    const allThreeWordsFileName = `phrase-match ${bigWord} ${yellowWord} ${bananaWord}`;
+    const bigAndBananaFileName = `single-match ${bigWord} ${bananaWord}`;
+    const yellowAndBananaFileName = `only-yellow-banana ${yellowWord} ${bananaWord}`;
 
-    await expect(searchPage.dataTable.getRowByName(excludedFile)).toBeHidden();
-    await searchPage.dataTable.goThroughPagesLookingForRowWithName(otherFile);
-    await expect(searchPage.dataTable.getRowByName(otherFile)).toBeVisible();
-  });
+    test.beforeAll(async () => {
+      const fileNames = [allThreeWordsFileName, bigAndBananaFileName, yellowAndBananaFileName];
+      await nodesApi.createFiles(fileNames);
+      await waitForNodesToBeIndexed(fileNames);
+    });
 
-  test('[XAT-21033] should exclude regardless of the letter case of the excluded word', async ({ searchPage }) => {
-    await searchPage.searchFilters.logicFilter.click();
-    await searchPage.searchFiltersLogic.matchAnyInput.fill(common);
-    await searchPage.searchFiltersLogic.excludeInput.fill(w.toUpperCase());
-    await searchPage.searchMenuCard.menuCardApply.click();
-    await searchPage.dataTable.spinnerWaitForReload();
+    test('[XAT-21035] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchAllInput.fill(bananaWord);
+      await searchPage.searchFiltersLogic.excludeInput.fill(bigWord);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
 
-    await expect(searchPage.dataTable.getRowByName(caseFile1)).toBeHidden();
-    await expect(searchPage.dataTable.getRowByName(caseFile2)).toBeVisible();
-  });
-
-  test("[XAT-21034] should keep files that have no title when excluding a word found in another file's title", async ({ searchPage }) => {
-    await searchPage.searchFilters.logicFilter.click();
-    await searchPage.searchFiltersLogic.matchAnyInput.fill(common);
-    await searchPage.searchFiltersLogic.excludeInput.fill(t);
-    await searchPage.searchMenuCard.menuCardApply.click();
-    await searchPage.dataTable.spinnerWaitForReload();
-
-    await expect(searchPage.dataTable.getRowByName(titledFile)).toBeHidden();
-    await expect(searchPage.dataTable.getRowByName(untitledFile)).toBeVisible();
-  });
-
-  test('[XAT-21035] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
-    await searchPage.searchFilters.logicFilter.click();
-    await searchPage.searchFiltersLogic.matchAllInput.fill(`${c}`);
-    await searchPage.searchFiltersLogic.excludeInput.fill(`${a}`);
-    await searchPage.searchMenuCard.menuCardApply.click();
-    await searchPage.dataTable.spinnerWaitForReload();
-
-    expect(await searchPage.dataTable.getRowsCount()).toBe(1);
-    await expect(searchPage.dataTable.getRowByName(bFileABC.name)).toBeVisible();
-    await expect(searchPage.dataTable.getRowByName(phraseFileABC.name)).toBeHidden();
-    await expect(searchPage.dataTable.getRowByName(singleFileABC.name)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(yellowAndBananaFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
+      await expect(searchPage.dataTable.getRowByName(allThreeWordsFileName)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(bigAndBananaFileName)).toBeHidden();
+    });
   });
 });
