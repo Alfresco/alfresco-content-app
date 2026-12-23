@@ -48,12 +48,11 @@ test.describe('Visual Regression - Library details', () => {
 
       await sitesApi.createSite(LIBRARY_TITLE, SITE_VISIBILITY.PUBLIC, LIBRARY_DESCRIPTION, siteId);
       docLibId = await sitesApi.getDocLibId(siteId);
-      await nodesApi.createFolder(LIBRARY_FOLDER_NAME, docLibId);
-      await nodesApi.createFile(LIBRARY_FILE_NAME, docLibId);
+      await nodesApi.createContent({ folders: [LIBRARY_FOLDER_NAME], files: [LIBRARY_FILE_NAME] }, '/', docLibId);
     });
 
     test.afterAll(async () => {
-      await sitesApi?.deleteSites([siteId]);
+      await Utils.deleteNodesSitesEmptyTrashcan(undefined, undefined, 'afterAll failed', sitesApi, [siteId]);
     });
 
     test('[XAT-21103] Library file list - with items', async ({ myLibrariesPage }) => {
@@ -97,7 +96,7 @@ test.describe('Visual Regression - Library details', () => {
     });
 
     test.afterAll(async () => {
-      await sitesApi?.deleteSites([siteId]);
+      await Utils.deleteNodesSitesEmptyTrashcan(undefined, undefined, 'afterAll failed', sitesApi, [siteId]);
     });
 
     test('[XAT-21105] Library file list - empty', async ({ myLibrariesPage }) => {

@@ -23,7 +23,17 @@
  */
 
 import { expect } from '@playwright/test';
-import { ActionTypes, ConditionsTypes, expectVisualMatch, NodesApi, RulesApi, test, timeouts, Utils } from '@alfresco/aca-playwright-shared';
+import {
+  ActionTypes,
+  ConditionsTypes,
+  expectVisualMatch,
+  NodesApi,
+  RulesApi,
+  test,
+  timeouts,
+  TrashcanApi,
+  Utils
+} from '@alfresco/aca-playwright-shared';
 import { registerVisualRegressionUser } from '../helpers/visual-regression-user';
 
 const FOLDER_NAME = 'vr-rules-folder';
@@ -36,12 +46,14 @@ test.describe('Visual Regression - Folder rules', () => {
     const username = `user-xat-vr-rules-items-${Utils.random()}`;
 
     let nodesApi: NodesApi;
+    let trashcanApi: TrashcanApi;
     let folderId: string;
 
     registerVisualRegressionUser(username);
 
     test.beforeAll(async () => {
       nodesApi = await NodesApi.initialize(username, username);
+      trashcanApi = await TrashcanApi.initialize(username, username);
       const rulesApi = await RulesApi.initialize(username, username);
       folderId = (await nodesApi.createFolder(FOLDER_NAME)).entry.id;
       await rulesApi.createRule(folderId, {
@@ -54,7 +66,7 @@ test.describe('Visual Regression - Folder rules', () => {
     });
 
     test.afterAll(async () => {
-      await nodesApi?.deleteNodes([folderId], true);
+      await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed');
     });
 
     test('[XAT-21109] Folder rules list - with items', async ({ nodesPage }) => {
@@ -88,17 +100,19 @@ test.describe('Visual Regression - Folder rules', () => {
     const username = `user-xat-vr-rules-empty-${Utils.random()}`;
 
     let nodesApi: NodesApi;
+    let trashcanApi: TrashcanApi;
     let folderId: string;
 
     registerVisualRegressionUser(username);
 
     test.beforeAll(async () => {
       nodesApi = await NodesApi.initialize(username, username);
+      trashcanApi = await TrashcanApi.initialize(username, username);
       folderId = (await nodesApi.createFolder(FOLDER_NAME)).entry.id;
     });
 
     test.afterAll(async () => {
-      await nodesApi?.deleteNodes([folderId], true);
+      await Utils.deleteNodesSitesEmptyTrashcan(nodesApi, trashcanApi, 'afterAll failed');
     });
 
     test('[XAT-21111] Folder rules - empty', async ({ nodesPage }) => {
