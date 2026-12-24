@@ -11,6 +11,7 @@
     "afts",
     "androidamw",
     "CHECKIN",
+    "CMNAME",
     "datatable",
     "dateitem",
     "datetimepicker",
@@ -40,6 +41,8 @@
     "textitem",
     "thumbnailed",
     "versionable",
+    "vrnoresultsterm",
+    "vrsearchresult",
     "workingcopy",
     "любимый",
     "сайт"
