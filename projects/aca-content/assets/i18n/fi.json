@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Suorita haku"
                     }
                 },
-                "FOUND_RESULTS": "Löytyi {{ number }} tulosta",
-                "FOUND_ONE_RESULT": "Löytyi {{ number }} tulos",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Muokattu",
                     "BY_USER": "{{ user }}",

@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "検索を実行"
                     }
                 },
-                "FOUND_RESULTS": "{{ number }} 件見つかりました",
-                "FOUND_ONE_RESULT": "{{ number }} 件見つかりました",
                 "CUSTOM_ROW": {
                     "MODIFIED": "変更日",
                     "BY_USER": "変更者: {{ user }}",

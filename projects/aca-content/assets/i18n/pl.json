@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Wykonaj wyszukiwanie"
                     }
                 },
-                "FOUND_RESULTS": "Znaleziono wyników: {{ number }}",
-                "FOUND_ONE_RESULT": "Znaleziono wyników: {{ number }}",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Zmodyfikowane",
                     "BY_USER": "przez: {{ user }}",

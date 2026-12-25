@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Foretag søgning"
                     }
                 },
-                "FOUND_RESULTS": "{{ number }} resultater fundet",
-                "FOUND_ONE_RESULT": "{{ number }} resultat fundet",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Ændret",
                     "BY_USER": "af {{ user }}",

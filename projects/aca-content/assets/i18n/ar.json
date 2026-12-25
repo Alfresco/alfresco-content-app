@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "تنفيذ البحث"
                     }
                 },
-                "FOUND_RESULTS": "تم العثور على {{ number }} نتائج",
-                "FOUND_ONE_RESULT": "تم العثور على {{ number }} نتيجة",
                 "CUSTOM_ROW": {
                     "MODIFIED": "تم التعديل",
                     "BY_USER": "بواسطة {{ user }}",
@@ -420,7 +418,7 @@
                         "PLURAL": "تم حذف {{ number }} عناصر",
                         "SINGULAR": "تم حذف {{ name }}",
                         "PARTIAL_SINGULAR": "تم حذف {{ name }}، يتعذر حذف {{ failed }}",
-                        "PARTIAL_PLURAL": "تم حذف {{ number }}، يتعذر حذف {{ failed }}"
+                        "PARTIAL_PLURAL": "تم حذف {{ number }} عناصر، يتعذر حذف {{ failed }}"
                     },
                     "NODES_RESTORE": {
                         "PLURAL": "نجحت الاستعادة",
@@ -466,9 +464,9 @@
                 },
                 "LIBRARY_DELETED": "تم حذف المكتبة",
                 "LEFT_LIBRARY": "لقد غادرت المكتبة",
-                "FAVORITE_NODE_ADDED": "تمت الإضافة {{ name }} إلى المفضلة",
+                "FAVORITE_NODE_ADDED": "تمت إضافة {{ name }} إلى المفضلة",
                 "FAVORITE_NODES_ADDED": "تمت إضافة {{ number }} العناصر إلى المفضلة",
-                "FAVORITE_NODE_REMOVED": "تمت الإزالة {{ name }} من المفضلة",
+                "FAVORITE_NODE_REMOVED": "تمت إزالة {{ name }} من المفضلة",
                 "FAVORITE_NODES_REMOVED": "تمت إزالة {{ number }} عناصر من المفضلة",
                 "FAVORITE_NODE_NOT_FOUND": "{{ name }} ليس مفضلاً"
             }
@@ -480,7 +478,7 @@
             "GROUP_IPTC_CORE_CONTENT_INFO": "محتوى IPTC",
             "GROUP_IPTC_CORE_STATUS_INFO": "حالة IPTC",
             "GROUP_IPTC_EXT_DESCRIPTION": "وصف صورة IPTC",
-            "GROUP_IPTC_EXT_AO_DETAIL": "رسم IPTC أو تفاصيل الكائن",
+            "GROUP_IPTC_EXT_AO_DETAIL": "عمل فني IPTC أو تفاصيل الكائن",
             "GROUP_IPTC_EXT_MODEL_INFO": "معلومات نموذج IPTC",
             "GROUP_IPTC_EXT_ADMIN_INFO": "معلومات مسؤول IPTC",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "معلومات حقوق IPTC",
@@ -649,7 +647,7 @@
     "SEARCH": {
         "BULK_ACTIONS_DROPDOWN": {
             "LABEL": "الإجراءات المجمعة",
-            "TITLE": "حدِّد إجراءً لجميع نتائج {{ count }}",
+            "TITLE": "حدِّد إجراءً لجميع النتائج البالغ عددها {{ count }}",
             "BULK_NOT_AVAILABLE": "الإجراءات المجمعة (غير متاحة)",
             "BULK_NOT_AVAILABLE_TOOLTIP": "لا يمكن استخدام الإجراءات المجمعة بدون نتائج البحث"
         },
