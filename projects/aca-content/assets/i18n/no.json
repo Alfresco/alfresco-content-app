@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Utfør søk"
                     }
                 },
-                "FOUND_RESULTS": "{{ number }} resultater funnet",
-                "FOUND_ONE_RESULT": "{{ number }} resultat funnet",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Endret",
                     "BY_USER": "av {{ user }}",

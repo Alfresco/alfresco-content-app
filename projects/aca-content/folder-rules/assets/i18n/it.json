@@ -23,8 +23,8 @@
         "FIELD": "Campo",
         "COMPARATOR": "Comparatore",
         "VALUE": "Valore",
-        "LOGIC_OPERATOR": "Operatore Logico",
-        "GROUP_CONDITIONS": "Condizioni Del Gruppo",
+        "LOGIC_OPERATOR": "Operatore logico",
+        "GROUP_CONDITIONS": "Condizioni del gruppo",
         "CONDITIONS": "Condizioni"
       },
       "PLACEHOLDER": {
@@ -36,21 +36,21 @@
       },
       "ERROR": {
         "REQUIRED": "Questo campo è obbligatorio",
-        "RULE_COMPOSITE_CONDITION_INVALID": "Uno o più gruppi di condizioni sono vuoti.",
+        "RULE_COMPOSITE_CONDITION_INVALID": "Uno o più gruppi di condizioni sono vuoti",
         "INSUFFICIENT_TRIGGERS_SELECTED": "È necessario almeno un trigger",
-        "ACTION_REQUIRED": "Campo di azione obbligatorio"
+        "ACTION_REQUIRED": "Il campo Azione è obbligatorio"
       },
       "TRIGGERS": {
-        "INBOUND": "Vengono creati gli elementi o si accede alla cartella",
+        "INBOUND": "Gli elementi vengono creati o entrano in questa cartella",
         "UPDATE": "Vengono aggiornati gli elementi",
-        "OUTBOUND": "Vengono eliminati gli elementi o si esce dalla cartella"
+        "OUTBOUND": "Gli elementi vengono eliminati o escono da questa cartella"
       },
       "OPTIONS": {
         "IS_INHERITABLE": "Regola applicabile alle sottocartelle",
         "IS_ASYNCHRONOUS": "Esegui regola in background",
         "DISABLE_RULE": "Disabilita regola",
         "ERROR_SCRIPT": "Esegui script in caso di errori",
-        "NO_SCRIPT": "Nessuna"
+        "NO_SCRIPT": "Nessuno"
       },
       "COMPARATORS": {
         "EQUALS": "(=) Uguale a",
@@ -59,13 +59,13 @@
         "ENDS_WITH": "Finisce con",
         "GREATER_THAN": "(>) Maggiore di",
         "LESS_THAN": "(<) Minore di",
-        "GREATER_THAN_OR_EQUAL": "(>=) Maggiore di o uguale a",
-        "LESS_THAN_OR_EQUAL": "(<=) Minore di o uguale a",
-        "ON": "(=) Il",
+        "GREATER_THAN_OR_EQUAL": "(>=) Maggiore o uguale a",
+        "LESS_THAN_OR_EQUAL": "(<=) Minore o uguale a",
+        "ON": "(=) In data",
         "AFTER": "(>) Dopo",
         "BEFORE": "(<) Prima",
-        "ON_OR_AFTER": "(>=) Il o dopo",
-        "ON_OR_BEFORE": "(<=) Il o prima",
+        "ON_OR_AFTER": "(>=) In data o successiva",
+        "ON_OR_BEFORE": "(<=) In data o precedente",
         "INSTANCE_OF": "(=) È"
       },
       "FIELDS": {
@@ -79,7 +79,7 @@
       },
       "LOGIC_OPERATORS": {
         "IF": "Se",
-        "NOT_IF": "NON Se",
+        "NOT_IF": "Se NON",
         "AND": "E",
         "OR": "O"
       },
@@ -133,7 +133,7 @@
       "LOADING_RULES": "Caricamento delle regole in corso",
       "TOGGLE_RULE_STATE": "Attiva/disattiva regola {{ name }}",
       "INHERITED_RULES_WILL_BE_RUN_FIRST": "Le regole ereditate verranno eseguite per prime",
-      "ALL_LINKED_RULES_ARE_DISABLED": "Tutte le regole collegate a questo set di regole verranno disabilitate",
+      "ALL_LINKED_RULES_ARE_DISABLED": "Tutte le regole collegate da questo set di regole sono disabilitate",
       "EDIT_LINK_LABEL": "Collega le regole da un'altra cartella"
     },
     "LINK_RULES_DIALOG": {
@@ -141,7 +141,7 @@
       "CANCEL": "Annulla",
       "SUBMIT": "Seleziona cartella",
       "EMPTY_RULES_LIST": {
-        "TITLE": "Nessuna regola di proprietà",
+        "TITLE": "Nessuna regola propria",
         "SUBTITLE": "La cartella selezionata non ha regole proprie."
       },
       "LIST_OF_RULES_TO_LINK": "Elenco delle regole che verranno collegate",

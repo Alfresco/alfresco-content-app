@@ -1,7 +1,7 @@
 {
     "APP": {
         "COPYRIGHT": "© 2005-2026 Hyland Software, Inc. et ses filiales. Tous droits réservés.",
-        "TITLE": "Workspace",
+        "TITLE": "Espace de travail",
         "ABOUT": {
             "VERSION": "Version :",
             "PLUGINS": {
@@ -11,7 +11,7 @@
                 "VERSION": "Version",
                 "VENDOR": "Fournisseur",
                 "LICENSE": "Licence",
-                "RUNTIME": "Java Runtime",
+                "RUNTIME": "Environnement d'exécution",
                 "DESCRIPTION": "Description"
             },
             "LICENSE": {
@@ -20,7 +20,7 @@
                 "VALUE": "Valeur"
             },
             "STATUS": {
-                "TITLE": "Statut",
+                "TITLE": "État",
                 "PROPERTY": "Propriété",
                 "VALUE": "Valeur"
             },
@@ -39,7 +39,7 @@
         },
         "LANGUAGE": "Langue",
         "SIGN_IN": "Connexion",
-        "SIGN_OUT": "Déconnexion",
+        "SIGN_OUT": "Se déconnecter",
         "EDIT_PROFILE": {
             "MY_PROFILE": "Mon profil",
             "GENERAL": "Général",
@@ -62,7 +62,7 @@
             "INVALID_EMAIL_FORMAT": "Veuillez saisir une adresse e‑mail valide",
             "GO_TO_PERSONAL_FILES_BUTTON_LABEL": "Accéder aux fichiers personnels"
         },
-        "LOCKED_BY": "Verrouillé par: ",
+        "LOCKED_BY": "Verrouillé par : ",
         "PREVIEW": {
             "TITLE": "Aperçu"
         },
@@ -72,20 +72,20 @@
         "NEW_MENU": {
             "MENU_ITEMS": {
                 "CREATE_FOLDER": "Créer un dossier",
-                "UPLOAD_FILE": "Importer le fichier",
-                "UPLOAD_FOLDER": "Importer le dossier",
-                "CREATE_LIBRARY": "Créer une Bibliothèque",
+                "UPLOAD_FILE": "Importer un fichier",
+                "UPLOAD_FOLDER": "Importer un dossier",
+                "CREATE_LIBRARY": "Créer une bibliothèque",
                 "FILE_TEMPLATE": "Nouveau fichier à partir d'un modèle",
                 "FOLDER_TEMPLATE": "Nouveau dossier à partir d'un modèle"
             },
             "TOOLTIPS": {
                 "CREATE_FOLDER": "Créer un nouveau dossier",
-                "CREATE_FOLDER_NOT_ALLOWED": "Impossible de créer des dossiers pendant l'affichage des éléments actuels.",
+                "CREATE_FOLDER_NOT_ALLOWED": "Impossible de créer des dossiers pendant l'affichage des éléments actuels",
                 "CREATE_FILE_NOT_ALLOWED": "Impossible de créer des fichiers tout en visualisant les éléments actuels",
-                "UPLOAD_FILES": "Sélectionner les fichiers à ajouter",
-                "UPLOAD_FILES_NOT_ALLOWED": "Impossible de charger les fichiers pendant l'affichage des éléments actuels",
-                "UPLOAD_FOLDERS": "Sélectionner les fichiers à ajouter",
-                "UPLOAD_FOLDERS_NOT_ALLOWED": "Impossible de charger les dossier pendant l'affichage des éléments actuels",
+                "UPLOAD_FILES": "Sélectionner les fichiers à importer",
+                "UPLOAD_FILES_NOT_ALLOWED": "Impossible d'importer les fichiers pendant l'affichage des éléments actuels",
+                "UPLOAD_FOLDERS": "Sélectionner les dossiers à importer",
+                "UPLOAD_FOLDERS_NOT_ALLOWED": "Impossible d'importer les dossiers pendant l'affichage des éléments actuels",
                 "CREATE_LIBRARY": "Créer une nouvelle bibliothèque de fichiers"
             }
         },
@@ -94,7 +94,7 @@
                 "CREATE": "Créer",
                 "CREATE_TOOLTIP": "Créer un contenu",
                 "UPLOAD": "Importer",
-                "UPLOAD_TOOLTIP": "Contenu à importer"
+                "UPLOAD_TOOLTIP": "Importer du contenu"
             },
             "SELECTED": "Sélectionné ({{ count }})"
         },
@@ -119,7 +119,7 @@
                 "TITLE": "Référentiel",
                 "SIDENAV_LINK": {
                     "LABEL": "Référentiel",
-                    "TOOLTIP": "Afficher le dépôt"
+                    "TOOLTIP": "Afficher le référentiel"
                 }
             },
             "LIBRARIES": {
@@ -131,8 +131,8 @@
                 },
                 "EMPTY_STATE": {
                     "FILE_LIBRARIES": {
-                        "TITLE": "Vous n'êtes actuellement membre d'aucune Bibliothèque de fichiers",
-                        "TEXT": "Abonnez-vous à des Bibliothèques pour charger, afficher et partager des fichiers."
+                        "TITLE": "Vous n'êtes pas encore membre d'une bibliothèque de fichiers",
+                        "TEXT": "Rejoignez des bibliothèques pour importer, afficher et partager des fichiers."
                     },
                     "FAVORITE_LIBRARIES": {
                         "TITLE": "Pas de bibliothèques favorites",
@@ -202,7 +202,7 @@
                 },
                 "EMPTY_STATE": {
                     "TITLE": "Aucun fichier ou dossier favori",
-                    "TEXT": "Eléments favoris que vous souhaitez retrouver facilement par la suite."
+                    "TEXT": "Éléments favoris que vous souhaitez retrouver facilement par la suite."
                 }
             },
             "TRASHCAN": {
@@ -218,7 +218,7 @@
                 }
             },
             "ABOUT": {
-                "TITLE": "A propos de"
+                "TITLE": "À propos"
             },
             "SEARCH": {
                 "DEFAULT_SEARCH": "Par défaut",
@@ -226,7 +226,7 @@
                 "EFFECTIVITY": "Validité",
                 "TITLE": "Résultats de la recherche",
                 "FILTER_SET": "Ensemble de filtres :",
-                "LOADING": "Chargement des résultats de la recherche, veuillez attendre.",
+                "LOADING": "Chargement des résultats de la recherche, veuillez patienter.",
                 "ADVANCED_FILTERS": "Filtres avancés :",
                 "RESET": "Réinitialiser",
                 "RESET_ACTION": "Réinitialiser les filtres de recherche",
@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Exécuter la recherche"
                     }
                 },
-                "FOUND_RESULTS": "{{ number }} résultats trouvés",
-                "FOUND_ONE_RESULT": "{{ number }} résultat trouvé",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Modifié",
                     "BY_USER": "par {{ user }}",
@@ -304,9 +302,9 @@
             "PERMISSIONS": "Autorisations",
             "RESTORE": "Restaurer",
             "FAVORITE": "Favori",
-            "ADD_FAVORITE": "Ajouter le favori",
-            "REMOVE_FAVORITE": "Supprimer le favori",
-            "UNSHARE": "Ne pas partager",
+            "ADD_FAVORITE": "Ajouter aux favoris",
+            "REMOVE_FAVORITE": "Retirer des favoris",
+            "UNSHARE": "Annuler le partage",
             "DETAILS": "Afficher les détails",
             "VERSIONS": "Gérer les versions",
             "UPLOAD_VERSION": "Importer une nouvelle version",
@@ -318,7 +316,7 @@
             "JOIN": "Rejoindre",
             "CANCEL_JOIN": "Annuler la demande pour rejoindre",
             "LEAVE": "Quitter la bibliothèque",
-            "EDIT_OFFLINE": "Editer hors-ligne",
+            "EDIT_OFFLINE": "Modifier hors ligne",
             "EDIT_OFFLINE_CANCEL": "Annuler l'édition",
             "CHANGE_ASPECT": "Modifier les aspects",
             "ADD_ASPECTS": "Ajouter des aspects",
@@ -366,24 +364,24 @@
                 "DELETED_ON": "Supprimé",
                 "DELETED_BY": "Supprimé par",
                 "ROLE": "Mon rôle",
-                "TAGS": "Balises"
+                "TAGS": "Tags"
             }
         },
         "MESSAGES": {
             "ERRORS": {
                 "CANNOT_NAVIGATE_LOCATION": "Impossible d'ouvrir cet emplacement",
                 "MISSING_CONTENT": "Cet élément n'existe plus ou vous n'avez pas les droits pour le consulter.",
-                "GENERIC": "L'action a échoué. Réessayez ou contactez le service informatique.",
+                "GENERIC": "L'action a échoué. Réessayez ou contactez votre équipe informatique.",
                 "CONFLICT": "Ce nom est déjà utilisé, choisissez-en un autre.",
-                "NODE_MOVE": "Echec du déplacement, un fichier du même nom existe déjà.",
+                "NODE_MOVE": "Échec du déplacement, un fichier du même nom existe déjà.",
                 "FILE_FOLDER_MOVE": "Échec du déplacement, un fichier ou un dossier du même nom existe déjà.",
                 "MOVE_UNDO": "Le déplacement n'a pas pu être annulé.",
                 "NODE_LINK_DUPLICATE": "Impossible de créer un lien, un lien portant le même nom existe déjà à cet emplacement.",
                 "EXISTENT_FOLDER": "Un dossier du même nom existe déjà. Essayez avec un nom différent.",
                 "NODE_DELETION": "{{ name }} n'a pas pu être supprimé",
                 "NODE_DELETION_PLURAL": "{{ number }} éléments n'ont pas pu être supprimés",
-                "NODE_DELETION_CONFLICT_FOLDER": "Ce dossier ne peut pas être supprimé car il contient un fichier en cours d'édition. Téléchargez le fichier modifié ou annulez l'édition, puis supprimez le dossier",
-                "NODE_DELETION_CONFLICT_FILE": "Ce fichier ne peut pas être supprimé car il est en cours d'édition. Téléchargez le fichier modifié ou annulez l'édition, puis supprimez le fichier",
+                "NODE_DELETION_CONFLICT_FOLDER": "Ce dossier ne peut pas être supprimé car il contient un fichier en cours d'édition. Importez le fichier modifié ou annulez l'édition, puis supprimez le dossier",
+                "NODE_DELETION_CONFLICT_FILE": "Ce fichier ne peut pas être supprimé car il est en cours d'édition. Importez le fichier modifié ou annulez l'édition, puis supprimez le fichier",
                 "NODE_RESTORE": "{{ name }} n'a pas pu être restauré",
                 "NODE_RESTORE_PLURAL": "{{ number }} éléments n'ont pas pu être restaurés",
                 "PERMISSION": "Vous n'avez pas les droits d'accès requis pour effectuer cette action",
@@ -470,7 +468,7 @@
                 "FAVORITE_NODES_ADDED": "{{ number }} éléments ajoutés aux favoris",
                 "FAVORITE_NODE_REMOVED": "{{ name }} retiré des favoris",
                 "FAVORITE_NODES_REMOVED": "{{ number }} éléments retirés des favoris",
-                "FAVORITE_NODE_NOT_FOUND": "{{ name }} n'est pas un favori."
+                "FAVORITE_NODE_NOT_FOUND": "{{ name }} n'est pas un favori"
             }
         },
         "CONTENT_METADATA": {
@@ -480,9 +478,9 @@
             "GROUP_IPTC_CORE_CONTENT_INFO": "Contenu IPTC",
             "GROUP_IPTC_CORE_STATUS_INFO": "Statut IPTC",
             "GROUP_IPTC_EXT_DESCRIPTION": "Description de l'image IPTC",
-            "GROUP_IPTC_EXT_AO_DETAIL": "Détails de l'objet ou de la conception graphique IPTC",
+            "GROUP_IPTC_EXT_AO_DETAIL": "Détails de l'œuvre d'art ou de l'objet IPTC",
             "GROUP_IPTC_EXT_MODEL_INFO": "Informations sur le modèle IPTC",
-            "GROUP_IPTC_EXT_ADMIN_INFO": "Informations sur l'admin IPTC",
+            "GROUP_IPTC_EXT_ADMIN_INFO": "Informations administratives IPTC",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "Informations sur les droits IPTC",
             "GROUP_IPTC_EXT_OTHER": "IPTC, autre",
             "EFFECTIVITY_GROUP_TITLE": "Validité"
@@ -495,11 +493,11 @@
             "TABS": {
                 "ASSOCIATIONS": "Associations",
                 "PROPERTIES": "Propriétés",
-                "LIBRARY_PROPERTIES": "A propos de",
+                "LIBRARY_PROPERTIES": "À propos",
                 "VERSIONS": "Versions",
                 "COMMENTS": "Commentaires",
                 "PERMISSIONS": "Autorisations",
-                "EXPAND": "Développer"
+                "EXPAND": "Développer le panneau"
             },
             "ASSOCIATIONS": {
                 "EMPTY": "{{ name }} n'a aucune association.",
@@ -528,7 +526,7 @@
             "COLLAPSE_NAVIGATION_ALT": "Icône de réduction du menu de navigation",
             "OPTIONS_SETTINGS": "Options et paramètres",
             "MY_PROFILE": "Mon profil",
-            "EXPAND_NAVIGATION": "Agrandir le menu de navigation",
+            "EXPAND_NAVIGATION": "Élargir le menu de navigation",
             "EXPAND_SECTION": "Développer la section",
             "COLLAPSE_SECTION": "Réduire la section",
             "EDIT": "Modifier",
@@ -538,18 +536,18 @@
             "WORKING_COPY_BADGE": "Le document original est verrouillé par {{ owner }} pour une édition hors ligne."
         },
         "NODE_INFO": {
-            "ICON": "Symbole de nœud",
+            "ICON": "Icône de nœud",
             "TITLE": "Informations",
             "SIZE": "Taille",
             "NUMBER_OF_FILES": "Nombre de fichiers",
             "CALCULATING": "Calcul en cours…",
             "NOT_AVAILABLE": "N/A",
-            "LOCATION": "Lieu",
+            "LOCATION": "Emplacement",
             "REFERENCED": "Référencé",
             "CREATED": "Créé",
             "MODIFIED": "Modifié",
             "DONE": "Terminé",
-            "ERROR": "Une erreur s’est produite, veuillez fermer cette boîte de dialogue et réessayer ultérieurement"
+            "ERROR": "Une erreur s’est produite, veuillez fermer cette boîte de dialogue et réessayer"
         },
         "ADDITIONAL_REFERENCES_DIALOG": {
             "TITLE": "Emplacements de référence supplémentaires",
@@ -585,15 +583,15 @@
             "ERRORS": {
                 "DESCRIPTION_TOO_LONG": "La description doit contenir 512 caractères maximum",
                 "TITLE_TOO_LONG": "Le titre doit contenir 256 caractères maximum",
-                "REQUIRED": "Un nom est requis",
+                "REQUIRED": "Le nom est obligatoire",
                 "SPECIAL_CHARACTERS": "Le nom ne peut pas contenir les caractères * \" < > \\ / ? : |",
                 "ENDING_DOT": "Le nom ne peut pas se terminer par un point .",
-                "ONLY_SPACES": "Le nom ne peut pas contenir que des espaces"
+                "ONLY_SPACES": "Le nom ne peut pas contenir uniquement des espaces"
             }
         }
     },
     "SHARED_LINK": {
-        "UNSHARE_PERMISSION_ERROR": "Vous n'avez pas les droits d'accès pour ne pas partager ce fichier"
+        "UNSHARE_PERMISSION_ERROR": "Vous n'avez pas les droits d'accès pour annuler le partage de ce fichier"
     },
     "VERSION": {
         "DIALOG": {
@@ -611,20 +609,20 @@
     },
     "LIBRARY": {
         "DIALOG": {
-            "CREATE_TITLE": "Créer une Bibliothèque",
+            "CREATE_TITLE": "Créer une bibliothèque",
             "CREATE": "Créer",
             "UPDATE": "Mettre à jour",
             "EDIT": "Modifier",
             "CANCEL": "Annuler",
             "FORM": {
                 "DESCRIPTION": "Description",
-                "SITE_ID": "ID de Bibliothèque",
+                "SITE_ID": "ID de bibliothèque",
                 "NAME": "Nom",
                 "VISIBILITY": "Visibilité"
             }
         },
         "VISIBILITY": {
-            "PRIVATE": "Liste privée",
+            "PRIVATE": "Privé",
             "PUBLIC": "Public",
             "MODERATED": "Modéré"
         },
@@ -634,10 +632,10 @@
         "ERRORS": {
             "GENERIC": "Un problème est survenu",
             "EXISTENT_SITE": "Cet ID de bibliothèque est indisponible. Essayez avec un autre ID de bibliothèque.",
-            "CONFLICT": "Cet ID de Bibliothèque est déjà utilisé. Vérifiez la corbeille.",
-            "ID_TOO_LONG": "L'URL doit contenir 72 caractères maximum",
+            "CONFLICT": "Cet ID de bibliothèque est déjà utilisé. Vérifiez la corbeille.",
+            "ID_TOO_LONG": "Le nom d'URL doit contenir 72 caractères maximum",
             "DESCRIPTION_TOO_LONG": "La description doit contenir 512 caractères maximum",
-            "TITLE_TOO_LONG_OR_MISSING": "Utilisez 256 caractères maximum pour le titre",
+            "TITLE_TOO_LONG_OR_MISSING": "Le titre doit contenir 256 caractères maximum",
             "ILLEGAL_CHARACTERS": "Utilisez uniquement des chiffres et des lettres",
             "ONLY_SPACES": "Un nom de bibliothèque ne peut pas contenir uniquement des espaces",
             "LIBRARY_UPDATE_ERROR": "Une erreur est survenue pendant la mise à jour des propriétés de la bibliothèque"
@@ -648,9 +646,9 @@
     },
     "SEARCH": {
         "BULK_ACTIONS_DROPDOWN": {
-            "LABEL": "Actions groupées",
-            "TITLE": "Sélectionner une action pour voir tous les {{ count }} résultats",
-            "BULK_NOT_AVAILABLE": "Actions en bloc (non disponible)",
+            "LABEL": "Actions en bloc",
+            "TITLE": "Sélectionner une action pour tous les {{ count }} résultats",
+            "BULK_NOT_AVAILABLE": "Actions en bloc (non disponibles)",
             "BULK_NOT_AVAILABLE_TOOLTIP": "Les actions en bloc ne peuvent pas être utilisées sans résultats de recherche"
         },
         "INPUT": {
@@ -658,21 +656,21 @@
             "FILES": "Fichiers",
             "FOLDERS": "Dossiers",
             "LIBRARIES": "Bibliothèques",
-            "MIN_LENGTH": "L'élément de recherche doit comporter au moins 2 caractères alphanumériques.",
+            "MIN_LENGTH": "La saisie de recherche doit comporter au moins 2 caractères alphanumériques.",
             "REQUIRED": "La recherche est obligatoire.",
-            "WHITESPACE": "L'entrée de recherche ne peut pas être uniquement un espace.",
+            "WHITESPACE": "La saisie de recherche ne peut pas contenir uniquement des espaces.",
             "IN_PREFIX": "Dans",
             "FILES_AND_FOLDERS": "Fichiers et dossiers",
             "RESET": "Réinitialiser",
             "SEARCH_IN": "Rechercher dans",
-            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Changer de mode de recherche.\n\nRecherche standard : recherchez du texte au fur et à mesure de la saisie.\n\nRecherche par formule : utilisez des caractères spéciaux pour créer une requête. Le système interprète les symboles comme une syntaxe de recherche.\n",
+            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Changer de mode de recherche.\n\nRecherche standard : recherchez du texte au fur et à mesure de la saisie.\n\nRecherche par formule : utilisez des caractères spéciaux pour créer une requête. Le système interprète les symboles comme une syntaxe de recherche.",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_REGULAR": "Recherche standard",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_FORMULA": "Recherche par formule"
         },
         "SORT": {
             "SORTING_OPTION": "Trier par",
-            "ASCENDING": "Ordre croissant",
-            "DESCENDING": "Ordre décroissant",
+            "ASCENDING": "Croissant",
+            "DESCENDING": "Décroissant",
             "RELEVANCE": "Pertinence",
             "FILENAME": "Nom de fichier",
             "TITLE": "Titre",
@@ -699,20 +697,20 @@
             },
             "EFFECTIVITY_FROM": "Date de début d'effectivité",
             "EFFECTIVITY_TO": "Date de fin d'effectivité",
-            "LOCATION": "Lieu",
+            "LOCATION": "Emplacement",
             "LOCATION_LABEL": "Ajouter des sites",
-            "LOGIC": "Connexion",
+            "LOGIC": "Logique",
             "PARENT_FOLDER": "Dossier parent",
             "PARENT_FOLDER_LABEL": "Ajouter des dossiers parents",
             "PROPERTIES": "Propriétés",
-            "TAGS": "Balises",
+            "TAGS": "Tags",
             "TAGS_LABEL": "Ajouter des tags"
         },
         "SEARCH_HEADER": {
-            "TITLE": "Filtre",
+            "TITLE": "Filtrer",
             "TYPE": "Type",
             "FILTER_BY": "Filtrer par {{ category }}",
-            "CLEAR": "Supprimer",
+            "CLEAR": "Effacer",
             "APPLY": "Appliquer",
             "FILTERS": {
                 "NAME": {
@@ -720,7 +718,7 @@
                     "PLACEHOLDER": "Entrer le nom"
                 },
                 "TYPE": {
-                    "TITLE": "Cocher le type",
+                    "TITLE": "Sélectionner le type",
                     "FOLDER": "Dossier",
                     "DOCUMENT": "Document",
                     "LINK": "Lien"
@@ -730,7 +728,7 @@
                     "SMALL": "Petite",
                     "MEDIUM": "Moyenne",
                     "LARGE": "Grande",
-                    "HUGE": "Enorme"
+                    "HUGE": "Énorme"
                 },
                 "DATE": {
                     "TITLE": "Date de création (plage)"
@@ -741,8 +739,8 @@
     "CORE": {
         "METADATA": {
             "ACTIONS": {
-                "SAVE": "Enregistrer les modif.",
-                "CANCEL": "Ignorer les modif."
+                "SAVE": "Enregistrer les modifications",
+                "CANCEL": "Ignorer les modifications"
             }
         }
     },
@@ -779,11 +777,11 @@
     "KNOWLEDGE_RETRIEVAL": {
         "SIDENAV": {
             "TITLE": "Agents IA",
-            "DISCOVERY": "Discovery"
+            "DISCOVERY": "Découverte"
         }
     },
     "CHECKOUT": {
-        "CHECKED_OUT_BY": "Verrouillé par: ",
+        "CHECKED_OUT_BY": "Original verrouillé par : ",
         "ERRORS": {
             "CHECKOUT": {
                 "400": "Ce nœud ne peut pas être extrait. Il doit s'agir d'un nœud de contenu (cm:content).",

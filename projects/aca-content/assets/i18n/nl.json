@@ -80,8 +80,8 @@
             },
             "TOOLTIPS": {
                 "CREATE_FOLDER": "Nieuwe map maken",
-                "CREATE_FOLDER_NOT_ALLOWED": "Mappen kunnen niet worden gemaakt terwijl de huidige items worden weergegeven",
-                "CREATE_FILE_NOT_ALLOWED": "Bestanden kunnen niet worden gemaakt terwijl de huidige items worden weergegeven",
+                "CREATE_FOLDER_NOT_ALLOWED": "Mappen kunnen niet worden aangemaakt terwijl de huidige items worden weergegeven",
+                "CREATE_FILE_NOT_ALLOWED": "Bestanden kunnen niet worden aangemaakt terwijl de huidige items worden weergegeven",
                 "UPLOAD_FILES": "Bestanden selecteren om te uploaden",
                 "UPLOAD_FILES_NOT_ALLOWED": "Bestanden kunnen niet worden geüpload terwijl de huidige items worden weergegeven",
                 "UPLOAD_FOLDERS": "Mappen selecteren om te uploaden",
@@ -116,9 +116,9 @@
                 }
             },
             "REPOSITORY_VIEW": {
-                "TITLE": "Opslagplaats",
+                "TITLE": "Repository",
                 "SIDENAV_LINK": {
-                    "LABEL": "Opslagplaats",
+                    "LABEL": "Repository",
                     "TOOLTIP": "Bekijk de repository"
                 }
             },
@@ -136,7 +136,7 @@
                     },
                     "FAVORITE_LIBRARIES": {
                         "TITLE": "Geen favoriete bibliotheken",
-                        "TEXT": "Markeer een bibliotheek als favoriet die u later gemakkelijk wilt terugvinden."
+                        "TEXT": "Markeer een bibliotheek die u later gemakkelijk wilt terugvinden als favoriet."
                     },
                     "ALL_LIBRARIES": {
                         "TITLE": "Geen bibliotheek gevonden",
@@ -170,7 +170,7 @@
                     "LIBRARY_NOT_FOUND": "Deze bibliotheek bestaat niet meer.",
                     "LIBRARY_LOADING_ERROR": "Er was een probleem bij het laden van deze bibliotheek."
                 },
-                "LIBRARY_NO_PERMISSIONS_WARNING": "U hebt geen machtiging om deze bibliotheek te bekijken."
+                "LIBRARY_NO_PERMISSIONS_WARNING": "U hebt geen rechten om deze bibliotheek te bekijken."
             },
             "SHARED": {
                 "TITLE": "Gedeelde bestanden",
@@ -187,7 +187,7 @@
                 "TITLE": "Recente bestanden",
                 "SIDENAV_LINK": {
                     "LABEL": "Recente bestanden",
-                    "TOOLTIP": "Bestand weergeven die u onlangs hebt bewerkt"
+                    "TOOLTIP": "Bestanden weergeven die u onlangs hebt bewerkt"
                 },
                 "EMPTY_STATE": {
                     "TITLE": "Geen recente bestanden",
@@ -202,7 +202,7 @@
                 },
                 "EMPTY_STATE": {
                     "TITLE": "Geen favoriete bestanden of mappen",
-                    "TEXT": "Favoriete items die u later gemakkelijk wilt terugvinden."
+                    "TEXT": "Markeer items die u later gemakkelijk wilt terugvinden als favoriet."
                 }
             },
             "TRASHCAN": {
@@ -214,7 +214,7 @@
                 "EMPTY_STATE": {
                     "TITLE": "Prullenbak is leeg",
                     "FIRST_TEXT": "Items die u verwijdert, worden verplaatst naar de prullenbak.",
-                    "SECOND_TEXT": "Leeg de prullenmand om items definitief te verwijderen."
+                    "SECOND_TEXT": "Leeg de prullenbak om items definitief te verwijderen."
                 }
             },
             "ABOUT": {
@@ -225,58 +225,56 @@
                 "DUBLIN_CORE": "Dublin Core",
                 "EFFECTIVITY": "Effectiviteit",
                 "TITLE": "Zoekresultaten",
-                "FILTER_SET": "Ingesteld filter:",
+                "FILTER_SET": "Filterset:",
                 "LOADING": "Zoekresultaten worden geladen, een moment geduld.",
                 "ADVANCED_FILTERS": "Geavanceerde filters:",
                 "RESET": "Opnieuw instellen",
                 "RESET_ACTION": "Zoekfilters opnieuw instellen",
                 "SAVE_SEARCH": {
-                    "ACTION_BUTTON": "Zoekresultaten opslaan",
+                    "ACTION_BUTTON": "Zoekopdracht opslaan",
                     "SAVE_CHANGES": "Wijzigingen opslaan",
-                    "SAVE_AS_NEW": "Opslaan als nieuw:",
-                    "MODAL_HEADER": "Dit zoekresultaat opslaan",
+                    "SAVE_AS_NEW": "Opslaan als nieuwe",
+                    "MODAL_HEADER": "Deze zoekopdracht opslaan",
                     "NAME_LABEL": "Naam",
-                    "NAME_REQUIRED_ERROR": "Wachtwoord vereist",
+                    "NAME_REQUIRED_ERROR": "Dit veld is vereist",
                     "DESCRIPTION_LABEL": "Beschrijving",
-                    "SAVE_SUCCESS": "Zoekresultaten opgeslagen",
-                    "SAVE_ERROR": " Fout opgetreden. Zoekresultaten kon niet worden opgeslagen.",
-                    "SEARCH_NAME_NOT_UNIQUE_ERROR": "Opgeslagen zoekresultaten met '{{ name }}' naam bestaat al.",
+                    "SAVE_SUCCESS": "Zoekopdracht opgeslagen",
+                    "SAVE_ERROR": "Er is een fout opgetreden. De zoekopdracht kan niet worden opgeslagen.",
+                    "SEARCH_NAME_NOT_UNIQUE_ERROR": "Er bestaat al een opgeslagen zoekopdracht met de naam '{{ name }}'.",
                     "NAVBAR": {
-                        "TITLE": "Opgeslagen zoekresultaten ({{ number }})",
-                        "MANAGE_BUTTON": "Zoekresultaten beheren"
+                        "TITLE": "Opgeslagen zoekopdrachten ({{ number }})",
+                        "MANAGE_BUTTON": "Zoekopdrachten beheren"
                     },
                     "EDIT_DIALOG": {
-                        "CONTEXT_OPTION": "Zoekresultaten bewerken",
-                        "TITLE": "Opgeslagen zoekresultaten bewerken",
-                        "SUCCESS_MESSAGE": "Opgeslagen zoekresultaten succesvol bewerkt",
-                        "ERROR_MESSAGE": "Fout opgetreden. Zoekresultaten konden niet worden bewerkt."
+                        "CONTEXT_OPTION": "Zoekopdracht bewerken",
+                        "TITLE": "Opgeslagen zoekopdracht bewerken",
+                        "SUCCESS_MESSAGE": "Opgeslagen zoekopdracht is bewerkt",
+                        "ERROR_MESSAGE": "Er is een fout opgetreden. De opgeslagen zoekopdracht kan niet worden bewerkt."
                     },
                     "DELETE_DIALOG": {
-                        "CONTEXT_OPTION": "Zoekresultaten wissen",
-                        "TITLE": "Opgeslagen zoekresultaten wissen",
-                        "CONTENT": "Weet u zeker dat u dit zoekresultaat wilt verwijderen?",
-                        "SUCCESS_MESSAGE": "Opgeslagen zoekresultaten succesvol gewist",
-                        "ERROR_MESSAGE": "Fout opgetreden. Opgeslagen zoekresultaten konden niet worden gewist."
+                        "CONTEXT_OPTION": "Zoekopdracht verwijderen",
+                        "TITLE": "Opgeslagen zoekopdracht verwijderen",
+                        "CONTENT": "Weet u zeker dat u deze zoekopdracht wilt verwijderen?",
+                        "SUCCESS_MESSAGE": "Opgeslagen zoekopdracht is verwijderd",
+                        "ERROR_MESSAGE": "Er is een fout opgetreden. De opgeslagen zoekopdracht kan niet worden verwijderd."
                     },
                     "LIST": {
-                        "TITLE": "Opgeslagen zoekresultaten",
+                        "TITLE": "Opgeslagen zoekopdrachten",
                         "NAME": "Naam",
                         "DESCRIPTION": "Beschrijving",
-                        "EMPTY_LIST": "Geen opgeslagen zoekresultaten",
+                        "EMPTY_LIST": "Geen opgeslagen zoekopdrachten",
                         "COPY_TO_CLIPBOARD": "Kopiëren naar klembord",
-                        "COPY_TO_CLIPBOARD_SUCCESS": "Zoekresultaten gekopieerd naar klembord",
+                        "COPY_TO_CLIPBOARD_SUCCESS": "Zoekopdracht gekopieerd naar klembord",
                         "EXECUTE_SEARCH": "Zoekopdracht uitvoeren"
                     }
                 },
-                "FOUND_RESULTS": "{{ number }} resultaten gevonden",
-                "FOUND_ONE_RESULT": "{{ number }} resultaat gevonden",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Aangepast",
                     "BY_USER": "door {{ user }}",
                     "LOCATION": "Locatie",
                     "SIZE": "Grootte"
                 },
-                "UNKNOWN_LOCATION": "U hebt geen toestemming om de locatie van dit document te bekijken.",
+                "UNKNOWN_LOCATION": "U hebt geen rechten om de locatie van dit document te bekijken.",
                 "VIEW_ADDITIONAL_LOCATIONS": "Aanvullende referentielocaties weergeven",
                 "NO_RESULTS": "Uw zoekopdracht heeft 0 resultaten opgeleverd",
                 "EMPTY_SEARCH": "Zoekterm vereist",
@@ -310,7 +308,7 @@
             "DETAILS": "Gegevens weergeven",
             "VERSIONS": "Versies beheren",
             "UPLOAD_VERSION": "Nieuwe versie uploaden",
-            "TOGGLE-SIDENAV": "Zij-navigatiebalk in- of uitschakelen",
+            "TOGGLE-SIDENAV": "Zijnavigatiebalk in- of uitschakelen",
             "SHARE": "Delen",
             "SHARE_EDIT": "Instellingen gedeelde koppeling",
             "PRINT": "Afdrukken",
@@ -324,7 +322,7 @@
             "ADD_ASPECTS": "Aspecten toevoegen",
             "NODE_INFO": "Informatie",
             "LOCATE_LINKED_ITEM": "Gekoppeld item zoeken",
-            "CREATE_LINK": "Link maken"
+            "CREATE_LINK": "Koppeling maken"
         },
         "DIALOGS": {
             "CONFIRM_PURGE": {
@@ -334,8 +332,8 @@
                 "NO_LABEL": "Bewaren"
             },
             "CONFIRM_DELETE_LINK": {
-                "TITLE": "Link verwijderen?",
-                "MESSAGE": "Links worden permanent verwijderd en kunnen niet worden hersteld vanuit de prullenbak.",
+                "TITLE": "Koppeling verwijderen?",
+                "MESSAGE": "Koppelingen worden permanent verwijderd en kunnen niet worden hersteld vanuit de prullenbak.",
                 "YES_LABEL": "Verwijderen",
                 "NO_LABEL": "Annuleren"
             },
@@ -378,7 +376,7 @@
                 "NODE_MOVE": "Verplaatsen is mislukt, er bestaat al een bestand met dezelfde naam.",
                 "FILE_FOLDER_MOVE": "Verplaatsen is mislukt, er bestaat al een bestand of map met dezelfde naam.",
                 "MOVE_UNDO": "Verplaatsen kon niet worden teruggedraaid.",
-                "NODE_LINK_DUPLICATE": "Kan geen link maken, er bestaat al een link met dezelfde naam op deze locatie.",
+                "NODE_LINK_DUPLICATE": "Kan geen koppeling maken, er bestaat al een koppeling met dezelfde naam op deze locatie.",
                 "EXISTENT_FOLDER": "Er bestaat al een map met deze naam. Probeer een andere naam.",
                 "NODE_DELETION": "Kan {{ name }} niet verwijderen",
                 "NODE_DELETION_PLURAL": "Kan {{ number }} items niet verwijderen",
@@ -442,12 +440,12 @@
                     "FAIL_PLURAL": "Kan {{ failed }} items niet kopiëren."
                 },
                 "NODE_LINK": {
-                    "SINGULAR": "Link gemaakt voor {{ success }} item",
-                    "PLURAL": "Links gemaakt voor {{ success }} items",
-                    "PARTIAL_SINGULAR": "Link gemaakt voor {{ success }} item, kon geen link maken voor {{ failed }}.",
-                    "PARTIAL_PLURAL": "Links gemaakt voor {{ success }} items, konden geen links maken voor {{ failed }}.",
-                    "FAIL_SINGULAR": "Kon geen link maken voor {{ failed }} item.",
-                    "FAIL_PLURAL": "Kon geen links maken voor {{ failed }} items."
+                    "SINGULAR": "Koppeling gemaakt voor {{ success }} item",
+                    "PLURAL": "Koppelingen gemaakt voor {{ success }} items",
+                    "PARTIAL_SINGULAR": "Koppeling gemaakt voor {{ success }} item, kan geen koppeling maken voor {{ failed }}.",
+                    "PARTIAL_PLURAL": "Koppelingen gemaakt voor {{ success }} items, kan geen koppelingen maken voor {{ failed }}.",
+                    "FAIL_SINGULAR": "Kan geen koppeling maken voor {{ failed }} item.",
+                    "FAIL_PLURAL": "Kan geen koppelingen maken voor {{ failed }} items."
                 },
                 "NODE_MOVE": {
                     "SINGULAR": "{{ success }} item verplaatst.",
@@ -461,8 +459,8 @@
                     }
                 },
                 "NODE_CREATE": {
-                    "FILE_FROM_TEMPLATE_SUCCESS": "Bestand {{ name }} is gemaakt op basis van de sjabloon",
-                    "FOLDER_FROM_TEMPLATE_SUCCESS": "Map {{ name }} is gemaakt op basis van de sjabloon"
+                    "FILE_FROM_TEMPLATE_SUCCESS": "Bestand {{ name }} is aangemaakt op basis van de sjabloon",
+                    "FOLDER_FROM_TEMPLATE_SUCCESS": "Map {{ name }} is aangemaakt op basis van de sjabloon"
                 },
                 "LIBRARY_DELETED": "Bibliotheek verwijderd",
                 "LEFT_LIBRARY": "U hebt de bibliotheek verlaten",
@@ -474,24 +472,24 @@
             }
         },
         "CONTENT_METADATA": {
-            "EXIF_GROUP_TITLE": "EXIF afbeelding",
+            "EXIF_GROUP_TITLE": "Afbeeldings-EXIF",
             "GROUP_IPTC_CORE_CONTACT_INFO": "IPTC-contact",
             "GROUP_IPTC_CORE_IMAGE_INFO": "IPTC-afbeelding",
             "GROUP_IPTC_CORE_CONTENT_INFO": "IPTC-content",
             "GROUP_IPTC_CORE_STATUS_INFO": "IPTC-status",
             "GROUP_IPTC_EXT_DESCRIPTION": "IPTC-afbeeldingsbeschrijving",
-            "GROUP_IPTC_EXT_AO_DETAIL": "IPTC-kunstwerk- of -objectdetail",
+            "GROUP_IPTC_EXT_AO_DETAIL": "IPTC-kunstwerk- of objectdetail",
             "GROUP_IPTC_EXT_MODEL_INFO": "IPTC-modelinformatie",
             "GROUP_IPTC_EXT_ADMIN_INFO": "IPTC-beheerinformatie",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "IPTC-rechteninformatie",
-            "GROUP_IPTC_EXT_OTHER": "IPTC overig",
+            "GROUP_IPTC_EXT_OTHER": "IPTC-overig",
             "EFFECTIVITY_GROUP_TITLE": "Effectiviteit"
         },
         "INFO_DRAWER": {
             "TITLE": "Gegevens",
-            "REDUCE_PANEL": "Scherm verkleinen",
-            "DATA_LOADING": "Data worden geladen",
-            "ICON": "Node Icon",
+            "REDUCE_PANEL": "Paneel verkleinen",
+            "DATA_LOADING": "Gegevens worden geladen",
+            "ICON": "Nodepictogram",
             "TABS": {
                 "ASSOCIATIONS": "Koppelingen",
                 "PROPERTIES": "Eigenschappen",
@@ -499,12 +497,12 @@
                 "VERSIONS": "Versies",
                 "COMMENTS": "Opmerkingen",
                 "PERMISSIONS": "Rechten",
-                "EXPAND": "Uitvouwen"
+                "EXPAND": "Paneel uitvouwen"
             },
             "ASSOCIATIONS": {
                 "EMPTY": "{{ name }} heeft geen koppelingen.",
                 "CREATE": "Koppeling maken",
-                "CREATE_SUCCESS": "Koppeling is gemaakt.",
+                "CREATE_SUCCESS": "Koppeling is aangemaakt.",
                 "CREATE_ERROR": "Er is een fout opgetreden bij het maken van de koppeling.",
                 "CREATE_DIALOG": {
                     "TITLE": "Koppeling maken",
@@ -525,7 +523,7 @@
         },
         "TOOLTIPS": {
             "COLLAPSE_NAVIGATION": "Navigatiemenu samenvouwen",
-            "COLLAPSE_NAVIGATION_ALT": "Navigatiemenu pictogram inklappen",
+            "COLLAPSE_NAVIGATION_ALT": "Pictogram voor samenvouwen van navigatiemenu",
             "OPTIONS_SETTINGS": "Opties en instellingen",
             "MY_PROFILE": "Mijn profiel",
             "EXPAND_NAVIGATION": "Navigatiemenu uitvouwen",
@@ -538,7 +536,7 @@
             "WORKING_COPY_BADGE": "Origineel document is vergrendeld door {{ owner }} voor offline bewerking."
         },
         "NODE_INFO": {
-            "ICON": "Node Icon",
+            "ICON": "Nodepictogram",
             "TITLE": "Informatie",
             "SIZE": "Grootte",
             "NUMBER_OF_FILES": "Aantal bestanden",
@@ -547,14 +545,14 @@
             "LOCATION": "Locatie",
             "REFERENCED": "Gerefereerd",
             "CREATED": "Aangemaakt",
-            "MODIFIED": "Gewijzigd",
-            "DONE": "Klaar",
+            "MODIFIED": "Aangepast",
+            "DONE": "Gereed",
             "ERROR": "Er is iets fout gegaan. Sluit dit dialoogvenster en probeer het opnieuw"
         },
         "ADDITIONAL_REFERENCES_DIALOG": {
-            "TITLE": "Aanvullende referentielocatie",
-            "NO_LOCATIONS": "{{ name }} wordt op geen enkele locatie gerefereerd.",
-            "DESCRIPTION": "{{ name }} wordt momenteel op deze locaties gerefereerd.",
+            "TITLE": "Aanvullende referentielocaties",
+            "NO_LOCATIONS": "Naar {{ name }} wordt op geen enkele locatie verwezen.",
+            "DESCRIPTION": "Naar {{ name }} wordt momenteel op deze locaties verwezen.",
             "CLOSE": "Sluiten"
         }
     },
@@ -563,19 +561,19 @@
         "COPY_ITEMS": "{{ number }} items kopiëren naar...",
         "MOVE_ITEM": "'{{ name }}' verplaatsen naar...",
         "MOVE_ITEMS": "{{ number }} items verplaatsen naar...",
-        "LINK_ITEM": "Link maken voor '{{ name }}' in...",
-        "LINK_ITEMS": "Links maken voor {{ number }} items in...",
+        "LINK_ITEM": "Koppeling maken voor '{{ name }}' in...",
+        "LINK_ITEMS": "Koppelingen maken voor {{ number }} items in...",
         "SEARCH": "Zoeken",
         "NEXT": "Volgende",
         "SELECT_FILE_TEMPLATE_TITLE": "Een documentsjabloon selecteren",
         "SELECT_FOLDER_TEMPLATE_TITLE": "Een mapsjabloon selecteren",
-        "LINK_NAME": "Link naar {{ name }}"
+        "LINK_NAME": "Koppeling naar {{ name }}"
     },
     "NODE_FROM_TEMPLATE": {
         "CANCEL": "Annuleren",
         "CREATE": "Maken",
-        "FOLDER_DIALOG_TITLE": "Maak een map op basis van <span class=\"bold\">'{{ template }}'</span>",
-        "FILE_DIALOG_TITLE": "Maak een document op basis van <span class=\"bold\">'{{ template }}'</span>",
+        "FOLDER_DIALOG_TITLE": "Nieuwe map maken op basis van <span class=\"bold\">'{{ template }}'</span>",
+        "FILE_DIALOG_TITLE": "Nieuw document maken op basis van <span class=\"bold\">'{{ template }}'</span>",
         "FORM": {
             "PLACEHOLDER": {
                 "NAME": "Naam",
@@ -585,7 +583,7 @@
             "ERRORS": {
                 "DESCRIPTION_TOO_LONG": "Gebruik 512 tekens of minder voor de beschrijving",
                 "TITLE_TOO_LONG": "Gebruik 256 tekens of minder voor de titel",
-                "REQUIRED": "Naam is vereist",
+                "REQUIRED": "Naam is verplicht",
                 "SPECIAL_CHARACTERS": "Naam mag de volgende tekens niet bevatten: * \" < > \\ / ? : |",
                 "ENDING_DOT": "Naam mag niet eindigen met een punt.",
                 "ONLY_SPACES": "Naam mag niet alleen uit spaties bestaan"
@@ -637,7 +635,7 @@
             "CONFLICT": "Deze bibliotheek-id wordt al gebruikt. Controleer de prullenbak.",
             "ID_TOO_LONG": "Gebruik 72 tekens of minder voor de URL-naam",
             "DESCRIPTION_TOO_LONG": "Gebruik 512 tekens of minder voor de beschrijving",
-            "TITLE_TOO_LONG_OR_MISSING": "Gebruik 256 karakters of minder voor titel",
+            "TITLE_TOO_LONG_OR_MISSING": "Gebruik 256 tekens of minder voor de titel",
             "ILLEGAL_CHARACTERS": "Gebruik alleen cijfers en letters",
             "ONLY_SPACES": "Bibliotheeknaam mag niet alleen uit spaties bestaan",
             "LIBRARY_UPDATE_ERROR": "Er is een fout opgetreden bij het bijwerken van de bibliotheekeigenschappen"
@@ -648,7 +646,7 @@
     },
     "SEARCH": {
         "BULK_ACTIONS_DROPDOWN": {
-            "LABEL": "Bulk acties",
+            "LABEL": "Bulkacties",
             "TITLE": "Selecteer een actie voor alle {{ count }} resultaten",
             "BULK_NOT_AVAILABLE": "Bulkacties (niet beschikbaar)",
             "BULK_NOT_AVAILABLE_TOOLTIP": "Bulkacties kunnen niet gebruikt worden zonder zoekresultaten"
@@ -665,9 +663,9 @@
             "FILES_AND_FOLDERS": "Bestanden en mappen",
             "RESET": "Opnieuw instellen",
             "SEARCH_IN": "Zoeken in",
-            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Zoekmodus wijzigen.\n\nNormaal zoeken: Zoek tekst terwijl u typt.\n\nFormule zoeken: Gebruik speciale tekens om een zoekopdracht op te bouwen. Het systeem interpreteert symbolen als zoeksyntaxis.\n",
+            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Zoekmodus wijzigen.\n\nNormaal zoeken: Zoek tekst terwijl u typt.\n\nZoeken met formules: Gebruik speciale tekens om een zoekopdracht op te bouwen. Het systeem interpreteert symbolen als zoeksyntaxis.",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_REGULAR": "Normaal zoeken",
-            "SEARCH_MODE_TOGGLE_DESCRIPTION_FORMULA": "Formule zoeken"
+            "SEARCH_MODE_TOGGLE_DESCRIPTION_FORMULA": "Zoeken met formules"
         },
         "SORT": {
             "SORTING_OPTION": "Sorteren op",
@@ -679,15 +677,15 @@
             "MODIFIED_DATE": "Datum gewijzigd",
             "SIZE": "Grootte",
             "TYPE": "Type",
-            "MODIFIER": "Gewijzigd door",
-            "CREATE_DATE": "Datum gemaakt"
+            "MODIFIER": "Aangepast door",
+            "CREATE_DATE": "Aanmaakdatum"
         },
         "CLOSE_BUTTON": {
             "ARIA_LABEL": "Zoekopdracht sluiten"
         },
         "FACET_FIELDS": {
             "CREATOR": "Maker",
-            "MODIFIER": "Gewijzigd door"
+            "MODIFIER": "Aangepast door"
         },
         "CATEGORIES": {
             "CATEGORIES": "Categorieën",
@@ -695,7 +693,7 @@
             "DATE": "Datum",
             "DATE_TABS": {
                 "CREATED": "Aangemaakt",
-                "MODIFIED": "Gewijzigd"
+                "MODIFIED": "Aangepast"
             },
             "EFFECTIVITY_FROM": "Effectiviteit vanaf",
             "EFFECTIVITY_TO": "Effectiviteit tot",
@@ -720,7 +718,7 @@
                     "PLACEHOLDER": "Voer de naam in"
                 },
                 "TYPE": {
-                    "TITLE": "Bevestig type",
+                    "TITLE": "Type selecteren",
                     "FOLDER": "Map",
                     "DOCUMENT": "Document",
                     "LINK": "Koppeling"
@@ -733,7 +731,7 @@
                     "HUGE": "Zeer groot"
                 },
                 "DATE": {
-                    "TITLE": "Datum gemaakt (bereik)"
+                    "TITLE": "Aanmaakdatum (bereik)"
                 }
             }
         }
@@ -749,7 +747,7 @@
     "ADF_VIEWER": {
         "ACTIONS": {
             "INFO": "Details weergeven",
-            "PREVIEW": "Preview weergeven"
+            "PREVIEW": "Voorvertoning weergeven"
         }
     },
     "FILE_UPLOAD": {
@@ -778,7 +776,7 @@
     },
     "KNOWLEDGE_RETRIEVAL": {
         "SIDENAV": {
-            "TITLE": "AI agenten",
+            "TITLE": "AI-agents",
             "DISCOVERY": "Discovery"
         }
     },

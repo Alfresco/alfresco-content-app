@@ -106,7 +106,7 @@
           "LINK_RULES": "Propojit pravidla",
           "EDIT_RULE": "Upravit",
           "SEE_IN_FOLDER": "Zobrazit ve složce",
-          "INHERIT_RULES": "Zděděná pravidla"
+          "INHERIT_RULES": "Dědit pravidla"
         }
       },
       "EMPTY_RULES_LIST": {
@@ -117,11 +117,11 @@
     "CONFIRMATION_DIALOG": {
       "DELETE_RULE": {
         "TITLE": "Odstranit pravidlo",
-        "MESSAGE": "Chcete skutečně smazat toto pravidlo?"
+        "MESSAGE": "Opravdu chcete odstranit toto pravidlo?"
       },
       "DELETE_RULE_SET_LINK": {
-        "TITLE": "Smazat odkaz na sadu pravidel",
-        "MESSAGE": "Chcete skutečně smazat odkaz na toto nastavené pravidlo?"
+        "TITLE": "Odstranit odkaz na sadu pravidel",
+        "MESSAGE": "Opravdu chcete odstranit odkaz na tuto sadu pravidel?"
       }
     },
     "RULE_LIST": {
@@ -133,11 +133,11 @@
       "LOADING_RULES": "Načítání pravidel",
       "TOGGLE_RULE_STATE": "Přepnout {{ name }} pravidlo",
       "INHERITED_RULES_WILL_BE_RUN_FIRST": "Jako první budou spuštěna zděděná pravidla",
-      "ALL_LINKED_RULES_ARE_DISABLED": "Všechna pravidla, na která byl vytvořen odkaz z tohoto souboru pravidel, jsou zakázaná",
+      "ALL_LINKED_RULES_ARE_DISABLED": "Všechna pravidla, na která odkazuje tato sada pravidel, jsou zakázaná",
       "EDIT_LINK_LABEL": "Propojit pravidla z jiné složky"
     },
     "LINK_RULES_DIALOG": {
-      "TITLE": "Vyberte složku pro vytvoření odkazu na pravidla z",
+      "TITLE": "Vyberte složku, ze které chcete propojit pravidla",
       "CANCEL": "Zrušit",
       "SUBMIT": "Vybrat složku",
       "EMPTY_RULES_LIST": {
@@ -150,7 +150,7 @@
       }
     },
     "ERRORS": {
-      "DELETE_RULE_SET_LINK_FAILED": "Vyskytla se chyba při pokusu o smazání odkazu z nastaveného pravidla"
+      "DELETE_RULE_SET_LINK_FAILED": "Při pokusu o odstranění odkazu ze sady pravidel došlo k chybě"
     },
     "AUTOCOMPLETE": {
       "NO_OPTIONS_FOUND": "Nebyly nalezeny žádné možnosti"

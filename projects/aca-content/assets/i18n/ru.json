@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Выполнить поиск"
                     }
                 },
-                "FOUND_RESULTS": "Найдено результатов: {{ number }}",
-                "FOUND_ONE_RESULT": "Найден результат: {{ number }}",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Изменено",
                     "BY_USER": "пользователем {{ user }}",
