@@ -49,10 +49,9 @@ test.describe('Search - Filters - Logic', () => {
     description: `${randomFileDescription}logic-${randomFileDescription}sky`
   };
 
-  test.beforeEach(async ({ loginPage, searchPage }) => {
-    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
-    await searchPage.navigate();
-  });
+  const waitForNodesToBeIndexed = async (names: string[]): Promise<void> => {
+    await Promise.all(names.map((name) => searchApi.waitForNodes(name, { expect: 1 })));
+  };
 
   test.beforeAll(async () => {
     try {
@@ -68,7 +67,13 @@ test.describe('Search - Filters - Logic', () => {
       await searchApi.waitForNodes(logicFile2.name, { expect: 1 });
     } catch (error) {
       console.error(`beforeAll failed: ${Utils.extractErrorMessage(error)}`);
+      throw error;
     }
+  });
+
+  test.beforeEach(async ({ loginPage, searchPage }) => {
+    await Utils.tryLoginUser(loginPage, username, username, 'beforeEach failed');
+    await searchPage.navigate();
   });
 
   test.afterAll(async () => {
@@ -157,5 +162,127 @@ test.describe('Search - Filters - Logic', () => {
     expect(await searchPage.dataTable.getRowsCount()).toBe(1);
     await expect(searchPage.dataTable.getRowByName(logicFile1.name)).toBeHidden();
     await expect(searchPage.dataTable.getRowByName(logicFile2.name)).toBeVisible();
+  });
+
+  test.describe('Exact phrase', () => {
+    const firstWord = `${Utils.random()}scary`;
+    const secondWord = `${Utils.random()}fish`;
+    const gapWord = `${Utils.random()}gigantic`;
+    const adjacentWordsFileName = `phrase-ordered there are ${firstWord} ${secondWord} in the water`;
+    const gapSeparatedWordsFileName = `gap-separated ${firstWord} ${gapWord} ${secondWord}`;
+    const reversedWordsFileName = `reversed-words ${secondWord} ${firstWord}`;
+
+    test.beforeAll(async () => {
+      const fileNames = [adjacentWordsFileName, gapSeparatedWordsFileName, reversedWordsFileName];
+      await nodesApi.createFiles(fileNames);
+      await waitForNodesToBeIndexed(fileNames);
+    });
+
+    test('[XAT-21030] should match the exact phrase only when words are adjacent and in order', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchExactInput.fill(`${firstWord} ${secondWord}`);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(adjacentWordsFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
+      await expect(searchPage.dataTable.getRowByName(gapSeparatedWordsFileName)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(reversedWordsFileName)).toBeHidden();
+
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchExactInput.fill(`${secondWord} ${firstWord}`);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(reversedWordsFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
+      await expect(searchPage.dataTable.getRowByName(adjacentWordsFileName)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(gapSeparatedWordsFileName)).toBeHidden();
+    });
+  });
+
+  test.describe('Exclude', () => {
+    const excludedWord = `${Utils.random()}banana`;
+    const otherWord = `${Utils.random()}orange`;
+    const excludedWordFileName = `${excludedWord} one`;
+    const otherWordFileName = `${otherWord} two`;
+
+    const sharedWord = `${Utils.random()}common`;
+    const lowerCaseWord = `${Utils.random()}banana`;
+    const unrelatedWord = `${Utils.random()}orange`;
+    const lowerCaseWordFileName = `${sharedWord} ${lowerCaseWord} one`;
+    const unrelatedWordFileName = `${sharedWord} ${unrelatedWord} two`;
+
+    const titleWord = `${Utils.random()}ttl`;
+    const titledFileName = `${sharedWord} three`;
+    const untitledFileName = `${sharedWord} four`;
+
+    test.beforeAll(async () => {
+      const fileNames = [excludedWordFileName, otherWordFileName, lowerCaseWordFileName, unrelatedWordFileName, untitledFileName];
+      await nodesApi.createFiles(fileNames);
+      await nodesApi.createFile(titledFileName, undefined, titleWord);
+      await waitForNodesToBeIndexed([...fileNames, titledFileName]);
+    });
+
+    test('[XAT-21032] should hide the excluded file when Exclude is used with no other term', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.excludeInput.fill(excludedWord);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await searchPage.dataTable.goThroughPagesLookingForRowWithName(otherWordFileName);
+      await expect(searchPage.dataTable.getRowByName(otherWordFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(excludedWordFileName)).toBeHidden();
+    });
+
+    test('[XAT-21033] should exclude regardless of the letter case of the excluded word', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchAnyInput.fill(sharedWord);
+      await searchPage.searchFiltersLogic.excludeInput.fill(lowerCaseWord.toUpperCase());
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(unrelatedWordFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(lowerCaseWordFileName)).toBeHidden();
+    });
+
+    test('[XAT-21034] should keep untitled files when excluding by title', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchAnyInput.fill(sharedWord);
+      await searchPage.searchFiltersLogic.excludeInput.fill(titleWord);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(untitledFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowByName(titledFileName)).toBeHidden();
+    });
+  });
+
+  test.describe('Match All with Exclude', () => {
+    const bigWord = `${Utils.random()}big`;
+    const yellowWord = `${Utils.random()}yellow`;
+    const bananaWord = `${Utils.random()}banana`;
+    const allThreeWordsFileName = `phrase-match ${bigWord} ${yellowWord} ${bananaWord}`;
+    const bigAndBananaFileName = `single-match ${bigWord} ${bananaWord}`;
+    const yellowAndBananaFileName = `only-yellow-banana ${yellowWord} ${bananaWord}`;
+
+    test.beforeAll(async () => {
+      const fileNames = [allThreeWordsFileName, bigAndBananaFileName, yellowAndBananaFileName];
+      await nodesApi.createFiles(fileNames);
+      await waitForNodesToBeIndexed(fileNames);
+    });
+
+    test('[XAT-21035] should combine Match All with Exclude (AND NOT)', async ({ searchPage }) => {
+      await searchPage.searchFilters.logicFilter.click();
+      await searchPage.searchFiltersLogic.matchAllInput.fill(bananaWord);
+      await searchPage.searchFiltersLogic.excludeInput.fill(bigWord);
+      await searchPage.searchMenuCard.menuCardApply.click();
+      await searchPage.dataTable.spinnerWaitForReload();
+
+      await expect(searchPage.dataTable.getRowByName(yellowAndBananaFileName)).toBeVisible();
+      await expect(searchPage.dataTable.getRowLocator).toHaveCount(1);
+      await expect(searchPage.dataTable.getRowByName(allThreeWordsFileName)).toBeHidden();
+      await expect(searchPage.dataTable.getRowByName(bigAndBananaFileName)).toBeHidden();
+    });
   });
 });
