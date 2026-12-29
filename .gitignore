@@ -23,10 +23,8 @@
 
 # IDE - VSCode
 .vscode/*
-!.vscode/closest-config-finder.sh
 !.vscode/settings.json
 !.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 .history
@@ -48,9 +46,6 @@ testem.log
 /e2e/*.map
 /e2e-output
 /e2e-downloads
-.protractor-fail-fast
-.protractor-smartrunner
-/protractorFailuresReport
 /storage-state
 
 # System Files
