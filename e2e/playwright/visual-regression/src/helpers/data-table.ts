@@ -27,6 +27,14 @@ import { DataTableComponent, test, timeouts } from '@alfresco/aca-playwright-sha
 
 const NAME_COLUMN = 'Name';
 
+export async function expectRowOrder(dataTable: DataTableComponent, expectedNames: string[]): Promise<void> {
+  await expect
+    .poll(() => dataTable.getRowLocator.evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label'))), {
+      message: 'rows should be in the expected order'
+    })
+    .toEqual(expectedNames);
+}
+
 export async function sortRowsByName(dataTable: DataTableComponent, expectedNames: string[]): Promise<void> {
   await test.step(
     'Sort rows by name',
@@ -36,11 +44,7 @@ export async function sortRowsByName(dataTable: DataTableComponent, expectedName
       await dataTable.sortBy(NAME_COLUMN, 'asc');
       await dataTable.spinnerWaitForReload();
 
-      await expect
-        .poll(() => dataTable.getRowLocator.evaluateAll((rows) => rows.map((row) => row.getAttribute('aria-label'))), {
-          message: 'rows should be sorted by name'
-        })
-        .toEqual(expectedNames);
+      await expectRowOrder(dataTable, expectedNames);
     },
     { box: true }
   );

@@ -107,7 +107,7 @@ test.describe('Visual Regression - Favorites', () => {
     });
 
     test.afterAll(async () => {
-      await sitesApi?.deleteSites([siteId]);
+      await Utils.deleteNodesSitesEmptyTrashcan(undefined, undefined, 'afterAll failed', sitesApi, [siteId]);
     });
 
     test('[XAT-21097] Favorite libraries list - with items', async ({ favoritesLibrariesPage }) => {

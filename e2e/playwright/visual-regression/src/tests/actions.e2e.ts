@@ -95,26 +95,17 @@ test.describe('Visual Regression - Actions', () => {
       await expect(myLibrariesPage.dataTable.getRowByName(libraryName), 'library should be listed').toBeVisible({ timeout: timeouts.large });
     });
 
-    async function openMenuWithFavoriteState(myLibrariesPage: MyLibrariesPage, openMenu: () => Promise<void>): Promise<void> {
+    async function openFavoriteLibraryMenu(myLibrariesPage: MyLibrariesPage, openMenu: () => Promise<void>): Promise<void> {
       const removeFavoriteButton = myLibrariesPage.page.getByRole('menuitem', { name: REMOVE_FAVORITE_LABEL, exact: true });
       const favoriteButton = myLibrariesPage.page.getByRole('menuitem', { name: FAVORITE_LABEL, exact: true });
 
       await openMenu();
-      await expect(removeFavoriteButton.or(favoriteButton), 'favorite toggle should be rendered').toBeVisible();
-      if (await favoriteButton.isVisible()) {
-        const favoriteSaved = myLibrariesPage.page.waitForResponse(
-          (response) => response.url().includes('/favorites') && response.request().method() === 'POST' && response.ok()
-        );
-        await favoriteButton.click();
-        await favoriteSaved;
-        await expect(myLibrariesPage.matMenu.getRoot()).toBeHidden();
-        await openMenu();
-      }
-      await expect(removeFavoriteButton, 'library should be a favorite').toBeVisible();
+      await expect(removeFavoriteButton, 'library should be shown as a favorite').toBeVisible({ timeout: timeouts.large });
+      await expect(favoriteButton, 'add favorite action should not be shown').toBeHidden();
     }
 
     test('[XAT-21088] Context menu - opened on a library row', async ({ myLibrariesPage }) => {
-      await openMenuWithFavoriteState(myLibrariesPage, () => myLibrariesPage.dataTable.rightClickOnItem(libraryName));
+      await openFavoriteLibraryMenu(myLibrariesPage, () => myLibrariesPage.dataTable.rightClickOnItem(libraryName));
 
       await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21088-context-menu-library-row.png');
     });
@@ -127,7 +118,7 @@ test.describe('Visual Regression - Actions', () => {
 
     test('[XAT-21081] More actions menu - library selected', async ({ myLibrariesPage }) => {
       await myLibrariesPage.dataTable.selectItems(libraryName);
-      await openMenuWithFavoriteState(myLibrariesPage, () => myLibrariesPage.acaHeader.clickMoreActions());
+      await openFavoriteLibraryMenu(myLibrariesPage, () => myLibrariesPage.acaHeader.clickMoreActions());
 
       await expectVisualMatch(myLibrariesPage.matMenu.getRoot(), 'XAT-21081-more-actions-menu-library-selected.png');
     });

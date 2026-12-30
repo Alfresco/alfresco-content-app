@@ -23,12 +23,12 @@
  */
 
 import { expect } from '@playwright/test';
-import { FavoritesApi } from '@alfresco/aca-playwright-shared';
+import { FavoritesApi, timeouts } from '@alfresco/aca-playwright-shared';
 
 export async function ensureLibraryIsFavorite(username: string, siteId: string): Promise<void> {
   const favoritesApi = await FavoritesApi.initialize(username, username);
   if (!(await favoritesApi.isFavorite(username, siteId))) {
     await favoritesApi.addFavoriteById('site', siteId);
   }
-  expect(await favoritesApi.isFavoriteWithRetry(username, siteId, { expect: true }), 'library should be a favorite').toBe(true);
+  await expect.poll(() => favoritesApi.isFavorite(username, siteId), { message: 'library should be a favorite', timeout: timeouts.large }).toBe(true);
 }
