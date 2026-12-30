@@ -19,3 +19,4 @@ applyTo: "**/*.html"
 * All interactive elements must be keyboard accessible
 * Ensure 4.5:1 contrast ratio for normal text, 3:1 for large text
 * Use `aria-live="polite"` for status updates
+* Full rules and checklist: `accessibility.instructions.md`
