@@ -1,6 +1,6 @@
 {
     "APP": {
-        "COPYRIGHT": "© 2005-2026 Hyland Software, Inc. e sue affiliate. Tutti i diritti riservati.",
+        "COPYRIGHT": "© 2005-2026 Hyland Software, Inc. e le sue affiliate. Tutti i diritti riservati.",
         "TITLE": "Workspace",
         "ABOUT": {
             "VERSION": "Versione:",
@@ -9,7 +9,7 @@
                 "ID": "ID",
                 "NAME": "Nome",
                 "VERSION": "Versione",
-                "VENDOR": "Venditore",
+                "VENDOR": "Fornitore",
                 "LICENSE": "Licenza",
                 "RUNTIME": "Runtime",
                 "DESCRIPTION": "Descrizione"
@@ -39,7 +39,7 @@
         },
         "LANGUAGE": "Lingua",
         "SIGN_IN": "Accedi",
-        "SIGN_OUT": "Disconnetti",
+        "SIGN_OUT": "Esci",
         "EDIT_PROFILE": {
             "MY_PROFILE": "Il mio profilo",
             "GENERAL": "Generale",
@@ -57,9 +57,9 @@
             "NAME": "Nome",
             "ADDRESS": "Indirizzo",
             "POSTCODE": "Codice postale",
-            "VALID_PHONE_FORMAT_HINT": "Inserisci i numeri con trattini facoltativi. Per i numeri internazionali, includi il prefisso internazionale. Esempi: USA, 1-404-123-4567; Regno Unito, 44 20 7946 0958.",
-            "INVALID_PHONE_FORMAT": "Inserisci un numero di telefono valido",
-            "INVALID_EMAIL_FORMAT": "Inserisci un indirizzo email valido",
+            "VALID_PHONE_FORMAT_HINT": "Immettere i numeri con trattini facoltativi. Per i numeri internazionali, includere il prefisso internazionale. Esempi: USA, 1-404-123-4567; Regno Unito, 44 20 7946 0958.",
+            "INVALID_PHONE_FORMAT": "Immettere un numero di telefono valido",
+            "INVALID_EMAIL_FORMAT": "Immettere un indirizzo e-mail valido",
             "GO_TO_PERSONAL_FILES_BUTTON_LABEL": "Vai a File personali"
         },
         "LOCKED_BY": "Bloccato da: ",
@@ -96,7 +96,7 @@
                 "UPLOAD": "Carica",
                 "UPLOAD_TOOLTIP": "Carica contenuto"
             },
-            "SELECTED": "Selezionato ({{ count }})"
+            "SELECTED": "Selezionati ({{ count }})"
         },
         "BROWSE": {
             "FILE": {
@@ -123,16 +123,16 @@
                 }
             },
             "LIBRARIES": {
-                "TITLE": "Librerie file",
+                "TITLE": "Librerie di file",
                 "DESCRIPTION": "Accedi alle librerie di file",
                 "SIDENAV_LINK": {
-                    "LABEL": "Librerie file",
-                    "TOOLTIP": "Librerie file"
+                    "LABEL": "Librerie di file",
+                    "TOOLTIP": "Librerie di file"
                 },
                 "EMPTY_STATE": {
                     "FILE_LIBRARIES": {
                         "TITLE": "L'utente non è ancora membro di alcuna libreria di file",
-                        "TEXT": "Unire le librerie per caricare, visualizzare e condividere file."
+                        "TEXT": "Partecipa alle librerie per caricare, visualizzare e condividere file."
                     },
                     "FAVORITE_LIBRARIES": {
                         "TITLE": "Nessuna libreria preferita",
@@ -159,10 +159,10 @@
                         }
                     },
                     "ALL_LIBRARIES": {
-                        "TITLE": "Tutte le biblioteche",
+                        "TITLE": "Tutte le librerie",
                         "SIDENAV_LINK": {
-                            "LABEL": "Tutte le biblioteche",
-                            "TOOLTIP": "Accedi a tutte le biblioteche"
+                            "LABEL": "Tutte le librerie",
+                            "TOOLTIP": "Accedi a tutte le librerie"
                         }
                     }
                 },
@@ -175,7 +175,7 @@
             "SHARED": {
                 "TITLE": "File condivisi",
                 "SIDENAV_LINK": {
-                    "LABEL": "Condiviso",
+                    "LABEL": "Condivisi",
                     "TOOLTIP": "Visualizza file condivisi"
                 },
                 "EMPTY_STATE": {
@@ -198,11 +198,11 @@
                 "TITLE": "Preferiti",
                 "SIDENAV_LINK": {
                     "LABEL": "Preferiti",
-                    "TOOLTIP": "Visualizza file e cartelle preferite"
+                    "TOOLTIP": "Visualizza file e cartelle preferiti"
                 },
                 "EMPTY_STATE": {
                     "TITLE": "Nessun file o cartella preferiti",
-                    "TEXT": "Elementi preferiti da recuperare facilmente in un altro momento."
+                    "TEXT": "Aggiungi ai preferiti gli elementi che vuoi trovare facilmente in seguito."
                 }
             },
             "TRASHCAN": {
@@ -218,7 +218,7 @@
                 }
             },
             "ABOUT": {
-                "TITLE": "Informazioni su"
+                "TITLE": "Informazioni"
             },
             "SEARCH": {
                 "DEFAULT_SEARCH": "Predefinita",
@@ -226,7 +226,7 @@
                 "EFFECTIVITY": "Validità",
                 "TITLE": "Risultati della ricerca",
                 "FILTER_SET": "Set di filtri:",
-                "LOADING": "Caricamento dei risultati di ricerca in corso, attendi.",
+                "LOADING": "Caricamento dei risultati di ricerca in corso, attendere.",
                 "ADVANCED_FILTERS": "Filtri avanzati:",
                 "RESET": "Reimposta",
                 "RESET_ACTION": "Reimposta filtri di ricerca",
@@ -239,24 +239,24 @@
                     "NAME_REQUIRED_ERROR": "Questo campo è obbligatorio",
                     "DESCRIPTION_LABEL": "Descrizione",
                     "SAVE_SUCCESS": "Ricerca salvata",
-                    "SAVE_ERROR": "Si é verificato un errore. Non è stato possibile salvare la ricerca.",
-                    "SEARCH_NAME_NOT_UNIQUE_ERROR": "La ricerca salvata col nome “{{ name }}“ esiste giá.",
+                    "SAVE_ERROR": "Si è verificato un errore. Non è stato possibile salvare la ricerca.",
+                    "SEARCH_NAME_NOT_UNIQUE_ERROR": "La ricerca salvata col nome “{{ name }}” esiste già.",
                     "NAVBAR": {
                         "TITLE": "Ricerche salvate ({{ number }})",
-                        "MANAGE_BUTTON": "Gestione ricerche"
+                        "MANAGE_BUTTON": "Gestisci ricerche"
                     },
                     "EDIT_DIALOG": {
                         "CONTEXT_OPTION": "Modifica ricerca",
                         "TITLE": "Modifica ricerca salvata",
                         "SUCCESS_MESSAGE": "Ricerca salvata modificata con successo",
-                        "ERROR_MESSAGE": "Si é verificato un errore. Non è stato possibile modificare la ricerca salvata."
+                        "ERROR_MESSAGE": "Si è verificato un errore. Non è stato possibile modificare la ricerca salvata."
                     },
                     "DELETE_DIALOG": {
                         "CONTEXT_OPTION": "Elimina ricerca",
                         "TITLE": "Elimina ricerca salvata",
                         "CONTENT": "Eliminare questa ricerca?",
                         "SUCCESS_MESSAGE": "Ricerca salvata eliminata con successo",
-                        "ERROR_MESSAGE": "Si é verificato un errore. Non è stato possibile eliminare la ricerca salvata."
+                        "ERROR_MESSAGE": "Si è verificato un errore. Non è stato possibile eliminare la ricerca salvata."
                     },
                     "LIST": {
                         "TITLE": "Ricerche salvate",
@@ -268,8 +268,6 @@
                         "EXECUTE_SEARCH": "Esegui ricerca"
                     }
                 },
-                "FOUND_RESULTS": "{{ number }} risultati trovati",
-                "FOUND_ONE_RESULT": "{{ number }} risultato trovato",
                 "CUSTOM_ROW": {
                     "MODIFIED": "Modificato",
                     "BY_USER": "da {{ user }}",
@@ -308,11 +306,11 @@
             "REMOVE_FAVORITE": "Rimuovi preferito",
             "UNSHARE": "Rimuovi condivisione",
             "DETAILS": "Visualizza dettagli",
-            "VERSIONS": "Gestione versioni",
-            "UPLOAD_VERSION": "Caricare la nuova versione",
+            "VERSIONS": "Gestisci versioni",
+            "UPLOAD_VERSION": "Carica nuova versione",
             "TOGGLE-SIDENAV": "Attiva/disattiva barra di navigazione laterale",
             "SHARE": "Condividi",
-            "SHARE_EDIT": "Impostazioni di collegamento condiviso",
+            "SHARE_EDIT": "Impostazioni del collegamento condiviso",
             "PRINT": "Stampa",
             "FULLSCREEN": "Attiva modalità schermo intero",
             "JOIN": "Partecipa",
@@ -322,31 +320,31 @@
             "EDIT_OFFLINE_CANCEL": "Annulla modifica",
             "CHANGE_ASPECT": "Modifica aspetti",
             "ADD_ASPECTS": "Aggiungi aspetti",
-            "NODE_INFO": "Informazione",
+            "NODE_INFO": "Informazioni",
             "LOCATE_LINKED_ITEM": "Individua elemento collegato",
             "CREATE_LINK": "Crea collegamento"
         },
         "DIALOGS": {
             "CONFIRM_PURGE": {
-                "TITLE": "Elimina dal cestino?",
+                "TITLE": "Eliminare dal cestino?",
                 "MESSAGE": "Questa operazione eliminerà in maniera permanente gli elementi selezionati.",
                 "YES_LABEL": "Elimina",
-                "NO_LABEL": "Salvare"
+                "NO_LABEL": "Mantieni"
             },
             "CONFIRM_DELETE_LINK": {
-                "TITLE": "Eliminare il link?",
-                "MESSAGE": "I link vengono eliminati definitivamente e non possono essere ripristinati dal cestino.",
+                "TITLE": "Eliminare il collegamento?",
+                "MESSAGE": "I collegamenti vengono eliminati definitivamente e non possono essere ripristinati dal cestino.",
                 "YES_LABEL": "Elimina",
                 "NO_LABEL": "Annulla"
             },
             "CONFIRM_LEAVE": {
                 "TITLE": "Uscire dalla libreria?",
-                "MESSAGE": "L'uscita comporta la rimozione dei dati di accesso.",
+                "MESSAGE": "L'uscita comporta la rimozione dell'accesso.",
                 "YES_LABEL": "OK",
                 "NO_LABEL": "Annulla"
             },
             "MOBILE_APP": {
-                "MOBILE_APP_BUTTON_LABEL": "Apri nell'App",
+                "MOBILE_APP_BUTTON_LABEL": "Apri nell'app",
                 "DOWNLOAD_APP_BUTTON_LABEL": "Non si dispone dell'app? Scaricarla ora.",
                 "OPEN_ALFRESCO_MOBILE_APP": "Aprire con l'applicazione Alfresco Mobile?"
             }
@@ -376,14 +374,14 @@
                 "GENERIC": "Azione non eseguita correttamente. Riprovare o contattare il team IT.",
                 "CONFLICT": "Nome già in uso, provare un nome diverso.",
                 "NODE_MOVE": "Spostamento non eseguito correttamente, file con lo stesso nome già esistente.",
-                "FILE_FOLDER_MOVE": "Spostamento non eseguito correttamente, un file o una cartella con lo stesso nome già esistente.",
+                "FILE_FOLDER_MOVE": "Spostamento non eseguito correttamente, esiste già un file o una cartella con lo stesso nome.",
                 "MOVE_UNDO": "Non è stato possibile annullare lo spostamento.",
                 "NODE_LINK_DUPLICATE": "Impossibile creare il collegamento, esiste già un collegamento con lo stesso nome in questa posizione.",
                 "EXISTENT_FOLDER": "Esiste già una cartella con questo nome. Provare un nome diverso.",
                 "NODE_DELETION": "Impossibile eliminare {{ name }}",
                 "NODE_DELETION_PLURAL": "Impossibile eliminare {{ number }} elementi",
-                "NODE_DELETION_CONFLICT_FOLDER": "Questa cartella non può essere eliminata perché contiene un file in fase di modifica. Carica il file modificato o annulla la modifica, quindi elimina la cartella",
-                "NODE_DELETION_CONFLICT_FILE": "Questo file non può essere eliminato perché è in fase di modifica. Carica il file modificato o annulla la modifica, quindi elimina il file",
+                "NODE_DELETION_CONFLICT_FOLDER": "Questa cartella non può essere eliminata perché contiene un file in fase di modifica. Caricare il file modificato o annullare la modifica, quindi eliminare la cartella",
+                "NODE_DELETION_CONFLICT_FILE": "Questo file non può essere eliminato perché è in fase di modifica. Caricare il file modificato o annullare la modifica, quindi eliminare il file",
                 "NODE_RESTORE": "Impossibile ripristinare {{ name }}",
                 "NODE_RESTORE_PLURAL": "Impossibile ripristinare {{ number }} elementi",
                 "PERMISSION": "Non si dispone dell'accesso per eseguire questa operazione",
@@ -395,9 +393,9 @@
                         "SINGULAR": "Impossibile eliminare {{ name }}"
                     },
                     "NODES_RESTORE": {
-                        "PARTIAL_PLURAL": "{{ number }} elementi non ripristinati a causa di problemi con la posizione di ripristino",
-                        "NODE_EXISTS": "Impossibile eseguire il ripristino. {{ name }} è già esistente.",
-                        "LOCATION_MISSING": "Impossibile ripristinare {{ name }}. La posizione originale non esiste più.",
+                        "PARTIAL_PLURAL": "{{ number }} elementi non ripristinati a causa di problemi con il percorso di ripristino",
+                        "NODE_EXISTS": "Impossibile eseguire il ripristino. {{ name }} è già esistente",
+                        "LOCATION_MISSING": "Impossibile ripristinare {{ name }}. La posizione originale non esiste più",
                         "GENERIC": "Si è verificato un problema durante il ripristino di {{ name }}"
                     }
                 },
@@ -407,7 +405,7 @@
             "UPLOAD": {
                 "ERROR": {
                     "GENERIC": "Caricamento non riuscito. Se il problema persiste, contattare l'IT",
-                    "CONFLICT": "Nuova versione non caricata. Esiste già un file con lo stesso nome.",
+                    "CONFLICT": "Nuova versione non caricata. Esiste già un file con lo stesso nome",
                     "500": "Errore interno del server. Riprovare o contattare il supporto IT [500]",
                     "504": "Timeout del server. Riprovare o contattare il supporto IT [504]",
                     "403": "Autorizzazioni insufficienti per caricare in questa posizione [403]",
@@ -419,7 +417,7 @@
                     "NODES_PURGE": {
                         "PLURAL": "{{ number }} elementi eliminati",
                         "SINGULAR": "{{ name }} eliminato",
-                        "PARTIAL_SINGULAR": "Elemento {{ name }} eliminato. Impossibile eliminare l'elemento {{ failed }}.",
+                        "PARTIAL_SINGULAR": "Elemento {{ name }} eliminato. Impossibile eliminarne {{ failed }}",
                         "PARTIAL_PLURAL": "{{ number }} elementi eliminati, impossibile eliminare {{ failed }}"
                     },
                     "NODES_RESTORE": {
@@ -430,16 +428,16 @@
                 "NODE_DELETION": {
                     "SINGULAR": "{{ name }} eliminato",
                     "PLURAL": "{{ number }} elementi eliminati",
-                    "PARTIAL_SINGULAR": "Elemento {{ success }} eliminato, impossibile eliminare {{ failed }}",
-                    "PARTIAL_PLURAL": "Elementi {{ success }} eliminati, impossibile eliminare {{ failed }}"
+                    "PARTIAL_SINGULAR": "Eliminato {{ success }} elemento, impossibile eliminarne {{ failed }}",
+                    "PARTIAL_PLURAL": "Eliminati {{ success }} elementi, impossibile eliminarne {{ failed }}"
                 },
                 "NODE_COPY": {
-                    "SINGULAR": "Elemento {{ success }} copiato",
-                    "PLURAL": "Elementi {{ success }} copiati",
-                    "PARTIAL_SINGULAR": "Elemento {{ success }} copiato. Impossibile copiare l'elemento {{ failed }}.",
-                    "PARTIAL_PLURAL": "Elementi {{ success }} copiati. Impossibile copiare {{ failed }}.",
-                    "FAIL_SINGULAR": "Impossibile copiare l'elemento {{ failed }}.",
-                    "FAIL_PLURAL": "Impossibile copiare gli elementi {{ failed }}."
+                    "SINGULAR": "{{ success }} elemento copiato",
+                    "PLURAL": "{{ success }} elementi copiati",
+                    "PARTIAL_SINGULAR": "{{ success }} elemento copiato. Impossibile copiarne {{ failed }}.",
+                    "PARTIAL_PLURAL": "{{ success }} elementi copiati. Impossibile copiare {{ failed }} elementi.",
+                    "FAIL_SINGULAR": "Impossibile copiare {{ failed }} elemento.",
+                    "FAIL_PLURAL": "Impossibile copiare {{ failed }} elementi."
                 },
                 "NODE_LINK": {
                     "SINGULAR": "Collegamento creato per {{ success }} elemento",
@@ -455,8 +453,8 @@
                     "FROM_TO": "{{ node }} spostato in {{ target }}",
                     "UNDO_SUCCESS": "Spostamento annullato con successo",
                     "PARTIAL": {
-                        "SINGULAR": "Elemento {{ partially }} parzialmente spostato.",
-                        "PLURAL": "Elementi {{ partially }} parzialmente spostati.",
+                        "SINGULAR": "{{ partially }} elemento spostato parzialmente.",
+                        "PLURAL": "{{ partially }} elementi parzialmente spostati.",
                         "FAIL": "Impossibile spostare {{ failed }}."
                     }
                 },
@@ -465,8 +463,8 @@
                     "FOLDER_FROM_TEMPLATE_SUCCESS": "La cartella {{ name }} è stata creata dal modello"
                 },
                 "LIBRARY_DELETED": "Libreria eliminata",
-                "LEFT_LIBRARY": "Sei uscito dalla libreria",
-                "FAVORITE_NODE_ADDED": "{{ name }} Aggiunto",
+                "LEFT_LIBRARY": "Uscita dalla libreria eseguita",
+                "FAVORITE_NODE_ADDED": "{{ name }} aggiunto ai preferiti",
                 "FAVORITE_NODES_ADDED": "{{ number }} elementi aggiunti ai preferiti",
                 "FAVORITE_NODE_REMOVED": "{{ name }} rimosso dai preferiti",
                 "FAVORITE_NODES_REMOVED": "{{ number }} elementi rimossi dai preferiti",
@@ -480,8 +478,8 @@
             "GROUP_IPTC_CORE_CONTENT_INFO": "Contenuto IPTC",
             "GROUP_IPTC_CORE_STATUS_INFO": "Stato IPTC",
             "GROUP_IPTC_EXT_DESCRIPTION": "Descrizione immagine IPTC",
-            "GROUP_IPTC_EXT_AO_DETAIL": "Dettaglio oggetto o grafica IPTC",
-            "GROUP_IPTC_EXT_MODEL_INFO": "Informazioni sul modello IPTC",
+            "GROUP_IPTC_EXT_AO_DETAIL": "Dettaglio opera d'arte o oggetto IPTC",
+            "GROUP_IPTC_EXT_MODEL_INFO": "Informazioni IPTC sul modello",
             "GROUP_IPTC_EXT_ADMIN_INFO": "Informazioni di amministrazione IPTC",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "Informazioni sui diritti IPTC",
             "GROUP_IPTC_EXT_OTHER": "Altro IPTC",
@@ -495,11 +493,11 @@
             "TABS": {
                 "ASSOCIATIONS": "Associazioni",
                 "PROPERTIES": "Proprietà",
-                "LIBRARY_PROPERTIES": "Informazioni su",
+                "LIBRARY_PROPERTIES": "Informazioni",
                 "VERSIONS": "Versioni",
                 "COMMENTS": "Commenti",
                 "PERMISSIONS": "Autorizzazioni",
-                "EXPAND": "Espandi"
+                "EXPAND": "Espandi pannello"
             },
             "ASSOCIATIONS": {
                 "EMPTY": "{{ name }} non ha associazioni.",
@@ -512,11 +510,11 @@
                     "CANCEL": "Annulla",
                     "CLOSE": "Chiudi"
                 },
-                "DELETE": "Rimuovi associazione",
+                "DELETE": "Elimina associazione",
                 "DELETE_SUCCESS": "Associazione eliminata con successo.",
                 "DELETE_ERROR": "Si è verificato un errore durante l'eliminazione dell'associazione.",
                 "DELETE_DIALOG": {
-                    "TITLE": "Rimuovi associazione",
+                    "TITLE": "Elimina associazione",
                     "MESSAGE": "Si desidera eliminare questa associazione?",
                     "YES_LABEL": "Elimina",
                     "NO_LABEL": "Annulla"
@@ -528,9 +526,9 @@
             "COLLAPSE_NAVIGATION_ALT": "Icona per comprimere il menu di navigazione",
             "OPTIONS_SETTINGS": "Opzioni e impostazioni",
             "MY_PROFILE": "Il mio profilo",
-            "EXPAND_NAVIGATION": "Espande il menu di navigazione",
+            "EXPAND_NAVIGATION": "Espandi il menu di navigazione",
             "EXPAND_SECTION": "Espandi sezione",
-            "COLLAPSE_SECTION": "Chiudi sezione",
+            "COLLAPSE_SECTION": "Comprimi sezione",
             "EDIT": "Modifica",
             "CANCEL": "Annulla",
             "SAVE": "Salva",
@@ -539,20 +537,20 @@
         },
         "NODE_INFO": {
             "ICON": "Icona nodo",
-            "TITLE": "Informazione",
+            "TITLE": "Informazioni",
             "SIZE": "Dimensione",
             "NUMBER_OF_FILES": "Numero di file",
             "CALCULATING": "Calcolo...",
             "NOT_AVAILABLE": "N/D",
             "LOCATION": "Posizione",
-            "REFERENCED": "Riferito",
+            "REFERENCED": "Referenziato",
             "CREATED": "Creato",
             "MODIFIED": "Modificato",
-            "DONE": "Fatto",
+            "DONE": "Fine",
             "ERROR": "Qualcosa è andato storto, chiudere questa finestra di dialogo e riprovare"
         },
         "ADDITIONAL_REFERENCES_DIALOG": {
-            "TITLE": "Posizione di riferimento aggiuntiva",
+            "TITLE": "Posizioni di riferimento aggiuntive",
             "NO_LOCATIONS": "{{ name }} non è referenziato in alcuna posizione.",
             "DESCRIPTION": "{{ name }} è attualmente referenziato in queste posizioni.",
             "CLOSE": "Chiudi"
@@ -583,9 +581,9 @@
                 "DESCRIPTION": "Descrizione"
             },
             "ERRORS": {
-                "DESCRIPTION_TOO_LONG": "Utilizzare 512 o meno per la descrizione",
+                "DESCRIPTION_TOO_LONG": "Utilizzare 512 caratteri o meno per la descrizione",
                 "TITLE_TOO_LONG": "Utilizzare 256 caratteri o meno per il titolo",
-                "REQUIRED": "Nome obbligatorio",
+                "REQUIRED": "Il nome è obbligatorio",
                 "SPECIAL_CHARACTERS": "Il nome non può contenere questi caratteri * \" < > \\ / ? : |",
                 "ENDING_DOT": "Il nome non può terminare con un punto.",
                 "ONLY_SPACES": "Il nome non può contenere solo spazi"
@@ -597,7 +595,7 @@
     },
     "VERSION": {
         "DIALOG": {
-            "TITLE": "Caricare la nuova versione",
+            "TITLE": "Carica nuova versione",
             "CANCEL": "Annulla",
             "UPLOAD": "Carica"
         },
@@ -624,9 +622,9 @@
             }
         },
         "VISIBILITY": {
-            "PRIVATE": "Privato",
-            "PUBLIC": "Pubblico",
-            "MODERATED": "Moderato"
+            "PRIVATE": "Privata",
+            "PUBLIC": "Pubblica",
+            "MODERATED": "Moderata"
         },
         "HINTS": {
             "SITE_TITLE_EXISTS": "Nome libreria già utilizzato"
@@ -636,11 +634,11 @@
             "EXISTENT_SITE": "L'ID libreria non è disponibile. Provare con un altro ID libreria.",
             "CONFLICT": "L'ID libreria specificato è già in uso. Verificare il cestino.",
             "ID_TOO_LONG": "Utilizzare 72 caratteri o meno per il nome URL",
-            "DESCRIPTION_TOO_LONG": "Utilizzare 512 o meno per la descrizione",
-            "TITLE_TOO_LONG_OR_MISSING": "Usa massimo 256 caratteri per il titolo",
-            "ILLEGAL_CHARACTERS": "Utilizza solo lettere e numeri",
+            "DESCRIPTION_TOO_LONG": "Utilizzare 512 caratteri o meno per la descrizione",
+            "TITLE_TOO_LONG_OR_MISSING": "Utilizzare 256 caratteri o meno per il titolo",
+            "ILLEGAL_CHARACTERS": "Utilizzare solo lettere e numeri",
             "ONLY_SPACES": "Il nome della libreria non può contenere solo spazi",
-            "LIBRARY_UPDATE_ERROR": "Si è verificato un errore di caricamento delle proprietà della libreria"
+            "LIBRARY_UPDATE_ERROR": "Si è verificato un errore durante l'aggiornamento delle proprietà della libreria"
         },
         "SUCCESS": {
             "LIBRARY_UPDATED": "Proprietà della libreria aggiornate"
@@ -648,10 +646,10 @@
     },
     "SEARCH": {
         "BULK_ACTIONS_DROPDOWN": {
-            "LABEL": "Azioni collettive",
-            "TITLE": "Selezionare un’azione per tutti i {{ count }} risultati",
-            "BULK_NOT_AVAILABLE": "Azioni in blocco (non disponibile)",
-            "BULK_NOT_AVAILABLE_TOOLTIP": "Azioni in blocco non possono essere utilizzate senza i risultati di ricerca"
+            "LABEL": "Azioni in blocco",
+            "TITLE": "Selezionare un'azione per tutti i {{ count }} risultati",
+            "BULK_NOT_AVAILABLE": "Azioni in blocco (non disponibili)",
+            "BULK_NOT_AVAILABLE_TOOLTIP": "Le azioni in blocco non possono essere utilizzate senza i risultati di ricerca"
         },
         "INPUT": {
             "PLACEHOLDER": "Cerca",
@@ -659,27 +657,27 @@
             "FOLDERS": "Cartelle",
             "LIBRARIES": "Librerie",
             "MIN_LENGTH": "La stringa di ricerca deve contenere almeno 2 caratteri alfanumerici.",
-            "REQUIRED": "L'input di ricerca è obbligatorio.",
-            "WHITESPACE": "L'input di ricerca non può essere solo spazi bianchi.",
+            "REQUIRED": "La stringa di ricerca è obbligatoria.",
+            "WHITESPACE": "La stringa di ricerca non può contenere solo spazi.",
             "IN_PREFIX": "In",
             "FILES_AND_FOLDERS": "File e cartelle",
-            "RESET": "Ripristina",
+            "RESET": "Reimposta",
             "SEARCH_IN": "Cerca in",
-            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Cambia modalità di ricerca.\n\nRicerca normale: trova il testo mentre lo digiti.\n\nRicerca tramite formula: utilizza caratteri speciali per creare una query. Il sistema interpreta i simboli come sintassi di ricerca.\n",
+            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Cambia modalità di ricerca.\n\nRicerca normale: trova il testo mentre lo si digita.\n\nRicerca tramite formula: utilizza caratteri speciali per creare una query. Il sistema interpreta i simboli come sintassi di ricerca.",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_REGULAR": "Ricerca normale",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_FORMULA": "Ricerca tramite formula"
         },
         "SORT": {
             "SORTING_OPTION": "Ordina per",
-            "ASCENDING": "Ordine crescente",
-            "DESCENDING": "Ordine decrescente",
+            "ASCENDING": "Crescente",
+            "DESCENDING": "Decrescente",
             "RELEVANCE": "Pertinenza",
             "FILENAME": "Nome file",
             "TITLE": "Titolo",
             "MODIFIED_DATE": "Data di modifica",
             "SIZE": "Dimensione",
             "TYPE": "Tipo",
-            "MODIFIER": "Modificatore",
+            "MODIFIER": "Modificato da",
             "CREATE_DATE": "Data di creazione"
         },
         "CLOSE_BUTTON": {
@@ -687,7 +685,7 @@
         },
         "FACET_FIELDS": {
             "CREATOR": "Creatore",
-            "MODIFIER": "Modificatore"
+            "MODIFIER": "Modificato da"
         },
         "CATEGORIES": {
             "CATEGORIES": "Categorie",
@@ -723,7 +721,7 @@
                     "TITLE": "Selezionare il tipo",
                     "FOLDER": "Cartella",
                     "DOCUMENT": "Documento",
-                    "LINK": "Link"
+                    "LINK": "Collegamento"
                 },
                 "SIZE": {
                     "TITLE": "Dimensioni contenuto (intervallo)",
@@ -754,7 +752,7 @@
     },
     "FILE_UPLOAD": {
         "ERRORS": {
-            "409": "Questo nome è già in uso. Provare con un altro nome [409]."
+            "409": "Questo nome è già in uso. Provare con un altro nome [409]"
         }
     },
     "ADF_VERSION_LIST": {

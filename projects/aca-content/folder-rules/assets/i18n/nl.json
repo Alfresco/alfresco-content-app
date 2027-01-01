@@ -24,8 +24,8 @@
         "COMPARATOR": "Comparator",
         "VALUE": "Waarde",
         "LOGIC_OPERATOR": "Logische operator",
-        "GROUP_CONDITIONS": "Groepscondities",
-        "CONDITIONS": "Condities"
+        "GROUP_CONDITIONS": "Groepsvoorwaarden",
+        "CONDITIONS": "Voorwaarden"
       },
       "PLACEHOLDER": {
         "NAME": "Regelnaam invoeren",
@@ -38,10 +38,10 @@
         "REQUIRED": "Dit veld is vereist",
         "RULE_COMPOSITE_CONDITION_INVALID": "Eén of meer voorwaardengroepen zijn leeg",
         "INSUFFICIENT_TRIGGERS_SELECTED": "Er is minstens één trigger vereist",
-        "ACTION_REQUIRED": "Actie veld is vereist"
+        "ACTION_REQUIRED": "Actieveld is vereist"
       },
       "TRIGGERS": {
-        "INBOUND": "Items worden gemaakt of gaan naar deze map",
+        "INBOUND": "Items worden aangemaakt of gaan naar deze map",
         "UPDATE": "Items worden bijgewerkt",
         "OUTBOUND": "Items worden verwijderd of verlaten deze map"
       },
@@ -79,7 +79,7 @@
       },
       "LOGIC_OPERATORS": {
         "IF": "Als",
-        "NOT_IF": "NIET Als",
+        "NOT_IF": "NIET als",
         "AND": "En",
         "OR": "Of"
       },
@@ -131,17 +131,17 @@
       "LOAD_MORE_RULE_SETS": "Regels laden uit andere mappen",
       "LOAD_MORE_RULES": "Meer regels laden",
       "LOADING_RULES": "Regels worden geladen",
-      "TOGGLE_RULE_STATE": "{{ name }} regel in-/uitschakelen",
+      "TOGGLE_RULE_STATE": "Regel {{ name }} in-/uitschakelen",
       "INHERITED_RULES_WILL_BE_RUN_FIRST": "Overgenomen regels worden als eerste uitgevoerd",
-      "ALL_LINKED_RULES_ARE_DISABLED": "Alle regels die vanuit deze regelset zijn gekoppeld worden uitgeschakeld",
-      "EDIT_LINK_LABEL": "Koppel regels van een andere map"
+      "ALL_LINKED_RULES_ARE_DISABLED": "Alle regels die vanuit deze regelset zijn gekoppeld, zijn uitgeschakeld",
+      "EDIT_LINK_LABEL": "Regels uit een andere map koppelen"
     },
     "LINK_RULES_DIALOG": {
       "TITLE": "Selecteer een map van waaruit regels moeten worden gekoppeld",
       "CANCEL": "Annuleren",
       "SUBMIT": "Map selecteren",
       "EMPTY_RULES_LIST": {
-        "TITLE": "Geen regels in eigendom",
+        "TITLE": "Geen eigen regels",
         "SUBTITLE": "De geselecteerde map bevat geen eigen regels."
       },
       "LIST_OF_RULES_TO_LINK": "Lijst met regels die worden gekoppeld",

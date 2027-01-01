@@ -59,7 +59,7 @@
             "POSTCODE": "PSČ",
             "VALID_PHONE_FORMAT_HINT": "Zadejte čísla s volitelnými pomlčkami. U mezinárodních čísel uveďte kód země. Příklady: USA, 1-404-123-4567; UK, 44 20 7946 0958.",
             "INVALID_PHONE_FORMAT": "Zadejte platné telefonní číslo",
-            "INVALID_EMAIL_FORMAT": "Zadejte platnou e‑mailovou adresu",
+            "INVALID_EMAIL_FORMAT": "Zadejte platnou e-mailovou adresu",
             "GO_TO_PERSONAL_FILES_BUTTON_LABEL": "Přejít na osobní soubory"
         },
         "LOCKED_BY": "Uzamknul(a): ",
@@ -268,10 +268,8 @@
                         "EXECUTE_SEARCH": "Provést vyhledávání"
                     }
                 },
-                "FOUND_RESULTS": "Nalezené výsledky: {{ number }}",
-                "FOUND_ONE_RESULT": "Nalezené výsledky: {{ number }}",
                 "CUSTOM_ROW": {
-                    "MODIFIED": "Změněno",
+                    "MODIFIED": "Upraveno",
                     "BY_USER": "od {{ user }}",
                     "LOCATION": "Umístění",
                     "SIZE": "Velikost"
@@ -334,7 +332,7 @@
                 "NO_LABEL": "Ponechat"
             },
             "CONFIRM_DELETE_LINK": {
-                "TITLE": "Smazat odkaz?",
+                "TITLE": "Odstranit odkaz?",
                 "MESSAGE": "Odkazy jsou trvale smazány a nelze je obnovit z koše.",
                 "YES_LABEL": "Odstranit",
                 "NO_LABEL": "Zrušit"
@@ -357,8 +355,8 @@
                 "NAME": "Název",
                 "DESCRIPTION": "Popis",
                 "SIZE": "Velikost",
-                "MODIFIED_ON": "Změněno",
-                "MODIFIED_BY": "Změnil(a)",
+                "MODIFIED_ON": "Upraveno",
+                "MODIFIED_BY": "Upravil(a)",
                 "VISIBILITY": "Viditelnost",
                 "TITLE": "Označení",
                 "LOCATION": "Umístění",
@@ -381,17 +379,17 @@
                 "NODE_LINK_DUPLICATE": "Nelze vytvořit odkaz, odkaz se stejným názvem již v tomto umístění existuje.",
                 "EXISTENT_FOLDER": "Složka s tímto názvem již existuje. Zadejte jiný název.",
                 "NODE_DELETION": "„{{ name }}“ nebylo možné odstranit",
-                "NODE_DELETION_PLURAL": "Některé položky ({{ number }}) nebylo možné odstranit",
-                "NODE_DELETION_CONFLICT_FOLDER": "Tuto složku nelze smazat, protože obsahuje soubor, který je upravován. Nahrajte upravený soubor, nebo zrušte úpravu, a poté složku smažte",
-                "NODE_DELETION_CONFLICT_FILE": "Tento soubor nelze smazat, protože je upravován. Nahrajte upravený soubor, nebo zrušte úpravu, a poté soubor smažte",
+                "NODE_DELETION_PLURAL": "Počet položek, které nebylo možné odstranit: {{ number }}",
+                "NODE_DELETION_CONFLICT_FOLDER": "Tuto složku nelze odstranit, protože obsahuje soubor, který je upravován. Odešlete upravený soubor, nebo zrušte úpravu, a poté složku odstraňte",
+                "NODE_DELETION_CONFLICT_FILE": "Tento soubor nelze odstranit, protože je upravován. Odešlete upravený soubor, nebo zrušte úpravu, a poté soubor odstraňte",
                 "NODE_RESTORE": "„{{ name }}“ nebylo možné obnovit",
-                "NODE_RESTORE_PLURAL": "Některé položky ({{ number }}) nebylo možné obnovit",
+                "NODE_RESTORE_PLURAL": "Počet položek, které nebylo možné obnovit: {{ number }}",
                 "PERMISSION": "Nemáte dostatečná přístupová oprávnění",
                 "LOCK_NODE": "Při pokusu o uzamknutí souboru {{ fileName }} došlo k chybě",
                 "UNLOCK_NODE": "Při pokusu o odemknutí souboru {{ fileName }} došlo k chybě",
                 "TRASH": {
                     "NODES_PURGE": {
-                        "PLURAL": "Některé položky ({{ number }}) nebylo možné odstranit",
+                        "PLURAL": "Počet položek, které nebylo možné odstranit: {{ number }}",
                         "SINGULAR": "„{{ name }}“ nebylo možné odstranit"
                     },
                     "NODES_RESTORE": {
@@ -408,8 +406,8 @@
                 "ERROR": {
                     "GENERIC": "Odeslání se nezdařilo. Pokud problém přetrvá, obraťte se na oddělení IT.",
                     "CONFLICT": "Novou verzi nebylo možné odeslat, protože již existuje jiný soubor se stejným názvem",
-                    "500": "Interní chyba serveru. Pokus opakujte nebo se obraťte na podporu IT [500]",
-                    "504": "Vypršel časový limit serveru. Pokus opakujte nebo se obraťte na podporu IT [504]",
+                    "500": "Interní chyba serveru. Zkuste to znovu nebo se obraťte na podporu IT [500]",
+                    "504": "Vypršel časový limit serveru. Zkuste to znovu nebo se obraťte na podporu IT [504]",
                     "403": "Nedostatečná oprávnění pro odeslání do tohoto umístění [403]",
                     "404": "Umístění pro odesílání položek již neexistuje [404]"
                 }
@@ -457,7 +455,7 @@
                     "PARTIAL": {
                         "SINGULAR": "Částečně přesunuté položky: {{ partially }}",
                         "PLURAL": "Částečně přesunuté položky: {{ partially }}",
-                        "FAIL": "Některé položky ({{ failed }}) nebylo možné přesunout."
+                        "FAIL": "Počet položek, které nebylo možné přesunout: {{ failed }}."
                     }
                 },
                 "NODE_CREATE": {
@@ -474,7 +472,7 @@
             }
         },
         "CONTENT_METADATA": {
-            "EXIF_GROUP_TITLE": "Obraz EXIF",
+            "EXIF_GROUP_TITLE": "Obrázek EXIF",
             "GROUP_IPTC_CORE_CONTACT_INFO": "IPTC kontakt",
             "GROUP_IPTC_CORE_IMAGE_INFO": "IPTC obrázek",
             "GROUP_IPTC_CORE_CONTENT_INFO": "IPTC obsah",
@@ -482,7 +480,7 @@
             "GROUP_IPTC_EXT_DESCRIPTION": "Popis IPTC obrázku",
             "GROUP_IPTC_EXT_AO_DETAIL": "IPTC umělecké dílo nebo podrobnosti o objektu",
             "GROUP_IPTC_EXT_MODEL_INFO": "Informace o IPTC modelu",
-            "GROUP_IPTC_EXT_ADMIN_INFO": "Informace o IPTC správci",
+            "GROUP_IPTC_EXT_ADMIN_INFO": "Správní informace IPTC",
             "GROUP_IPTC_EXT_RIGHTS_INFO": "Informace o IPTC právech",
             "GROUP_IPTC_EXT_OTHER": "Jiné IPTC",
             "EFFECTIVITY_GROUP_TITLE": "Platnost"
@@ -499,7 +497,7 @@
                 "VERSIONS": "Verze",
                 "COMMENTS": "Komentáře",
                 "PERMISSIONS": "Oprávnění",
-                "EXPAND": "Rozbalit"
+                "EXPAND": "Rozbalit panel"
             },
             "ASSOCIATIONS": {
                 "EMPTY": "{{ name }} nemá žádná přidružení.",
@@ -534,7 +532,7 @@
             "EDIT": "Upravit",
             "CANCEL": "Zrušit",
             "SAVE": "Uložit",
-            "LOCK_BADGE": "Tento dokument je zamknut uživatelem {{ owner }} pro offline úpravy.",
+            "LOCK_BADGE": "Tento dokument je uzamčen uživatelem {{ owner }} pro offline úpravy.",
             "WORKING_COPY_BADGE": "Původní dokument je zamknut uživatelem {{ owner }} pro offline úpravy."
         },
         "NODE_INFO": {
@@ -547,7 +545,7 @@
             "LOCATION": "Umístění",
             "REFERENCED": "Odkazováno",
             "CREATED": "Vytvořeno",
-            "MODIFIED": "Změněno",
+            "MODIFIED": "Upraveno",
             "DONE": "Dokončeno",
             "ERROR": "Něco se nepovedlo, zavřete toto okno a zkuste to znovu"
         },
@@ -665,7 +663,7 @@
             "FILES_AND_FOLDERS": "Soubory a složky",
             "RESET": "Resetovat",
             "SEARCH_IN": "Vyhledávání v",
-            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Přepnout režim vyhledávání.\n\nBěžné vyhledávání: Vyhledává text během psaní.\n\nVyhledávání pomocí vzorců: K vytvoření dotazu použijte speciální znaky. Systém interpretuje symboly jako syntaxi vyhledávání\n",
+            "SEARCH_MODE_TOGGLE_DESCRIPTION": "Přepnout režim vyhledávání.\n\nBěžné vyhledávání: Vyhledává text během psaní.\n\nVyhledávání pomocí vzorců: K vytvoření dotazu použijte speciální znaky. Systém interpretuje symboly jako syntaxi vyhledávání.",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_REGULAR": "Běžné vyhledávání",
             "SEARCH_MODE_TOGGLE_DESCRIPTION_FORMULA": "Vyhledávání pomocí vzorců"
         },
@@ -695,7 +693,7 @@
             "DATE": "Datum",
             "DATE_TABS": {
                 "CREATED": "Vytvořeno",
-                "MODIFIED": "Změněno"
+                "MODIFIED": "Upraveno"
             },
             "EFFECTIVITY_FROM": "Platnost od",
             "EFFECTIVITY_TO": "Platnost do",
@@ -742,7 +740,7 @@
         "METADATA": {
             "ACTIONS": {
                 "SAVE": "Uložit změny",
-                "CANCEL": "Zrušit změny"
+                "CANCEL": "Zahodit změny"
             }
         }
     },
@@ -783,20 +781,20 @@
         }
     },
     "CHECKOUT": {
-        "CHECKED_OUT_BY": "Uzamknul(a): ",
+        "CHECKED_OUT_BY": "Původní dokument uzamkl(a): ",
         "ERRORS": {
             "CHECKOUT": {
                 "400": "Tento uzel nelze rezervovat. Musí to být uzel typu obsah (cm:content).",
                 "403": "Nemáte potřebná oprávnění pro rezervaci tohoto uzlu.",
-                "409": "Tento uzel je již rezervován nebo zamčen jiným uživatelem."
+                "409": "Tento uzel je již rezervován nebo uzamčen jiným uživatelem."
             },
             "CANCEL_CHECKOUT": {
                 "400": "Rezervaci nelze zrušit. Uzel není typu obsah nebo momentálně není rezervován.",
                 "403": "Nemáte potřebná oprávnění pro zrušení rezervace tohoto uzlu.",
-                "409": "Zrušení rezervace se nezdařilo. Zkuste to znovu nebo kontaktujte svůj IT tým."
+                "409": "Zrušení rezervace se nezdařilo. Zkuste to znovu nebo se obraťte na oddělení IT."
             },
             "404": "Uzel nebyl nalezen.",
-            "UNKNOWN": "Došlo k neočekávané chybě. Zkuste to znovu nebo kontaktujte svůj IT tým."
+            "UNKNOWN": "Došlo k neočekávané chybě. Zkuste to znovu nebo se obraťte na oddělení IT."
         }
     }
 }

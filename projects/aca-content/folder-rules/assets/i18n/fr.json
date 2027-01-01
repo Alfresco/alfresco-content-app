@@ -11,7 +11,7 @@
       "CREATE_TITLE": "Créer une règle",
       "UPDATE": "Mettre à jour",
       "UPDATE_TITLE": "Modifier une règle",
-      "OPEN_ACTION_MENU": "Ouvrir le menu Action"
+      "OPEN_ACTION_MENU": "Ouvrir le menu d'actions"
     },
     "RULE_DETAILS": {
       "LABEL": {
@@ -25,7 +25,7 @@
         "VALUE": "Valeur",
         "LOGIC_OPERATOR": "Opérateur logique",
         "GROUP_CONDITIONS": "Conditions de groupe",
-        "CONDITIONS": "Condition"
+        "CONDITIONS": "Conditions"
       },
       "PLACEHOLDER": {
         "NAME": "Entrer le nom de la règle",
@@ -50,22 +50,22 @@
         "IS_ASYNCHRONOUS": "Exécuter la règle en arrière-plan",
         "DISABLE_RULE": "Désactiver la règle",
         "ERROR_SCRIPT": "Si des erreurs surviennent, exécuter le script",
-        "NO_SCRIPT": "Aucun"
+        "NO_SCRIPT": "Aucune"
       },
       "COMPARATORS": {
         "EQUALS": "(=) Est égal à",
         "CONTAINS": "Contient",
         "STARTS_WITH": "Commence par",
-        "ENDS_WITH": "Finit par",
+        "ENDS_WITH": "Se termine par",
         "GREATER_THAN": "(>) Supérieur à",
         "LESS_THAN": "(<) Inférieur à",
         "GREATER_THAN_OR_EQUAL": "(>=) Supérieur ou égal à",
         "LESS_THAN_OR_EQUAL": "(<=) Inférieur ou égal à",
-        "ON": "(=) A cet instant",
+        "ON": "(=) Le",
         "AFTER": "(>) Après",
         "BEFORE": "(<) Avant",
-        "ON_OR_AFTER": "(>=) A cet instant ou après",
-        "ON_OR_BEFORE": "(<=) A cet instant ou avant",
+        "ON_OR_AFTER": "(>=) Le ou après",
+        "ON_OR_BEFORE": "(<=) Le ou avant",
         "INSTANCE_OF": "(=) Est"
       },
       "FIELDS": {
@@ -79,7 +79,7 @@
       },
       "LOGIC_OPERATORS": {
         "IF": "Si",
-        "NOT_IF": "PAS Si",
+        "NOT_IF": "PAS si",
         "AND": "Et",
         "OR": "Ou"
       },
@@ -116,7 +116,7 @@
     },
     "CONFIRMATION_DIALOG": {
       "DELETE_RULE": {
-        "TITLE": "Supprimez la règle",
+        "TITLE": "Supprimer la règle",
         "MESSAGE": "Voulez-vous vraiment supprimer cette règle ?"
       },
       "DELETE_RULE_SET_LINK": {
@@ -131,7 +131,7 @@
       "LOAD_MORE_RULE_SETS": "Charger les règles d'autres dossiers",
       "LOAD_MORE_RULES": "Charger plus de règles",
       "LOADING_RULES": "Chargement des règles en cours",
-      "TOGGLE_RULE_STATE": "Activer/Désactiver la règle {{ name }}",
+      "TOGGLE_RULE_STATE": "Activer/désactiver la règle {{ name }}",
       "INHERITED_RULES_WILL_BE_RUN_FIRST": "Les règles héritées seront exécutées en premier",
       "ALL_LINKED_RULES_ARE_DISABLED": "Toutes les règles liées à cet ensemble de règles sont désactivées",
       "EDIT_LINK_LABEL": "Lier les règles d'un autre dossier"
@@ -139,9 +139,9 @@
     "LINK_RULES_DIALOG": {
       "TITLE": "Sélectionner le dossier à partir duquel lier les règles",
       "CANCEL": "Annuler",
-      "SUBMIT": "Sélectionner le dossier",
+      "SUBMIT": "Sélectionner un dossier",
       "EMPTY_RULES_LIST": {
-        "TITLE": "Aucune règle acquise",
+        "TITLE": "Aucune règle propre",
         "SUBTITLE": "Le dossier sélectionné n'a pas ses propres règles."
       },
       "LIST_OF_RULES_TO_LINK": "Liste des règles qui seront liées",
