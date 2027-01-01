@@ -30,7 +30,7 @@
       "PLACEHOLDER": {
         "NAME": "输入规则名称",
         "DESCRIPTION": "输入规则描述",
-        "NO_DESCRIPTION": "没有描述",
+        "NO_DESCRIPTION": "没有说明",
         "VALUE": "值",
         "CHOOSE_FOLDER": "选择目标文件夹"
       },
@@ -55,7 +55,7 @@
       "COMPARATORS": {
         "EQUALS": "(=) 等于",
         "CONTAINS": "包含",
-        "STARTS_WITH": "开始于",
+        "STARTS_WITH": "起始于",
         "ENDS_WITH": "结束于",
         "GREATER_THAN": "(>) 大于",
         "LESS_THAN": "(<) 小于",
@@ -63,7 +63,7 @@
         "LESS_THAN_OR_EQUAL": "(<=) 小于或等于",
         "ON": "(=) 当天",
         "AFTER": "(>) 之后",
-        "BEFORE": "(<) 之后",
+        "BEFORE": "(<) 之前",
         "ON_OR_AFTER": "(>=) 当天或之后",
         "ON_OR_BEFORE": "(<=) 当天或之前",
         "INSTANCE_OF": "(=) 是"
@@ -75,7 +75,7 @@
         "ENCODING": "编码",
         "HAS_CATEGORY": "有类别",
         "HAS_TAG": "有标签",
-        "HAS_ASPECT": "有纵横比"
+        "HAS_ASPECT": "有方面"
       },
       "LOGIC_OPERATORS": {
         "IF": "如果",
