@@ -105,7 +105,7 @@ runs:
         exit 1
 
     - name: Setup cluster
-      uses: Alfresco/alfresco-build-tools/.github/actions/setup-kind@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      uses: Alfresco/alfresco-build-tools/.github/actions/setup-kind@7d839b9f0014fee28117769d15be7d7201263371 # v19.28.0
       with:
         ingress-nginx-ref: controller-v1.8.2
         ingress-creation-timeout: 180s
@@ -313,7 +313,7 @@ runs:
 
     - name: Upload pods logs
       if: always()
-      uses: Alfresco/alfresco-build-tools/.github/actions/kubectl-keep-nslogs@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+      uses: Alfresco/alfresco-build-tools/.github/actions/kubectl-keep-nslogs@7d839b9f0014fee28117769d15be7d7201263371 # v19.28.0
       with:
         namespace: default
         log_retention: 7
