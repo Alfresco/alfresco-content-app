@@ -243,7 +243,7 @@ jobs:
             id: 22
     steps:
       - name: Free hosted runner disk space
-        uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/free-hosted-runner-disk-space@7d839b9f0014fee28117769d15be7d7201263371 # v19.28.0
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -330,7 +330,7 @@ jobs:
           path: coverage
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
@@ -359,7 +359,7 @@ jobs:
           fetch-depth: 2
 
       - name: Extract commit message
-        uses: Alfresco/alfresco-build-tools/.github/actions/get-commit-message@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/get-commit-message@7d839b9f0014fee28117769d15be7d7201263371 # v19.28.0
 
       - name: Check ADF link
         shell: bash
